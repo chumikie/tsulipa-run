@@ -111,6 +111,7 @@ A revisão de jogabilidade traz treino de cabo e caixa de som no Center⭐Run!, 
 - Roupa como prêmio do nível 3 do bairro.
 
 **Código**
+- PR #135, Auditoria completa (29/11): cabeçalhos de proteção, contraste, preconnect, robots/sitemap/canônico e manifest feitos (`tests/auditoria-site-20261129.test.js`). Próximo: abrir o TsuPhone antes do resto (1,43 MB de JS bloqueante; celular CPU 4× trava 3,4 s), SRI do supabase-js (precisa do arquivo), trazer as 10 funções `admin_*` que estão só no banco para o repositório (leitura com autorização), `drawChar` num arquivo só.
 - PR #135, Clean UI (28/11, 2 rodadas): interface, Perfil, títulos e memória do contorno feitos. Pendente: testar no iPhone físico. Auditoria: `tools/auditoria-interface.cjs`.
 - PR #135, Identity Restoration: desenho dos personagens voltou ao da main. Próximo passo é a **arte desenhada à mão** seguindo `docs/arte/MOLDE-AVATAR.md` (prévia com `?arte=<pacote>`); depois, folhas de pose, vista de lado e mecha bicolor no motor `tw-avatar-camadas.js`. iPhone físico pendente.
 - Conferir com a conta real a pasta "Mais", o Gacha em Jogos e o Esta semana no Calendário (#130).

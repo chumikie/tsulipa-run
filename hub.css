@@ -166,3 +166,7 @@ body.hubon #mute{visibility:hidden}
 .tw-link-status{max-width:100%}
 .tw-link-status input{width:min(240px,100%);font:inherit}
 .hubmis-semana{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:#fff3b0;color:#7a5200;font-size:11px;font-weight:800;vertical-align:middle}
+
+/* Auditoria 29/11/2026: "← Início" no tema escuro passava de 3,7:1 para 5,5:1 de contraste (WCAG AA pede 4,5:1). */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hubvolta{color:#c4a4ff}}
+:root[data-theme="dark"] .hubvolta{color:#c4a4ff}

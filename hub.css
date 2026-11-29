@@ -140,7 +140,8 @@ body.hubon #mute{visibility:hidden}
 .hublinks:empty{display:none}
 
 /* Alvos de toque com pelo menos 28 px (WCAG 2.5.8 pede 24) — achados na revisão de 15/11 */
-#hubVolta,#contaSair,#seelb,#hojeLoc{min-height:28px;min-width:28px}
+#hubVolta,#contaSair,#hojeLoc{min-height:28px;min-width:28px}
+#seelb{min-height:36px;min-width:36px}   /* 28/11: "Ver ranking" tinha 28 px de altura */
 #tulipa-link{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px}   /* 28/11: era 28 px, pequeno para o toque */
 #hubPriv,.sitedir2 a{display:inline-flex;align-items:center;min-height:28px;padding-top:4px;padding-bottom:4px}
 .perfskins .sw{width:26px;height:26px}

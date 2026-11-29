@@ -225,7 +225,19 @@ A dona deixou o visual dos personagens para depois e pediu as quatro frentes de 
 
 **Depois:** sem rolagem, sem erros e sem toques pequenos no iPhone; resta o "Ver ranking" de 28 px só no computador. Pranchas em `docs/qa/clean-ui-20261128/`.
 
-**Pendente:**
-- Carga no iPhone 3× com mais tarefas longas no Pet e no Gacha (medição local; investigar sem mexer em mecânica).
-- Perfil ainda com muitos cartões coloridos.
-- Janelas com título centralizado e abas com título à esquerda: duas linguagens que convém unificar numa próxima rodada.
+**Pendente (resolvido na segunda rodada, abaixo).**
+
+### Clean UI — segunda rodada (28/11/2026)
+
+- **Peso no celular (Pet e Gacha), com perfil de CPU no iPhone 3× e CPU desacelerada 4×:**
+  - A maior parte do tempo era pintura do próprio navegador de teste (sem placa de vídeo), não JavaScript do jogo.
+  - O Gacha já desenha a 30 quadros por segundo no celular, e o palco da tela inicial pausa quando fica coberto.
+  - O desperdício real era `perfCharContorno`: o boneco com contorno (dois `drawImage` com `shadowBlur`) refeito a cada quadro com o boneco parado no Gacha, banner, vitrine, Loja e Perfil. Agora o resultado fica guardado (até cerca de 6 milhões de pixels) e só é refeito quando mudam avatar, pose, expressão, item, ranking ou escala.
+  - Quadro a quadro continuam: corrida, andar, poderes, faixa de campeã, roupas de rank 10+ e a vista de lado do trio em modo jogo.
+  - Imagem conferida pixel a pixel contra o commit anterior (Gacha, Loja, Perfil): idêntica, exceto a posição do trio pulando.
+- **Perfil:** números (Estrelas, Corridas, Centers) numa faixa só, com divisórias, no lugar de três cartões com degradês; vitrine vazia como convite leve (texto e botão numa linha, borda tracejada).
+- **Títulos unificados:** as abas usam o mesmo título das janelas (centralizado, Mochiy 24 px, #5a2bc4 / #e6d6ff no escuro). Corrigida a caixa escura que ainda aparecia atrás do título no tema escuro.
+- **Computador:** "Ver ranking" com 36 px.
+- Versões: `perfil.js?v=54`, `perfil.css?v=6`, `tw-celular.css?v=67`, `hub.css?v=14`.
+- Conferido: 133/133, `telas.browser.cjs`, auditoria completa sem rolagem, sem erros e sem toques pequenos. Prancha `docs/qa/clean-ui-20261128/rodada2-antes-depois.png`.
+- Pendente: iPhone físico (a medição de peso real só vale no aparelho).

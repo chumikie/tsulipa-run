@@ -460,18 +460,76 @@ function perfFundo(x, W2, H2, f, cor, t){
     else perfFundo(x, W2, H2, 'basico', cor, t);
   }
 }
+// Memória do boneco já com contorno (Clean UI 28/11/2026). O contorno usa dois drawImage com shadowBlur, caros no
+// celular, e era refeito a cada quadro no Gacha, no banner, na vitrine, na Loja e no Perfil, com o boneco parado.
+// Agora, quando a cena é um retrato parado (fora da corrida, sem andar e com uma só chamada ao drawChar), o resultado
+// fica guardado e só é refeito quando muda o avatar, a pose, a expressão, o item, o ranking ou a escala.
+// Correndo, andando ou desenhando outra coisa (vista de lado, bichos), segue como antes, quadro a quadro.
+var perfCvMudo = null, PERF_CONTORNO_MEMO = null, PERF_CONTORNO_PX = 0, PERF_CONTORNO_LIMITE = 6e6;   // ~24 MB de pixels no máximo
+function perfContornoChave(desenha, sc, k){
+  if(typeof drawChar !== 'function') return null;
+  var orig = drawChar, rec = null, pose = '';
+  drawChar = function(c, xx, yy, run, ex, parceiro){ if(rec === null){ rec = [c, xx, yy, run, ex, !!parceiro]; pose = charPose; } else rec = false; };
+  try{ desenha(); }catch(e){ rec = false; }
+  finally{ drawChar = orig; }
+  if(!rec || rec[3]) return null;                     // nada gravado, mais de um boneco ou andando: sem memória
+  // O que muda com o relógio no drawChar parado: poderes (pw/dpw), faixa de campeã (sash), roupas de rank 10+ fora do
+  // menu e a vista de lado correndo quando o próprio CH oficial é desenhado em modo jogo. Nesses casos, quadro a quadro.
+  var st = typeof state !== 'undefined' ? state : '';
+  if(st !== 'menu'){
+    if((typeof pw !== 'undefined' && pw && st === 'play') || (typeof dpw !== 'undefined' && dpw && st === 'over')) return null;
+    if((typeof sash !== 'undefined' && sash) || (typeof rankI !== 'undefined' && rankI >= 10)) return null;
+    if(st === 'play' && typeof CH !== 'undefined' && CH.slice(0, 4).indexOf(rec[0]) >= 0) return null;
+  }
+  var chave;
+  try{ chave = JSON.stringify([rec[0], rec[1], rec[2], rec[4], rec[5], pose, typeof accSel !== 'undefined' ? accSel : '', typeof rankI !== 'undefined' ? rankI : 0, perfAntena || '', sc, k, typeof state !== 'undefined' ? state : '']); }catch(e){ return null; }
+  return chave;
+}
+function perfContornoGuardar(chave, cv){
+  if(!PERF_CONTORNO_MEMO) PERF_CONTORNO_MEMO = new Map();
+  var velho = PERF_CONTORNO_MEMO.get(chave);
+  if(velho) PERF_CONTORNO_PX -= velho.width * velho.height;
+  PERF_CONTORNO_MEMO.set(chave, cv); PERF_CONTORNO_PX += cv.width * cv.height;
+  while(PERF_CONTORNO_PX > PERF_CONTORNO_LIMITE && PERF_CONTORNO_MEMO.size > 1){
+    var k0 = PERF_CONTORNO_MEMO.keys().next().value, c0 = PERF_CONTORNO_MEMO.get(k0);
+    PERF_CONTORNO_MEMO.delete(k0); PERF_CONTORNO_PX -= c0.width * c0.height;
+  }
+}
 function perfCharContorno(x, tx, ty, sc, desenha){
   // k = escala que o canvas de destino já usa (zoom do aparelho, twNitido, petDpr). O boneco é desenhado no
   // auxiliar com essa resolução; antes saía na resolução lógica e era ampliado (borrado no computador). Sem escala, k = 1.
   var k = 1; try{ var mt = x.getTransform && x.getTransform(); if(mt) k = Math.min(4, Math.max(1, Math.hypot(mt.a, mt.b))); }catch(e){}
   var ux = -42, uy = -28, uw = 130, uh = 80, w = Math.ceil(uw * sc * k), h = Math.ceil(uh * sc * k);
+  var og = g, wasPortrait = perfCharPortrait, chave = null;
+  if(typeof document !== 'undefined'){
+    // a passagem de reconhecimento desenha num canvas mudo: se a cena chamar outra coisa (vista de lado, bichos), nada cai na tela
+    if(!perfCvMudo){ perfCvMudo = document.createElement('canvas'); perfCvMudo.width = perfCvMudo.height = 1; }
+    try{ perfCharPortrait = true; g = perfCvMudo.getContext('2d'); g.save(); chave = perfContornoChave(desenha, sc, k); g.restore(); }finally{ perfCharPortrait = wasPortrait; g = og; charPose = ''; }
+  }
+  var pronto = chave !== null && PERF_CONTORNO_MEMO && PERF_CONTORNO_MEMO.get(chave);
+  var p = Math.ceil(9 * sc / 3.5 * k * 1.6) + 2;      // margem para o desfoque do contorno
+  if(pronto){
+    PERF_CONTORNO_MEMO.delete(chave); PERF_CONTORNO_MEMO.set(chave, pronto);   // mais usado vai para o fim
+    x.drawImage(pronto, 0, 0, pronto.width, pronto.height, tx + ux * sc - p / k, ty + uy * sc - p / k, uw * sc + 2 * p / k, uh * sc + 2 * p / k);
+    return;
+  }
   if(!perfCvC) perfCvC = document.createElement('canvas');
   var cv = perfCvC;
   if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
-  var og = g, cx2 = cv.getContext('2d'), wasPortrait = perfCharPortrait;
+  var cx2 = cv.getContext('2d');
   cx2.setTransform(1, 0, 0, 1, 0, 0); cx2.clearRect(0, 0, w, h);
   try{ perfCharPortrait = true; g = cx2; g.save(); g.scale(sc * k, sc * k); g.translate(-ux, -uy); desenha(); g.restore(); }
   finally{ perfCharPortrait = wasPortrait; g = og; charPose = ''; perfAntena = ''; }
+  if(chave !== null){
+    // Assa o contorno uma vez, na resolução do destino, com o mesmo desfoque de sempre, e guarda.
+    var assado = document.createElement('canvas'); assado.width = w + 2 * p; assado.height = h + 2 * p;
+    var ax = assado.getContext('2d');
+    ax.shadowColor = 'rgba(64,24,120,.32)'; ax.shadowBlur = 9 * sc / 3.5 * k; ax.drawImage(cv, p, p);
+    ax.shadowColor = 'rgba(64,24,120,.55)'; ax.shadowBlur = 2.2 * sc / 3.5 * k; ax.drawImage(cv, p, p);
+    perfContornoGuardar(chave, assado);
+    x.drawImage(assado, 0, 0, assado.width, assado.height, tx + ux * sc - p / k, ty + uy * sc - p / k, uw * sc + 2 * p / k, uh * sc + 2 * p / k);
+    return;
+  }
   x.save();
   // shadowBlur não segue a escala do contexto: multiplicar por k mantém o mesmo contorno de sempre.
   // (canvas ajustado pelo tw-nitidez.js já corrige a sombra sozinho: aí não multiplica de novo)

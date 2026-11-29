@@ -34,7 +34,8 @@ try {
 window.TW_JOGOS_SEM_LOGIN = false;   // true so para teste local; NUNCA true na main
 	
 /* (invólucro da IIFE principal removido em 02/11/2026: as funções viram globais para poderem morar em arquivos separados) */
-try{LANG=localStorage.getItem('brs48cr_lang')||'pt'}catch(e){}
+// 29/11/2026: nas páginas por idioma (/en, /es, /id, /ja, /th) o idioma vem do endereço e não é gravado; trocar no menu continua gravando.
+try{LANG=document.documentElement.getAttribute('data-idioma-url')||localStorage.getItem('brs48cr_lang')||'pt'}catch(e){}
 if(LANG==='id'&&!window.TW_ID_PREVIEW_DATA)LANG='pt';
 var DICT=window.TW_DICT;   // tabela em tw-i18n.js (ordem alfabética)
 
@@ -469,7 +470,8 @@ function twSelecionarIdioma(novo){
     // Se a pessoa escolheu outro idioma enquanto o ID carregava, não reverte a escolha.
     if(token!==twIdiomaEscolhaToken)return;
     LANG=novo;
-    try{localStorage.setItem('brs48cr_lang',LANG)}catch(e){}
+    // na página de idioma (/en…), o idioma do próprio endereço não vira preferência gravada; outro escolhido no menu, sim
+    try{var twIdUrl=document.documentElement&&document.documentElement.getAttribute('data-idioma-url');if(twIdUrl!==LANG)localStorage.setItem('brs48cr_lang',LANG)}catch(e){}
     if(LANG==='ja'&&typeof twFontesJa==='function')twFontesJa();
     if(typeof twA11yIdioma==='function')twA11yIdioma();
     // A home tem botões próprios: ambos só podem ser redesenhados com LANG definitivo.

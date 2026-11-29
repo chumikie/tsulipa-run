@@ -99,11 +99,15 @@ function albumMetaResgatar(meta, bt){
     } else if(bt) bt.disabled = false;
   }).catch(function(){ if(bt) bt.disabled = false; });
 }
+// 29/11/2026: o botão não usa mais onclick="" no HTML (a política de scripts do site bloqueia atributos on*); um ouvinte só, no documento.
+var albumMetaOuvinte = false;
 function albumMetasExtras(achados){
+  if(!albumMetaOuvinte && typeof document !== 'undefined'){ albumMetaOuvinte = true;
+    document.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('.albummetapremio[data-meta]'); if(b) albumMetaResgatar(+b.getAttribute('data-meta'), b); }); }
   var h = '', prox = ALBUM_METAS.filter(function(m){ return achados < m[0]; })[0];
   if(prox) h += '<p class="albummetafalta">' + escHtml(tr('Faltam {n} Idols para a próxima meta').replace('{n}', prox[0] - achados)) + '</p>';
   (albumMetasSrv && albumMetasSrv.metas || []).forEach(function(m){
-    if(m.ok && !m.resgatado) h += '<button type="button" class="btn albummetapremio" onclick="albumMetaResgatar(' + (+m.meta) + ', this)">🎁 ' +
+    if(m.ok && !m.resgatado) h += '<button type="button" class="btn albummetapremio" data-meta="' + (+m.meta) + '">🎁 ' +
       escHtml(tr('Pegar ★{p} da meta de {n} Idols').replace('{p}', +m.premio).replace('{n}', +m.meta)) + '</button>';
   });
   return h;

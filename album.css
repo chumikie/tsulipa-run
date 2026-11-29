@@ -30,8 +30,8 @@ button.albumslot{cursor:zoom-in}
 .gpo h4{margin:10px 0 6px;font-size:13px}
 .gpoexp,.gpovazio{margin:0;font-size:12px;font-weight:700;color:#7b62b8}
 .gpomsg{margin:6px 0 0;font-weight:800;font-size:13px;color:#b83a9e}
-.gporep{display:flex;flex-wrap:wrap;gap:6px}
-.gpochip{font:inherit;font-size:13px;font-weight:800;color:#3c2a8f;background:#fff;border:2px solid #e2d4ff;border-radius:999px;padding:6px 10px;min-height:38px;cursor:pointer}
+.gporep{flex-wrap:wrap;}
+.gpochip{font:inherit;font-size:13px;font-weight:800;color:#3c2a8f;background:#fff;border:2px solid #e2d4ff;border-radius:999px;cursor:pointer}
 .gpochip i{font-style:normal;color:#ff6fb5}.gpochip:disabled{opacity:.55;cursor:default}
 .gporesg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gporesg select{font:inherit;flex:1 1 140px;min-height:38px;padding:6px 8px;border-radius:10px;border:2px solid #d9c7fb;background:#fff;color:#3c2a8f}

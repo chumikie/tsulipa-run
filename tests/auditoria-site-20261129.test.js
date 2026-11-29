@@ -107,3 +107,45 @@ console.log('auditoria 29/11: SRI e fotografia das funções de admin ok');
 
 // 9) Contorno dos bonecos: a escala é arredondada antes de virar chave do cache (ruído de ponto flutuante assava de novo)
 assert(/k = Math\.round\(k \* 1e6\) \/ 1e6;/.test(ler('perfil.js')),'escala do contorno arredondada');
+
+// 10) Política de scripts da página inicial: só arquivos do site, o Supabase do jsDelivr e os embutidos conhecidos (hash)
+{
+  const {spawnSync}=require('node:child_process');
+  const r=spawnSync(process.execPath,[path.join(root,'tools/csp.cjs'),'--conferir'],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,'CSP desatualizada (rode node tools/csp.cjs): '+r.stderr);
+  const v=JSON.parse(ler('vercel.json'));
+  for(const rota of ['/','/index.html','/:lang(en|es|id|ja|th)']){
+    const h=v.headers.find(x=>x.source===rota);assert(h,'CSP na rota '+rota);
+    const pol=h.headers.find(x=>x.key==='Content-Security-Policy').value;
+    assert(/^script-src 'self' https:\/\/cdn\.jsdelivr\.net 'sha256-/.test(pol)&&!/unsafe-inline|unsafe-eval/.test(pol)&&/script-src-attr 'none'/.test(pol),'CSP estrita em '+rota);
+  }
+  // atributos on*="…" seriam bloqueados: nenhum no HTML nem nos HTML montados em JS da página inicial
+  const semComentario=t=>t.replace(/<!--[\s\S]*?-->/g,'');
+  assert(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(semComentario(ler('index.html'))),'index.html sem on*=');
+  for(const f of fs.readdirSync(root).filter(f=>/\.js$/.test(f))){
+    const t=ler(f).replace(/\/\*[\s\S]*?\*\//g,'');
+    assert(!/['"`][^'"`\n]*<[a-z][^>'"`]*\son(click|change|input|load|error|submit|key\w+|mouse\w+|touch\w+|pointer\w+|focus|blur)\s*=\s*\\?["']/i.test(t),f+': HTML com on*= (use addEventListener)');
+  }
+  console.log('auditoria 29/11: CSP da página inicial em dia, sem atributos on*');
+}
+
+// 11) Páginas por idioma: /en /es /id /ja /th geradas do index.html, com canônico próprio e alternativas
+{
+  const {spawnSync}=require('node:child_process');
+  const r=spawnSync(process.execPath,[path.join(root,'tools/idiomas-url.cjs'),'--conferir'],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,'páginas por idioma desatualizadas (rode node tools/idiomas-url.cjs):\n'+r.stdout);
+  const v=JSON.parse(ler('vercel.json'));
+  assert(v.rewrites.some(x=>x.source==='/:lang(en|es|id|ja|th)'&&x.destination==='/idiomas/:lang.html'),'rewrite /en → idiomas/en.html');
+  assert(v.redirects.some(x=>x.source==='/:lang(en|es|id|ja|th)/'&&x.destination==='/:lang'),'/en/ vira /en (sem barra os caminhos ./ continuam na raiz)');
+  for(const l of ['en','es','id','ja','th']){
+    const h=ler('idiomas/'+l+'.html');
+    assert(h.startsWith('<!DOCTYPE html>'),l+': começa pelo doctype');
+    assert(h.includes('data-idioma-url="'+l+'"')&&h.includes('<link rel="canonical" href="https://tsulipa-world.vercel.app/'+l+'">'),l);
+    assert(ler('sitemap.xml').includes('<loc>https://tsulipa-world.vercel.app/'+l+'</loc>'),'sitemap: '+l);
+  }
+  assert.equal((ler('index.html').match(/<link rel="alternate" hreflang=/g)||[]).length,7,'hreflang: 6 idiomas + x-default');
+  const prin=ler('index-principal.js');
+  assert(/LANG=document\.documentElement\.getAttribute\('data-idioma-url'\)\|\|localStorage\.getItem\('brs48cr_lang'\)/.test(prin),'idioma do endereço vem primeiro');
+  assert(/twIdUrl=document\.documentElement&&document\.documentElement\.getAttribute\('data-idioma-url'\);if\(twIdUrl!==LANG\)localStorage\.setItem\('brs48cr_lang',LANG\)/.test(prin),'idioma do endereço não vira preferência gravada');
+  console.log('auditoria 29/11: páginas por idioma em dia');
+}

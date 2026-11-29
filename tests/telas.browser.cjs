@@ -28,6 +28,8 @@ const FALSO=`window.__instalarFalso=function(){
   };
   window.contaRpc=function(n){return Promise.resolve(Object.prototype.hasOwnProperty.call(R,n)?JSON.parse(JSON.stringify(R[n])):[]);};
 };`;
+let CSP='';try{CSP=require('../tools/csp.cjs').politica();}catch(e){}   // versões antigas (comparação visual com a main) não têm a ferramenta
+const fotoFixa=process.env.QA_VISUAL==='1';   // tools/comparar-visual.cjs: fotos sem animação, sem canvas e com sorteio fixo
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(new URL(req.url,'http://local').pathname.slice(1))||'index.html';
   const file=path.resolve(root,name);
@@ -35,7 +37,9 @@ const server=http.createServer((req,res)=>{
   fs.readFile(file,(err,data)=>{
     if(err){res.writeHead(404).end();return;}
     const ext=path.extname(file),tipo={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'}[ext]||'application/octet-stream';
-    res.writeHead(200,{'content-type':tipo});res.end(data);
+    // 29/11/2026: a página inicial roda com a mesma política de scripts (CSP) que a Vercel manda no site no ar
+    const cab={'content-type':tipo};if(name==='index.html'&&CSP)cab['content-security-policy']=CSP;
+    res.writeHead(200,cab);res.end(data);
   });
 });
 
@@ -116,16 +120,28 @@ async function conferirFotos(p){
   }
 }
 
+// Foto para comparação visual: congela animações e esconde os canvas (desenhos animados mudam a cada quadro)
+async function foto(p,op){
+  if(!fotoFixa)return p.screenshot(op);
+  const h=await p.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}canvas{visibility:hidden!important}'});
+  await p.waitForTimeout(150);await p.screenshot(op);await h.evaluate(e=>e.remove());
+  const lista=path.join(path.dirname(op.path),'fotos.json');let L=[];try{L=JSON.parse(fs.readFileSync(lista,'utf8'));}catch(e){}
+  L.push(path.basename(op.path));fs.writeFileSync(lista,JSON.stringify([...new Set(L)]));
+}
 async function rodar(browser,base,nome,opcoes){
   const ctx=await browser.newContext(opcoes);
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   const p=await ctx.newPage(),erros=[];
   p.on('pageerror',e=>erros.push(String(e.message||e).slice(0,200)));
+  // qualquer bloqueio da política de scripts conta como erro da tela
+  await p.exposeFunction('__qaCsp',m=>erros.push('CSP bloqueou: '+m));
+  await p.addInitScript(()=>{document.addEventListener('securitypolicyviolation',e=>window.__qaCsp(e.violatedDirective+' '+(e.blockedURI||'inline')+' '+(e.sourceFile||'')+':'+(e.lineNumber||'')));});
+  if(fotoFixa)await p.addInitScript(()=>{let x=20261129;Math.random=()=>{x=(x*16807)%2147483647;return (x-1)/2147483646;};});
   await p.addInitScript(()=>{try{localStorage.setItem('brs48cr_celular','1');localStorage.setItem('tw_cel_tut_v1','1');localStorage.setItem('tw_index2_tut_v2','1');}catch(e){}});
   async function abrirInicio(conta){
     await p.goto(base+'/index.html?lang=pt',{waitUntil:'domcontentloaded'});
     await p.waitForFunction(()=>!!window.TW_CELULAR);
-    await p.addScriptTag({content:FALSO});
+    await p.evaluate(FALSO+';window.__instalarFalso=__instalarFalso;');   // evaluate não passa pela CSP da página (addScriptTag passaria)
     await p.evaluate(id=>{__instalarFalso();contaJ=id?{id:'qa-visual',nick:'Idol QA'}:null;contaAuthUserId=id?'qa-visual':'';},conta);
     for(const sel of ['[data-f="manutTentar"]','[data-a="comecar"]','[data-f="tutPular"]']){
       const b=p.locator(sel+':visible').first();if(await b.isVisible())await b.click();
@@ -146,7 +162,7 @@ async function rodar(browser,base,nome,opcoes){
     if(r.borrados.length)falhas.push(nome+' · '+tela+': desenho borrado → '+r.borrados.join(', '));
     if(r.texto<20&&r.graficos===0)falhas.push(nome+' · '+tela+': tela vazia');
   };
-  await conferir('inicio');await p.screenshot({path:path.join(out,nome+'-inicio.png')});
+  await conferir('inicio');await foto(p,{path:path.join(out,nome+'-inicio.png')});
   for(const [t,v,alvo] of TELAS.concat(visualOnly?[['ir','studio','#studioOv #studioCv'],['ir','cafe','#cfOv #cfCv'],['ir','handshake','#hsOv #hsCv']]:[])){
     try{
       await abrirInicio(CONTA.has(v) || visualOnly && ['studio','mapa'].includes(v));
@@ -175,7 +191,7 @@ async function rodar(browser,base,nome,opcoes){
         return !!top&&(ov?ov.contains(top):esperado.contains(top)||!!top.closest('#twcTela')&&!top.closest('.tw-window-overlay'));
       },alvo);
       if(!identidade)throw Error('tela esperada encoberta ou ausente: '+alvo);
-      await conferir(v);await p.screenshot({path:path.join(out,nome+'-'+v+'.png')});
+      await conferir(v);await foto(p,{path:path.join(out,nome+'-'+v+'.png')});
       if(visualOnly && nome==='iphone' && v==='studio') await conferirFotos(p);
       if(visualOnly && nome==='compacto' && v==='mapa'){
         await p.evaluate(()=>window.TW_BAIRRO?.pularGuia());
@@ -205,7 +221,7 @@ async function rodar(browser,base,nome,opcoes){
         await cena.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
         await p.waitForTimeout(800);
         await conferir('loja-cenario');
-        await p.screenshot({path:path.join(out,nome+'-loja-cenario.png')});
+        await foto(p,{path:path.join(out,nome+'-loja-cenario.png')});
       }
     }catch(e){falhas.push(nome+' · '+v+': '+String(e.message||e).split('\n').slice(0,12).join('\n'));}
   }
@@ -278,7 +294,7 @@ async function conferirEstreia(browser, base){
       const page = await ctx.newPage();
       await page.addInitScript(() => localStorage.setItem('tw_cel_tut_v1', '1'));
       await page.goto(base + '/index.html');
-      await page.addScriptTag({content:FALSO});
+      await page.evaluate(FALSO+';window.__instalarFalso=__instalarFalso;');
       await page.evaluate(() => __instalarFalso());
       if(await page.locator('[data-f="manutTentar"]').isVisible()) await page.locator('[data-f="manutTentar"]').click();
       await page.locator('[data-a="comecar"]').click();

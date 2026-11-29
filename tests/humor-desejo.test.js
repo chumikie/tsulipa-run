@@ -98,7 +98,7 @@ test('passeio conta só ao chegar após caminhar; reduzir movimento também func
 });
 
 test('clique real do TsuPhone abre Humor, mostra ajuda em seis idiomas e volta',()=>{
-  const index=fs.readFileSync(__dirname+'/../index.html','utf8'),sala=fs.readFileSync(__dirname+'/../pet-sala.js','utf8');
+  const index=require('./index-montado.js')(),sala=fs.readFileSync(__dirname+'/../pet-sala.js','utf8');
   for(const lang of ['pt','en','es','id','th','ja']){
     const c=carregar(true,T0),s=c.sb;let clique;
     const corpo={innerHTML:''},phone={addEventListener:(nome,fn)=>{clique=fn;}};

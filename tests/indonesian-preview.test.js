@@ -27,20 +27,20 @@ test('ID disponível sob demanda nos três jogos, com os outros idiomas',()=>{
     assert.match(src,/translations\/id\/preview-data\.js/);
     assert.ok(src.indexOf("get('lang')==='id'")>=0);
   }
-  assert.match(read('index.html'),/<button data-l="id">ID<\/button>/);
+  assert.match(require('./index-montado.js')(),/<button data-l="id">ID<\/button>/);
   assert.match(read('hub.js'),/\['id', 'ID'\]/);
-  const menu=read('index.html').match(/<div class="lang"[\s\S]*?<\/div>/)[0];
+  const menu=require('./index-montado.js')().match(/<div class="lang"[\s\S]*?<\/div>/)[0];
   assert.ok(menu.indexOf('data-l="en"')<menu.indexOf('data-l="id"'));
   assert.ok(menu.indexOf('data-l="id"')<menu.indexOf('data-l="th"'));
   const hub=read('hub.js');
   assert.ok(hub.indexOf("['id', 'ID']")<hub.indexOf("['th', 'TH']"));
-  assert.match(read('index.html'),/twCarregarIdiomaId\(\)\.then/);
-  assert.match(read('index.html'),/if\(window\.TW_ID_PREVIEW_DATA\)\{\s*twIntegrarDicionariosId\(\);/);
-  assert.doesNotMatch(read('index.html'),/location\.reload\(\)/);
+  assert.match(require('./index-montado.js')(),/twCarregarIdiomaId\(\)\.then/);
+  assert.match(require('./index-montado.js')(),/if\(window\.TW_ID_PREVIEW_DATA\)\{\s*twIntegrarDicionariosId\(\);/);
+  assert.doesNotMatch(require('./index-montado.js')(),/location\.reload\(\)/);
   assert.match(hub,/twGamesTxt = twGamesTxt\[LANG\]\|\|twGamesTxt\.pt/);
   assert.match(hub,/hubIdolsTituloUI\(\);/);
   assert.match(read('centerrun.js'),/DICT\.id&&DICT\.id\[k\]/);
-  for(const lang of ['pt','es','en','th','ja'])assert.match(read('index.html'),new RegExp('data-l="'+lang+'"'));
+  for(const lang of ['pt','es','en','th','ja'])assert.match(require('./index-montado.js')(),new RegExp('data-l="'+lang+'"'));
   assert.equal(catalog.karaoke.rows.length,203);   // 203: + "Ajustar timing" (15/11/2026)
   assert.equal(catalog.karaoke.patterns.length,6);
   assert.equal(Object.keys(catalog.sora).length,147);
@@ -61,7 +61,7 @@ test('carregamento dinâmico incorpora as traduções dos módulos e das linhas'
   const context={window:{},refreshAcc:()=>{}};
   vm.runInNewContext(read('tw-i18n.js'),context);
   vm.runInNewContext(read('translations/id/preview-data.js'),context);
-  const html=read('index.html');
+  const html=require('./index-montado.js')();
   const start=html.indexOf('function twIntegrarDicionariosId(){');
   const end=html.indexOf('\nfunction twCarregarIdiomaId(){',start);
   assert.ok(start>=0&&end>start);
@@ -102,11 +102,11 @@ test('falha de carregamento do catálogo não ativa ID nem afeta outros idiomas'
   assert.equal(choose('','id',{karaoke:{}}),'id');
   for(const l of ['pt','en','es','th','ja'])assert.equal(choose('?lang='+l,'pt',undefined),l);
   assert.match(read('sora-jump.html'),/if\(window\.TW_ID_PREVIEW_DATA&&.*LANG='id'/);
-  assert.match(read('index.html'),/if\(LANG==='id'&&!window\.TW_ID_PREVIEW_DATA\)LANG='pt'/);
+  assert.match(require('./index-montado.js')(),/if\(LANG==='id'&&!window\.TW_ID_PREVIEW_DATA\)LANG='pt'/);
 });
 
 test('ID assíncrono só atualiza home e menu após carregar; PT → ID → EN → ID',async()=>{
-  const html=read('index.html');
+  const html=require('./index-montado.js')();
   const begin=html.indexOf('var twIdCarregamento=null, twIdiomaEscolhaToken=0;');
   const end=html.indexOf('// --- SISTEMA DE PHOTOCARD POLAROID ---',begin);
   assert.ok(begin>0&&end>begin,'ciclo de troca de idioma disponível');
@@ -151,7 +151,7 @@ test('ID assíncrono só atualiza home e menu após carregar; PT → ID → EN �
 });
 
 test('uma troca posterior prevalece sobre o carregamento lento do ID',async()=>{
-  const html=read('index.html');
+  const html=require('./index-montado.js')();
   const begin=html.indexOf('var twIdCarregamento=null, twIdiomaEscolhaToken=0;'),end=html.indexOf('// --- SISTEMA DE PHOTOCARD POLAROID ---',begin);
   const scripts=[],buttons=['id','en'].map(l=>({dataset:{l},disabled:false,click(){this.onclick();}}));
   const context={
@@ -168,7 +168,7 @@ test('uma troca posterior prevalece sobre o carregamento lento do ID',async()=>{
 });
 
 test('o jornal localiza nomes de paisagens e conjunções; itens ID são atualizados na inicialização',()=>{
-  const jornal=read('jornal.js'),html=read('index.html');
+  const jornal=read('jornal.js'),html=require('./index-montado.js')();
   assert.match(jornal,/tr\(KaraokeRoomViews\.NAMES\[f\.local\] \|\| f\.local\)/);
   assert.match(jornal,/var elencoBanner = noBanner\.length > 1 \? tr\('\{a\} e \{b\}'\)/);
   assert.match(html,/if\(window\.TW_ID_PREVIEW_DATA\)\{\s*twIntegrarDicionariosId\(\);[\s\S]*?refreshAcc\(\);\s*\}/);
@@ -178,6 +178,6 @@ test('o jornal localiza nomes de paisagens e conjunções; itens ID são atualiz
 });
 
 test('painel de login redesenha rótulos de privacidade após mudar idioma',()=>{
-  const s=read('index.html');
+  const s=require('./index-montado.js')();
   assert.match(s,/applyLang\(\);[\s\S]*?if\(typeof contaUI==='function'\)contaUI\(\);/);
 });

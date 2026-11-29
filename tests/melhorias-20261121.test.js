@@ -8,7 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const ler = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-const index = ler('index.html');
+const index = require('./index-montado.js')();
 
 test('compartilhar: imagem de data URL vira arquivo e só liga no celular com Web Share', () => {
   const src = ler('tw-marca.js');
@@ -161,7 +161,7 @@ test('parte 4: Encontro e Rival no Hoje, sequência das Missões, Sora e selo No
 });
 
 test('parte 5: conquistas à vista, destaques, pet com rotina e passatempos do dia', () => {
-  const idx = ler('index.html');
+  const idx = require('./index-montado.js')();
   for (const f of ['tw-conquistas.js', 'tw-passatempos.js']) assert.ok(idx.includes(`src="./${f}?v=`), f);
   const cq = ler('tw-conquistas.js');
   for (const r of ['meu_progresso_conquistas', 'salvar_destaques', 'destaques_de']) assert.ok(cq.includes(`'${r}'`), r);

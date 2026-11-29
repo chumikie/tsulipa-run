@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const ler = f => fs.readFileSync(path.join(root, f), 'utf8');
-const html = ler('index.html'), js = ler('tw-celular.js'), css = ler('tw-celular.css'), mapa = ler('tw-mapa.js');
+const html = require('./index-montado.js')(), js = ler('tw-celular.js'), css = ler('tw-celular.css'), mapa = ler('tw-mapa.js');
 
 function carregar(){
   const sandbox = { window: {}, document: { readyState: 'loading', addEventListener(){} }, setInterval(){}, requestAnimationFrame(){} };

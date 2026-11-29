@@ -48,7 +48,7 @@ test('Camarim: cancelar arrasto restaura a posição e não grava',()=>{
  vm.runInNewContext(s.slice(a,b),ctx);ctx.petArrumoSoltar({type:'pointercancel'});assert.equal(A.chao.abajur,70);assert.equal(ctx.petArrastando,null);
 });
 test('Mapa e Center preservam o dono do gesto',()=>{
- const m=read('tw-mapa.js'),h=read('index.html');
+ const m=read('tw-mapa.js'),h=require('./index-montado.js')();
  assert.match(m,/e.pointerId===toque.id/);assert.match(h,/e.pointerId===crPointerPulo/);
  assert.match(h,/e.pointerId!==petArrumoPointer/);
 });
@@ -66,7 +66,7 @@ test('Battle: Enter repetido no botão de lightstick não gera cliques automáti
 });
 
 test('Center: teclado, toque e pausa não duplicam nem cancelam o comando do outro',()=>{
- const s=read('index.html'),a=s.indexOf('var crPointerPulo=null,crTeclasPulo='),b=s.indexOf("document.addEventListener('keydown',crPuloTecla);",a);
+ const s=require('./index-montado.js')(),a=s.indexOf('var crPointerPulo=null,crTeclasPulo='),b=s.indexOf("document.addEventListener('keydown',crPuloTecla);",a);
  assert.ok(a>=0&&b>a);let saltos=0,prev=0;
  const ctx={state:'play',paused:false,held:false,crPuloGuardado:9,crPuloSegura:8,jump(){saltos++;ctx.held=true;}};
  vm.runInNewContext(s.slice(a,b),ctx);
@@ -96,7 +96,7 @@ test('Handshake: resposta de recuperação não cruza sessão nem apaga partida 
 });
 
 test('Center: reset inicial é seguro antes de inicializar o conjunto de teclas',()=>{
- const s=read('index.html'),a=s.indexOf('function crPuloLimpar(){'),b=s.indexOf('function crPuloTecla(',a);
+ const s=require('./index-montado.js')(),a=s.indexOf('function crPuloLimpar(){'),b=s.indexOf('function crPuloTecla(',a);
  assert.ok(a>=0&&b>a);const ctx={crPointerPulo:undefined,crTeclasPulo:undefined,held:true};
  vm.runInNewContext(s.slice(a,b),ctx);ctx.crPuloLimpar();assert.equal(ctx.held,false);assert.equal(ctx.crPointerPulo,null);
 });

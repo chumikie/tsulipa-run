@@ -103,7 +103,7 @@ test('migração da semana: RPCs que dão prêmio exigem login e as de leitura a
 });
 
 test('selo do site nos PNGs baixados e nomes acessíveis carregados no index', () => {
-  const html = ler('index.html');
+  const html = require('./index-montado.js')();
   assert.match(html, /<script src="\.\/tw-marca\.js\?v=\d+"><\/script>/);
   assert.match(html, /<script defer src="\.\/tw-acessibilidade\.js\?v=\d+"><\/script>/);
   assert.match(html, /<script defer src="\.\/tw-semana\.js\?v=\d+"><\/script>/);
@@ -114,7 +114,7 @@ test('selo do site nos PNGs baixados e nomes acessíveis carregados no index', (
 });
 
 test('fontes próprias: o Google Fonts só entra em japonês', () => {
-  const html = ler('index.html');
+  const html = require('./index-montado.js')();
   assert.match(html, /<link rel="stylesheet" href="\.\/kt-fonts\.css\?v=\d+">/);
   assert.ok(!/<link href="https:\/\/fonts\.googleapis\.com/.test(html), 'sem a folha de 146 KB no carregamento comum');
   assert.match(html, /if\(l==='ja'\)twFontesJa\(\)/);
@@ -132,5 +132,5 @@ test('tw-pessoal: textos nos 6 idiomas; migração fecha o que é pessoal e a li
   assert.ok(sql.includes('grant execute on function public.email_mensal_pacote(date) to service_role;'));
   assert.match(sql, />= 3 then\s+return json_build_object\('ok', false, 'erro', 'limite'\)/, 'no máximo 3 recados por dia');
   assert.match(ler('perfil-tela.js'), /TW_PESSOAL\.vitrineMontar\(d, meu\)/);
-  assert.match(ler('index.html'), /<script defer src="\.\/tw-pessoal\.js\?v=\d+"><\/script>/);
+  assert.match(require('./index-montado.js')(), /<script defer src="\.\/tw-pessoal\.js\?v=\d+"><\/script>/);
 });

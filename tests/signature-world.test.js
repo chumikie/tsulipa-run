@@ -40,7 +40,7 @@ test('Signature World: shared geometry and separate photo prop/hand mirror',()=>
 });
 
 test('Signature 5.10: official identity survives local normalization and clone, never serialized names',()=>{
-  const vm=require('node:vm'),s=read('perfil.js'),html=read('index.html');
+  const vm=require('node:vm'),s=read('perfil.js'),html=require('./index-montado.js')();
   const scope={CH:[{n:'Tsu',hair:'#aa55ee'},{n:'Lirika',hair:'#222222'},{n:'Pati',hair:'#4477dd'},{n:'Tsu',hair:'#aa55ee'}]};
   scope.HUB_TRIO=[[0],[1],[2]];
   scope.HUB_TRIO_DRAW_CHARS=scope.CH.slice(0,3).map(c=>({...c}));

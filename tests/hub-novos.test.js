@@ -20,7 +20,7 @@ ctx.hubCardsUI();assert.equal((html.match(/data-twnovo=/g)||[]).length,3,'não d
 ouvintes.click({target:{closest:()=>({getAttribute:()=>'battle'})}});
 assert.deepEqual(abriu,['battle']);
 assert.ok(!/contaRpc|localStorage|_supabase/.test(src),'sem RPC, save ou acesso direto ao banco');
-const idx=fs.readFileSync(path.join(raiz,'index.html'),'utf8');
+const idx=require('./index-montado.js')();
 assert.ok(idx.indexOf('hub-novos.js')>idx.indexOf('battle.js?v=')&&idx.indexOf('hub-novos.js')>idx.indexOf('hub.js?v='),'carrega depois do hub e dos jogos');
 console.log('OK: jogos novos no Hub — seis idiomas, três cards, aviso do jardim, sem RPC');
 
@@ -30,7 +30,7 @@ console.log('OK: jogos novos no Hub — seis idiomas, três cards, aviso do jard
  assert.ok(novos.includes('cards(); ordenar();'),'reordena depois de criar os cards novos');}
 
 // Battle e Studio têm treino sem conta: no clássico também abrem sem cadeado (igual ao visual do celular).
-{const idx=fs.readFileSync(path.join(raiz,'index.html'),'utf8');
+{const idx=require('./index-montado.js')();
  assert.equal((idx.match(/card\.dataset\.twnovo === 'battle' \|\| card\.dataset\.twnovo === 'studio'/g)||[]).length,2,'cadeado e clique liberam Battle e Studio para visitante');}
 
 // O destaque encaminha o toque ao cartão atual, inclusive depois de o Hub ser remontado.

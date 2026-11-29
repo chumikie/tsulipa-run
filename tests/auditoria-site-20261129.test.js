@@ -29,7 +29,7 @@ assert(/\.hubvolta\{color:#c4a4ff\}/.test(ler('hub.css'))&&contraste('#c4a4ff','
 // 3) Busca e app instalável
 assert(/Sitemap: https:\/\/tsulipa-world\.vercel\.app\/sitemap\.xml/.test(ler('robots.txt')),'robots.txt aponta o sitemap');
 assert(ler('sitemap.xml').includes('<loc>https://tsulipa-world.vercel.app/</loc>'),'sitemap lista a página inicial');
-const idx=ler('index.html');
+const idx=require('./index-montado.js')();
 assert(idx.includes('<link rel="canonical" href="https://tsulipa-world.vercel.app/">'),'endereço canônico');
 assert(idx.includes('<link rel="preconnect" href="https://fsggtvgbyhchblyazgmt.supabase.co" crossorigin>'),'conexão antecipada com o Supabase');
 const man=JSON.parse(ler('manifest.json'));
@@ -64,4 +64,15 @@ console.log('auditoria 29/11: SRI e fotografia das funções de admin ok');
   const r=spawnSync(process.execPath,[path.join(root,'tools/versao.cjs'),'--conferir',...todos],{cwd:root,encoding:'utf8'});
   assert.equal(r.status,0,'versões divergentes:\n'+r.stdout.split('\n').filter(l=>l.startsWith('⚠')).join('\n'));
   console.log('auditoria 29/11: '+todos.size+' arquivos com a mesma versão em todo lugar');
+}
+
+// 7) Script principal num arquivo próprio, carregado no mesmo ponto e do mesmo jeito (sem defer/async)
+{
+  const cru=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const tags=cru.match(/<script[^>]*index-principal\.js[^>]*><\/script>/g)||[];
+  assert.equal(tags.length,1,'index-principal.js carregado uma vez');
+  assert(!/defer|async|type=/.test(tags[0]),'carregado como o script embutido era: na hora, em ordem');
+  assert(!/<script>\s*window\.TW_JOGOS_SEM_LOGIN/.test(cru),'o código não ficou duplicado no index.html');
+  assert(fs.readFileSync(path.join(root,'index-principal.js'),'utf8').includes('window.TW_JOGOS_SEM_LOGIN = false;'),'conteúdo no arquivo novo');
+  console.log('auditoria 29/11: script principal em index-principal.js');
 }

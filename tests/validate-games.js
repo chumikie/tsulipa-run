@@ -354,7 +354,7 @@ for(const fn of ["top_scores","comprar_visual","admin_acao","hubCardsUI","contaR
 try{
   // Etapa 7 da refatoração: as funções do controlador moram em hub.js e as variáveis com estado
   // ficam no index.html; o teste junta os dois trechos (a ordem das declarações não importa aqui).
-  const hubSrc=read("hub.js"),idx=read("index.html");
+  const hubSrc=read("hub.js"),idx=require('./index-montado.js')();
   const hA=hubSrc.indexOf("var twPreviewJogoAnterior = null;"),hF=hubSrc.indexOf("function twPreviewFecharJogo(",hA);
   const hB=hF<0?-1:hF+10+hubSrc.slice(hF+10).search(/\n(function|var) /);
   const iA=idx.indexOf("var twPreviewTextos = "),iB=idx.indexOf("(function twPreviewPrepararJanelas(){",iA);
@@ -544,7 +544,7 @@ try{
 
 // Saved avatar colors are read by the game Canvas and by the Profile preview.
 try{
-  const html=read("index.html");
+  const html=require('./index-montado.js')();
   const start=html.indexOf("// --- CARREGAMENTO AUTOMÁTICO DO VISUAL E ROUPAS SALVAS ---");
   // Etapa 8 da refatoração: saveCu() mudou para centerrun.js; o carregador termina no catch depois de "CU.img = CU.hair;".
   const fimCU=html.indexOf("CU.img = CU.hair;",start),fimCatch=fimCU<0?-1:html.indexOf("} catch(e) {}",fimCU);

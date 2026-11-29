@@ -8,7 +8,7 @@ const assert = require("node:assert");
 const test = require("node:test");
 const raiz = path.join(__dirname, "..");
 const demo = fs.readFileSync(path.join(raiz, "demo.js"), "utf8");
-const html = fs.readFileSync(path.join(raiz, "index.html"), "utf8");
+const html = require('./index-montado.js')();
 
 function carregar(hostname, search){
   const win = { addEventListener(){}, location:{ hostname, search } };

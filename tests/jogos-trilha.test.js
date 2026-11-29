@@ -19,7 +19,7 @@ test('jogos-trilha: quatro trilhas sintetizadas, sem arquivos de áudio', () => 
 
 test('jogos-trilha: a música da cidade cede a vez e os jogos usam os efeitos novos', () => {
   assert.match(ler('centerrun.js'), /twJogoNovoAberto==='function'&&!!twJogoNovoAberto\(\)/);
-  const html = ler('index.html');
+  const html = require('./index-montado.js')();
   assert.ok(html.indexOf('battle.js?v=') < html.indexOf('jogos-trilha.js?v='), 'carrega depois dos jogos');
   assert.match(ler('studio.js'), /twJogoSom\('flash'\)/);
   assert.match(ler('bloom.js'), /twJogoSom\(k\)/);

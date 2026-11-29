@@ -2,7 +2,7 @@
 // Handshake⭐Event! e Happy⭐Cafe! sob demanda: só a base (jogos-base.js) carrega na abertura.
 const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const raiz=path.join(__dirname,'..'),ler=f=>fs.readFileSync(path.join(raiz,f),'utf8');
-const html=ler('index.html'),base=ler('jogos-base.js'),hs=ler('handshake.js'),cf=ler('cafe.js');
+const html=require('./index-montado.js')(),base=ler('jogos-base.js'),hs=ler('handshake.js'),cf=ler('cafe.js');
 for(const f of ['handshake','cafe','cafe-gorjeta','cafe-vip','cafe-duplo','flores'])
   assert.ok(!new RegExp('<script src="\\./'+f+'\\.js').test(html),f+'.js não carrega na abertura');
 assert.ok(/<script src="\.\/jogos-base\.js\?v=\d+"><\/script>/.test(html),'base carrega na abertura');

@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 const ler = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 const RECORDE = { cr_fever:450, cr_ima:1000, cr_mega:1800, cr_alien:2800, cr_center:5000, cr_solo:10000, cr_capitao:15000, cr_ace:30000, cr_kami:50000 };
-const html = ler('index.html'), adm = ler('admin.js'), sql = ler('supabase/migrations/20261122120000_roupas_center_run.sql');
+const html = require('./index-montado.js')(), adm = ler('admin.js'), sql = ler('supabase/migrations/20261122120000_roupas_center_run.sql');
 
 // lista "Roupa" do menu: cada look com o recorde que libera; o mesmo número no admin e no banco
 for (const [k, r] of Object.entries(RECORDE)) {

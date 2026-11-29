@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'karaoke-time.html'),'utf8');
 const js=fs.readFileSync(path.join(root,'karaoke-news-photo.js'),'utf8');
-const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const index=require('./index-montado.js')();
 const jornal=fs.readFileSync(path.join(root,'jornal.js'),'utf8');
 const foto=require('../karaoke-news-photo.js');
 

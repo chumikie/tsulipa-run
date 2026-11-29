@@ -38,7 +38,7 @@ for(const f of ['centerrun.js','karaoke-time.html','sora-jump.html']){
   assert(/\{n:'Tsu',[^}]*baixo:'bermuda'\}/.test(s)&&/\{n:'Lirika',[^}]*baixo:'saia'\}/.test(s)&&/\{n:'Pati',[^}]*baixo:'bermuda'\}/.test(s),f+': Tsu bermuda, Lirika saia, Pati bermuda');
 }
 for(const f of ['index.html','karaoke-time.html','sora-jump.html'])assert(/<script src="\.\/tw-avatar-roupa\.js\?v=\d+"><\/script>/.test(ler(f)),f+' carrega tw-avatar-roupa.js');
-const perfil=ler('perfil.js'),index=ler('index.html');
+const perfil=ler('perfil.js'),index=require('./index-montado.js')();
 assert(perfil.includes('data-m="baixo"')&&perfil.includes("if(v === 'saia' || v === 'bermuda') c.baixo = v;"),'Montar Idol tem Saia/Bermuda e o perfil só aceita esses valores');
 assert(index.includes("'outcol', 'legcol', 'baixo', 'hat'")&&index.includes("item.baixo === 'saia' || item.baixo === 'bermuda'"),'campo salvo no avatar e no save dos personagens');
 assert(ler('centerrun.js').includes("baixo: c.baixo||''"),'saveCu guarda a parte de baixo de cada personagem');

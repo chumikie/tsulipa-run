@@ -68,7 +68,7 @@ test('o motor só desenha: não toca em save, banco, saldo ou inventário, e só
   const s=read('tw-avatar-camadas.js').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');   // só o código
   assert.doesNotMatch(s,/localStorage|sessionStorage|contaRpc|supabase|starT|collectedPartners|indexedDB/);
   assert.match(read('tw-avatar-camadas.js'),/\[\?&\]arte=/);
-  const html=read('index.html');
+  const html=require('./index-montado.js')();
   assert.ok(html.indexOf('tw-avatar-camadas.js?v=')>html.indexOf('centerrun.js?v='),'motor carrega depois do drawChar');
 });
 

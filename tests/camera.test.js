@@ -2,7 +2,7 @@
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const ler = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const cam = ler('tw-camera.js'), html = ler('index.html');
+const cam = ler('tw-camera.js'), html = require('./index-montado.js')();
 assert.match(html, /<script defer src="\.\/tw-camera\.js\?v=\d+"><\/script>/, 'index carrega tw-camera.js');
 for (const l of ['pt', 'en', 'es', 'id', 'th', 'ja']) for (const k of ['moldura', 'quadro', 'salvar', 'fechar', 'perto']) assert.match(cam.split(k + ':{')[1] || '', new RegExp('^[^}]*' + l + ':'), k + ' em ' + l);
 assert.match(cam, /window\.addEventListener\('keydown'[\s\S]*?stopImmediatePropagation[\s\S]*?\}, true\)/, 'Esc fecha só a câmera');

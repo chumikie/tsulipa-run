@@ -111,6 +111,7 @@ A revisão de jogabilidade traz treino de cabo e caixa de som no Center⭐Run!, 
 - Roupa como prêmio do nível 3 do bairro.
 
 **Banco: migração a aplicar quando a dona pedir**
+- Propostas de 29/11 em `supabase/sql/proposta/` (leitura do banco negada nesta sessão: conferir com `pg_get_functiondef` antes de aplicar): `20261129_passatempos_cinco.sql` (Chamada da plateia e Quiz pagam; só os 3 primeiros do dia, teto ★15) e `20261129_insignias_jogos.sql` (`insignias_jogos_novas`; somar em `public.insignias`). Teste: `supabase/tests/novidades_20261129_pg.sh` (também no CI).
 - `supabase/migrations/20261129120000_auditoria_indices_e_medicao.sql` (Ainda não aplicada): 4 índices do concurso de visual + `medir_abertura` (visitante e jogador mandam) e `admin_medicoes_abertura` (só admin). Testada em `supabase/tests/auditoria_20261129_pg.sh` (também no CI). Até aplicar, o site tenta mandar a medição e falha em silêncio; o painel do admin não mostra a caixa.
 
 **Código**

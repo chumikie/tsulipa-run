@@ -193,5 +193,5 @@ test('parte 6: bicolor no admin, Responder recado, vitórias do Battle na semana
   assert.match(ler('perfil-tela.js'), /data-perfresp="/); assert.match(ler('tw-conquistas.js'), /function responder\(nick\)/);
   assert.match(ler('tw-celular.js'), /thj\('vitSemana', \{n:\+sm\.battle\}\)/);
   const pa = ler('tw-passatempos.js');
-  assert.doesNotMatch(pa, /jogarColorir/, 'Colorir foi removido'); assert.equal((pa.match(/<canvas data-nitido="0"/g) || []).length, 3, 'canvas dos passatempos cuidam da própria nitidez');
+  assert.doesNotMatch(pa, /jogarColorir/, 'Colorir foi removido'); assert.equal((pa.match(/<canvas data-nitido="0"/g) || []).length, 4, 'canvas dos passatempos cuidam da própria nitidez (29/11: + Chamada da plateia)');
 });

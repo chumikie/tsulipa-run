@@ -2,7 +2,9 @@
    Inspirados nos joguinhos antigos do site da Turma da Mônica: caça-palavras, 5 diferenças e labirinto, rápidos,
    desenhados aqui mesmo no Canvas e iguais para todo mundo no mesmo dia (sorteio pelo dia de Brasília).
    Cada um vale ★5 uma vez por dia (passatempo_feito); fazer os três no mesmo dia dá a insígnia 🧩 Passatempo em dia.
-   Entra no "Hoje" e no Menu. Atalhos: [data-twpa="abrir"] e [data-twpa="caca"|"dif"|"lab"].
+   29/11/2026: mais dois, Chamada da plateia e Quiz da semana. Continuam valendo ★ só os 3 primeiros do dia (teto ★15);
+   os novos só pagam depois da migração supabase/sql/proposta/20261129_passatempos_cinco.sql (até lá, só diversão).
+   Entra no "Hoje" e no Menu. Atalhos: [data-twpa="abrir"] e [data-twpa="caca"|"dif"|"lab"|"plateia"|"quiz"].
    API: window.TW_PASSA = {t, feitos, abrir, contaMudou}. */
 (function(){
   'use strict';
@@ -38,9 +40,23 @@
     pintou:{"pt":"Cor aplicada.","en":"Color applied.","es":"Color aplicado.","id":"Warna diterapkan.","th":"ระบายสีแล้ว","ja":"色をぬりました。"},
     objeto:{"pt":"Objeto {n} de {t}. Enter para conferir.","en":"Object {n} of {t}. Enter to check.","es":"Objeto {n} de {t}. Enter para comprobar.","id":"Objek {n} dari {t}. Enter untuk memeriksa.","th":"วัตถุ {n} จาก {t} กด Enter เพื่อตรวจสอบ","ja":"オブジェクト {n}/{t}。Enterでチェック。"},
     difTeclas:{"pt":"Encontre as diferenças. Setas escolhem um objeto; Enter confere.","en":"Find the differences. Arrows select an object; Enter checks.","es":"Encuentra las diferencias. Las flechas eligen un objeto; Enter comprueba.","id":"Cari perbedaan. Panah memilih objek; Enter memeriksa.","th":"ค้นหาจุดต่าง ใช้ลูกศรเลือกวัตถุและ Enter เพื่อตรวจสอบ","ja":"まちがいさがし。矢印で選び、Enterでチェック。"},
+    plateia:{pt:'Chamada da plateia',en:'Crowd call',es:'Grito del público',id:'Seruan penonton',th:'เสียงเชียร์จากผู้ชม',ja:'コール＆MIX'},
+    quiz:{pt:'Quiz da semana',en:'Weekly quiz',es:'Quiz de la semana',id:'Kuis mingguan',th:'ควิซประจำสัปดาห์',ja:'今週のクイズ'},
+    escolha:{pt:'escolha 3 dos 5',en:'pick 3 of the 5',es:'elige 3 de los 5',id:'pilih 3 dari 5',th:'เลือก 3 จาก 5',ja:'5つから3つ選んでね'},
+    extra:{pt:'só diversão',en:'just for fun',es:'solo diversión',id:'sekadar seru',th:'เล่นสนุก',ja:'おたのしみ'},
+    plaDica:{pt:'Toque (ou aperte Espaço) quando a fala chegar no círculo. Acerte 12 de 16.',en:'Tap (or press Space) when the call reaches the circle. Hit 12 of 16.',es:'Toca (o pulsa Espacio) cuando el grito llegue al círculo. Acierta 12 de 16.',id:'Ketuk (atau tekan Spasi) saat seruan sampai di lingkaran. Kena 12 dari 16.',th:'แตะ (หรือกด Space) เมื่อคำเชียร์ถึงวงกลม ให้โดน 12 จาก 16',ja:'コールが円に来たらタップ（またはスペース）。16回中12回成功で達成。'},
+    comecar:{pt:'Começar',en:'Start',es:'Empezar',id:'Mulai',th:'เริ่ม',ja:'スタート'},
+    plaPlacar:{pt:'{n}/16 no tempo',en:'{n}/16 on time',es:'{n}/16 a tiempo',id:'{n}/16 tepat waktu',th:'ตรงจังหวะ {n}/16',ja:'タイミング {n}/16'},
+    plaQuase:{pt:'{n}/16: quase! Precisa de 12. Tente de novo.',en:'{n}/16: so close! You need 12. Try again.',es:'{n}/16: ¡casi! Necesitas 12. Inténtalo de nuevo.',id:'{n}/16: hampir! Perlu 12. Coba lagi.',th:'{n}/16: เกือบแล้ว! ต้อง 12 ลองอีกครั้ง',ja:'{n}/16：おしい！12回必要。もう一度。'},
+    quizDica:{pt:'5 perguntas sobre o trio e o TsuLiPa⭐World. Acerte 4 para valer.',en:'5 questions about the trio and TsuLiPa⭐World. Get 4 right to count.',es:'5 preguntas sobre el trío y TsuLiPa⭐World. Acierta 4 para que cuente.',id:'5 pertanyaan tentang trio dan TsuLiPa⭐World. Benar 4 agar dihitung.',th:'5 คำถามเกี่ยวกับทริโอและ TsuLiPa⭐World ตอบถูก 4 ข้อจึงนับ',ja:'トリオとTsuLiPa⭐Worldのクイズ5問。4問正解で達成。'},
+    quizN:{pt:'Pergunta {n} de 5',en:'Question {n} of 5',es:'Pregunta {n} de 5',id:'Pertanyaan {n} dari 5',th:'คำถามที่ {n} จาก 5',ja:'第{n}問 / 5'},
+    quizCerto:{pt:'Isso! ✓',en:'Right! ✓',es:'¡Eso! ✓',id:'Benar! ✓',th:'ถูกต้อง! ✓',ja:'正解！✓'},
+    quizErrado:{pt:'Era: {r}',en:'It was: {r}',es:'Era: {r}',id:'Jawabannya: {r}',th:'คำตอบคือ: {r}',ja:'正解は：{r}'},
+    quizFim:{pt:'{n}/5 certas. Precisa de 4: tente de novo.',en:'{n}/5 right. You need 4: try again.',es:'{n}/5 correctas. Necesitas 4: inténtalo de nuevo.',id:'{n}/5 benar. Perlu 4: coba lagi.',th:'ถูก {n}/5 ต้อง 4 ข้อ ลองอีกครั้ง',ja:'{n}/5問正解。4問必要：もう一度。'},
+    seguir:{pt:'Próxima',en:'Next',es:'Siguiente',id:'Berikutnya',th:'ถัดไป',ja:'つぎへ'},
     insignia:{pt:'Os 3 passatempos de hoje! 🧩',en:'All 3 puzzles today! 🧩',es:'¡Los 3 pasatiempos de hoy! 🧩',id:'3 teka-teki hari ini! 🧩',th:'ครบ 3 เกมวันนี้! 🧩',ja:'今日の3つ全部！🧩'}
   };
-  var PREMIO = 5, TIPOS = ['caca', 'dif', 'lab'];
+  var PREMIO = 5, TIPOS = ['caca', 'dif', 'lab', 'plateia', 'quiz'], PAGOS = 3, NOVOS = ['plateia', 'quiz'];   // 29/11: 5 passatempos, os 3 primeiros do dia valem ★ (o teto diário continua ★15)
   function L(){ var l = typeof LANG === 'string' ? LANG : 'pt'; return TXT.tit[l] ? l : 'pt'; }
   function t(k, v){ var s = (TXT[k] && (TXT[k][L()] || TXT[k].pt)) || k; return s.replace(/\{(\w+)\}/g, function(_, n){ return v && v[n] != null ? v[n] : ''; }); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -57,12 +73,12 @@
   function sorteio(s){ var a = semente(s); return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var r = Math.imul(a ^ a >>> 15, 1 | a); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
 
   // ---------- o que já foi feito hoje ----------
-  var feitosSrv = null, feitosDia = '';
+  var feitosSrv = null, feitosDia = '', servidorNovos = true;   // vira false se o servidor ainda recusar os tipos novos (migração não aplicada)
   function chaveLocal(){ return 'tw_passa:' + hoje(); }
   function feitos(){
     var loc = (lerLS(chaveLocal()) || '').split(',').filter(Boolean);
     var srv = feitosDia === hoje() && feitosSrv ? feitosSrv : [];
-    return TIPOS.filter(function(k){ return loc.indexOf(k) >= 0 || srv.indexOf(k) >= 0; });
+    return TIPOS.filter(function(k){ if(NOVOS.indexOf(k) >= 0 && logado() && !servidorNovos) return srv.indexOf(k) >= 0; return loc.indexOf(k) >= 0 || srv.indexOf(k) >= 0; });
   }
   function carregar(){
     if(!logado()) return;
@@ -80,7 +96,7 @@
         feitosSrv = (feitosDia === hoje() && feitosSrv ? feitosSrv : []).concat([tipo]); feitosDia = hoje();
         if(r.pago){ if(typeof r.stars === 'number' && typeof starT !== 'undefined'){ starT = r.stars; gravarLS('brs48cr_st', starT); if(typeof setBest === 'function') setBest(); } aviso(t('ganhou', {j:t(tipo), p:r.premio || PREMIO}), '🌟'); status(t('pronto') + ' +★' + (r.premio || PREMIO)); }
         else status(t('pronto'));
-      } else status(t('pronto'));
+      } else { if(r && r.erro === 'tipo' && NOVOS.indexOf(tipo) >= 0) servidorNovos = false; status(t('pronto')); }
       redesenhar();
     }).catch(function(){ status(t('pronto')); redesenhar(); });
   }
@@ -122,8 +138,8 @@
     var f = feitos();
     janela(topo() + '<ul class="twpa-lista">' + TIPOS.map(function(k){
       var ok = f.indexOf(k) >= 0;
-      return '<li><button type="button" class="twpa-item' + (ok ? ' ok' : '') + '" data-twpa="' + k + '"><span class="twpa-ic" aria-hidden="true">' + icone(k) + '</span><b>' + esc(t(k)) + '</b><em>' + (ok ? '✓' : '★' + PREMIO) + '</em></button></li>';
-    }).join('') + '</ul><p class="twk-nota">' + esc(f.length >= 3 ? t('subOk') : t('sub', {f:f.length, p:PREMIO})) + '</p><div class="btns"><button type="button" class="btn alt" data-twpa-x>' + esc(t('fechar')) + '</button></div>');
+      return '<li><button type="button" class="twpa-item' + (ok ? ' ok' : '') + '" data-twpa="' + k + '"><span class="twpa-ic" aria-hidden="true">' + icone(k) + '</span><b>' + esc(t(k)) + '</b><em>' + (ok ? '✓' : f.length >= PAGOS ? esc(t('extra')) : '★' + PREMIO) + '</em></button></li>';
+    }).join('') + '</ul><p class="twk-nota">' + esc(f.length >= PAGOS ? t('subOk') : t('sub', {f:f.length, p:PREMIO}) + ' · ' + t('escolha')) + '</p><div class="btns"><button type="button" class="btn alt" data-twpa-x>' + esc(t('fechar')) + '</button></div>');
   }
   function aviso1(tipo){ return feitos().indexOf(tipo) >= 0 ? '<p class="twk-nota">' + esc(t('jaFeito')) + '</p>' : ''; }
 
@@ -149,7 +165,7 @@
     x.restore();
   }
   function icone(k){
-    var p={caca:'<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M10 11h3m6 0h3M10 17h12m-12 6h3m6 0h3"/>',dif:'<circle cx="13" cy="13" r="8"/><path d="m19 19 8 8M10 13h6m-3-3v6"/>',lab:'<path d="M5 12V5h22v22H5v-9h8V11h7v10h-7"/>'};
+    var p={plateia:'<path d="M6 20c0-4 3-7 7-7h2l9-6v22l-9-6h-2c-1 0-2 0-3-1"/><path d="M9 20l2 7h4l-1-6"/>',quiz:'<circle cx="16" cy="16" r="11"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v1"/><path d="M16 23v.5"/>',caca:'<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M10 11h3m6 0h3M10 17h12m-12 6h3m6 0h3"/>',dif:'<circle cx="13" cy="13" r="8"/><path d="m19 19 8 8M10 13h6m-3-3v6"/>',lab:'<path d="M5 12V5h22v22H5v-9h8V11h7v10h-7"/>'};
     return '<svg class="twpa-icone" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">'+(p[k]||p.caca)+'</svg>';
   }
 
@@ -329,19 +345,146 @@
     }};
   }
 
+  // ---------- chamada da plateia (29/11/2026) ----------
+  // As falas da torcida de idol (o "MIX" japonês e os nomes do trio) chegam ao círculo no ritmo; 16 por partida, iguais
+  // para todo mundo no dia. Acertar 12 no tempo (±200 ms) conclui. Metrônomo pelo mesmo beep do jogo.
+  var FALAS = ['TIGER!', 'FIRE!', 'CYBER!', 'FIBER!', 'DIVER!', 'VIBER!', 'JYA-JYA!', 'HAI!', 'FU-FU!', 'OI!', 'TSU!', 'LIRIKA!', 'PATI!', 'L-O-V-E!'];
+  function montarPlateia(){
+    var r = sorteio(hoje() + ':plateia'), beat = 500, deixas = [], b = 4;
+    while(deixas.length < 16){ deixas.push({b:b, txt:FALAS[Math.floor(r() * FALAS.length)], st:''}); b += r() < .25 ? 2 : 1; }
+    return {beat:beat, deixas:deixas, fim:(b + 2) * beat};
+  }
+  function desenharPlateia(cv, P, agora){
+    var W = 320, H = 170, dpr = Math.min(2, window.devicePixelRatio || 1), x = cv.getContext('2d');
+    if(cv.width !== W * dpr){ cv.width = W * dpr; cv.height = H * dpr; }
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2b1b55'); gr.addColorStop(1, '#5a2bc4'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    for(var i = 0; i < 18; i++){ x.fillStyle = ['#ff6fb5', '#b6ff3b', '#4169e1', '#ffd166'][i % 4]; x.globalAlpha = .55; x.fillRect(8 + i * 17.5, 132 + (i % 3) * 6 - (P.t0 && Math.floor((agora - P.t0) / P.beat) % 2 === i % 2 ? 4 : 0), 4, 22); }   // lightsticks
+    x.globalAlpha = 1; x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 82); x.lineTo(W, 82); x.stroke();
+    x.strokeStyle = '#ffd166'; x.lineWidth = 4; x.beginPath(); x.arc(56, 82, 22, 0, Math.PI * 2); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 13px "M PLUS Rounded 1c",sans-serif';
+    P.deixas.forEach(function(d){
+      if(d.st === 'ok') return;
+      var dt = P.t0 ? (P.t0 + d.b * P.beat - agora) : (d.b * P.beat), px = 56 + dt / 1000 * 270;
+      if(px < -40 || px > W + 60) return;
+      var w = x.measureText(d.txt).width + 18;
+      x.fillStyle = d.st === 'erro' ? 'rgba(255,255,255,.25)' : '#ff6fb5'; x.beginPath(); if(x.roundRect) x.roundRect(px - w / 2, 70, w, 24, 12); else x.rect(px - w / 2, 70, w, 24); x.fill();
+      x.fillStyle = '#fff'; x.fillText(d.txt, px, 82.5);
+    });
+    var n = P.deixas.filter(function(d){ return d.st === 'ok'; }).length;
+    x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '800 12px "M PLUS Rounded 1c",sans-serif'; x.fillText(t('plaPlacar', {n:n}), 10, 18);
+  }
+  function jogarPlateia(){
+    var P = montarPlateia();
+    janela(topo('plateia') + '<p class="twk-txt">' + esc(t('plaDica')) + '</p>' + aviso1('plateia') +
+      '<canvas data-nitido="0" tabindex="0" class="twpa-cv" data-pla="1" aria-label="' + esc(t('plateia')) + '"></canvas>' +
+      '<div class="btns"><button type="button" class="btn" data-pla-ir="1" data-twpa-foco>' + esc(t('comecar')) + '</button></div>' + rodape());
+    var cv = ov.querySelector('[data-pla]'), ir = ov.querySelector('[data-pla-ir]'), meu = {tipo:'plateia'}, ativo = false;
+    desenharPlateia(cv, P, 0);
+    function quadro(){
+      if(jogo !== meu || !cv.isConnected){ ativo = false; return; }
+      var agora = performance.now(), b = Math.floor((agora - P.t0) / P.beat);
+      if(b !== P.ultBeat && b >= 0){ P.ultBeat = b; som(b % 4 ? 880 : 1320, .03); }
+      P.deixas.forEach(function(d){ if(!d.st && agora - (P.t0 + d.b * P.beat) > 200) d.st = 'erro'; });
+      desenharPlateia(cv, P, agora);
+      if(agora - P.t0 > P.fim){ ativo = false; terminar(); return; }
+      requestAnimationFrame(quadro);
+    }
+    function terminar(){
+      var n = P.deixas.filter(function(d){ return d.st === 'ok'; }).length;
+      if(n >= 12){ efeito(cv, 'twpa-acerto'); concluir('plateia'); } else { status(t('plaQuase', {n:n})); P = montarPlateia(); ir.hidden = false; ir.textContent = t('recomecar'); }
+    }
+    function bater(){
+      if(!ativo) return;
+      var agora = performance.now(), melhor = null, dist = 999;
+      P.deixas.forEach(function(d){ if(d.st) return; var q = Math.abs(agora - (P.t0 + d.b * P.beat)); if(q < dist){ dist = q; melhor = d; } });
+      if(melhor && dist <= 200){ melhor.st = 'ok'; som(dist <= 90 ? 1568 : 1175, .06); } else { som(262, .04); efeito(cv, 'twpa-erro'); }
+    }
+    ir.addEventListener('click', function(){ ir.hidden = true; P.t0 = performance.now() + 600; P.ultBeat = -1; P.deixas.forEach(function(d){ d.st = ''; }); ativo = true; try{ cv.focus(); }catch(e){} requestAnimationFrame(quadro); });
+    cv.addEventListener('pointerdown', function(e){ e.preventDefault(); bater(); });
+    cv.addEventListener('keydown', function(e){ if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); bater(); } });
+    jogo = meu;
+  }
+
+  // ---------- quiz da semana (29/11/2026) ----------
+  // Só fatos que o próprio jogo já mostra (calendário, ficha do trio, nomes dos jogos). 5 perguntas por semana,
+  // as mesmas para todo mundo (sorteio pela semana de Brasília). Acertar 4 conclui. A dona pode trocar o banco à vontade.
+  function T6(pt, en, es, id, th, ja){ return {pt:pt, en:en, es:es, id:id, th:th, ja:ja}; }
+  var QUIZ = [
+    {p:T6('Quando é o aniversário do Tsu?', "When is Tsu's birthday?", '¿Cuándo es el cumpleaños de Tsu?', 'Kapan ulang tahun Tsu?', 'วันเกิดของ Tsu คือวันไหน?', 'Tsuの誕生日は？'),
+     o:[T6('5 de setembro', 'September 5', '5 de septiembre', '5 September', '5 กันยายน', '9月5日'), T6('23 de setembro', 'September 23', '23 de septiembre', '23 September', '23 กันยายน', '9月23日'), T6('13 de novembro', 'November 13', '13 de noviembre', '13 November', '13 พฤศจิกายน', '11月13日')], c:0},
+    {p:T6('Quando é o aniversário do Pati?', "When is Pati's birthday?", '¿Cuándo es el cumpleaños de Pati?', 'Kapan ulang tahun Pati?', 'วันเกิดของ Pati คือวันไหน?', 'Patiの誕生日は？'),
+     o:[T6('23 de setembro', 'September 23', '23 de septiembre', '23 September', '23 กันยายน', '9月23日'), T6('5 de setembro', 'September 5', '5 de septiembre', '5 September', '5 กันยายน', '9月5日'), T6('27 de outubro', 'October 27', '27 de octubre', '27 Oktober', '27 ตุลาคม', '10月27日')], c:0},
+    {p:T6('Em que mês a Lirika faz aniversário?', "In which month is Lirika's birthday?", '¿En qué mes cumple años Lirika?', 'Di bulan apa Lirika berulang tahun?', 'Lirika เกิดเดือนอะไร?', 'Lirikaの誕生月は？'),
+     o:[T6('Maio', 'May', 'Mayo', 'Mei', 'พฤษภาคม', '5月'), T6('Agosto', 'August', 'Agosto', 'Agustus', 'สิงหาคม', '8月'), T6('Setembro', 'September', 'Septiembre', 'September', 'กันยายน', '9月')], c:0},
+    {p:T6('Em que ano o BRS48 começou?', 'In which year did BRS48 start?', '¿En qué año empezó BRS48?', 'Tahun berapa BRS48 dimulai?', 'BRS48 เริ่มต้นปีไหน?', 'BRS48が始まった年は？'),
+     o:[T6('2015', '2015', '2015', '2015', '2015', '2015年'), T6('2021', '2021', '2021', '2021', '2021', '2021年'), T6('2026', '2026', '2026', '2026', '2026', '2026年')], c:0},
+    {p:T6('Quando o trio entrou na Draft 1st Generation?', 'When did the trio join the Draft 1st Generation?', '¿Cuándo entró el trío en la Draft 1st Generation?', 'Kapan trio bergabung dengan Draft 1st Generation?', 'ทริโอเข้าร่วม Draft 1st Generation เมื่อไหร่?', 'トリオがDraft 1st Generationに入ったのは？'),
+     o:[T6('Agosto de 2021', 'August 2021', 'Agosto de 2021', 'Agustus 2021', 'สิงหาคม 2021', '2021年8月'), T6('Novembro de 2015', 'November 2015', 'Noviembre de 2015', 'November 2015', 'พฤศจิกายน 2015', '2015年11月'), T6('Maio de 2023', 'May 2023', 'Mayo de 2023', 'Mei 2023', 'พฤษภาคม 2023', '2023年5月')], c:0},
+    {p:T6('Qual é a cor da Lirika no jogo?', "What is Lirika's color in the game?", '¿Cuál es el color de Lirika en el juego?', 'Apa warna Lirika di game?', 'สีของ Lirika ในเกมคือสีอะไร?', 'ゲームでのLirikaの色は？'),
+     o:[T6('Verde-limão', 'Lime green', 'Verde lima', 'Hijau limau', 'เขียวมะนาว', 'ライムグリーン'), T6('Roxo', 'Purple', 'Morado', 'Ungu', 'ม่วง', 'むらさき'), T6('Azul', 'Blue', 'Azul', 'Biru', 'น้ำเงิน', 'あお')], c:0},
+    {p:T6('Qual é a cor do Pati no jogo?', "What is Pati's color in the game?", '¿Cuál es el color de Pati en el juego?', 'Apa warna Pati di game?', 'สีของ Pati ในเกมคือสีอะไร?', 'ゲームでのPatiの色は？'),
+     o:[T6('Azul', 'Blue', 'Azul', 'Biru', 'น้ำเงิน', 'あお'), T6('Verde-limão', 'Lime green', 'Verde lima', 'Hijau limau', 'เขียวมะนาว', 'ライムグリーン'), T6('Rosa', 'Pink', 'Rosa', 'Merah muda', 'ชมพู', 'ピンク')], c:0},
+    {p:T6('Qual é a cor do Tsu no jogo?', "What is Tsu's color in the game?", '¿Cuál es el color de Tsu en el juego?', 'Apa warna Tsu di game?', 'สีของ Tsu ในเกมคือสีอะไร?', 'ゲームでのTsuの色は？'),
+     o:[T6('Roxo', 'Purple', 'Morado', 'Ungu', 'ม่วง', 'むらさき'), T6('Azul', 'Blue', 'Azul', 'Biru', 'น้ำเงิน', 'あお'), T6('Verde-limão', 'Lime green', 'Verde lima', 'Hijau limau', 'เขียวมะนาว', 'ライムグリーン')], c:0},
+    {p:T6('Em qual jogo você planta flores?', 'In which game do you grow flowers?', '¿En qué juego plantas flores?', 'Di game mana kamu menanam bunga?', 'เกมไหนที่ได้ปลูกดอกไม้?', 'お花を育てるゲームは？'),
+     o:[T6('Bloom⭐Garden!', 'Bloom⭐Garden!', 'Bloom⭐Garden!', 'Bloom⭐Garden!', 'Bloom⭐Garden!', 'Bloom⭐Garden!'), T6('Sora⭐Jump!', 'Sora⭐Jump!', 'Sora⭐Jump!', 'Sora⭐Jump!', 'Sora⭐Jump!', 'Sora⭐Jump!'), T6('Idol⭐Battle!', 'Idol⭐Battle!', 'Idol⭐Battle!', 'Idol⭐Battle!', 'Idol⭐Battle!', 'Idol⭐Battle!')], c:0},
+    {p:T6('Em qual jogo você monta a foto do dia?', 'In which game do you make the photo of the day?', '¿En qué juego armas la foto del día?', 'Di game mana kamu membuat foto hari ini?', 'เกมไหนที่ได้ถ่ายรูปประจำวัน?', '今日の一枚を作るゲームは？'),
+     o:[T6('Photo⭐Studio!', 'Photo⭐Studio!', 'Photo⭐Studio!', 'Photo⭐Studio!', 'Photo⭐Studio!', 'Photo⭐Studio!'), T6('Happy⭐Cafe!', 'Happy⭐Cafe!', 'Happy⭐Cafe!', 'Happy⭐Cafe!', 'Happy⭐Cafe!', 'Happy⭐Cafe!'), T6('Karaoke⭐Time!', 'Karaoke⭐Time!', 'Karaoke⭐Time!', 'Karaoke⭐Time!', 'Karaoke⭐Time!', 'Karaoke⭐Time!')], c:0},
+    {p:T6('Quem acompanha você no Sora⭐Jump!?', 'Who keeps you company in Sora⭐Jump!?', '¿Quién te acompaña en Sora⭐Jump!?', 'Siapa yang menemanimu di Sora⭐Jump!?', 'ใครเป็นเพื่อนคุณใน Sora⭐Jump!?', 'Sora⭐Jump!で一緒にいるのは？'),
+     o:[T6('Chu', 'Chu', 'Chu', 'Chu', 'Chu', 'Chu'), T6('Koali', 'Koali', 'Koali', 'Koali', 'Koali', 'Koali'), T6('Pucchi', 'Pucchi', 'Pucchi', 'Pucchi', 'Pucchi', 'Pucchi')], c:0},
+    {p:T6('Quando o TsuLiPa⭐World foi lançado?', 'When was TsuLiPa⭐World launched?', '¿Cuándo se lanzó TsuLiPa⭐World?', 'Kapan TsuLiPa⭐World diluncurkan?', 'TsuLiPa⭐World เปิดตัวเมื่อไหร่?', 'TsuLiPa⭐Worldが始まったのは？'),
+     o:[T6('Outubro de 2026', 'October 2026', 'Octubre de 2026', 'Oktober 2026', 'ตุลาคม 2026', '2026年10月'), T6('Agosto de 2021', 'August 2021', 'Agosto de 2021', 'Agustus 2021', 'สิงหาคม 2021', '2021年8月'), T6('Novembro de 2015', 'November 2015', 'Noviembre de 2015', 'November 2015', 'พฤศจิกายน 2015', '2015年11月')], c:0}
+  ];
+  function semanaBr(){ var d = Math.floor((Date.now() - 3 * 36e5) / 864e5) + 3; return Math.floor(d / 7); }   // segunda a domingo, Brasília
+  function montarQuiz(){
+    var r = sorteio('quiz:' + semanaBr()), idx = QUIZ.map(function(_, i){ return i; }), out = [];
+    while(out.length < 5){ var q = QUIZ[idx.splice(Math.floor(r() * idx.length), 1)[0]], ordem = [0, 1, 2];
+      for(var i = 2; i > 0; i--){ var j = Math.floor(r() * (i + 1)), tmp = ordem[i]; ordem[i] = ordem[j]; ordem[j] = tmp; }
+      out.push({p:q.p, o:ordem.map(function(k){ return q.o[k]; }), c:ordem.indexOf(q.c)}); }
+    return out;
+  }
+  function tx6(o){ return o[L()] || o.pt; }
+  function jogarQuiz(){
+    var Q = montarQuiz(), i = 0, certas = 0, respondida = false;
+    function tela(){
+      var q = Q[i];
+      janela(topo('quiz') + '<p class="twk-txt">' + esc(i === 0 ? t('quizDica') : t('quizN', {n:i + 1})) + '</p>' + (i === 0 ? aviso1('quiz') : '') +
+        '<p class="twpa-quiz-p"><b>' + esc(t('quizN', {n:i + 1})) + ':</b> ' + esc(tx6(q.p)) + '</p><div class="twpa-quiz">' +
+        q.o.map(function(o, k){ return '<button type="button" class="btn alt twpa-quiz-o" data-quiz="' + k + '"' + (k === 0 ? ' data-twpa-foco' : '') + '>' + esc(tx6(o)) + '</button>'; }).join('') +
+        '</div><div class="btns"><button type="button" class="btn" data-quiz-seguir hidden>' + esc(t('seguir')) + '</button></div>' + rodape());
+      respondida = false;
+    }
+    jogo = {tipo:'quiz', responder:function(k){
+      if(respondida) return; respondida = true;
+      var q = Q[i], bts = ov.querySelectorAll('[data-quiz]');
+      bts.forEach(function(b, n){ b.disabled = true; if(n === q.c) b.classList.add('twpa-quiz-certa'); else if(n === k) b.classList.add('twpa-quiz-errada'); });
+      if(k === q.c){ certas++; som(1175, .08); status(t('quizCerto')); } else { som(262, .06); status(t('quizErrado', {r:tx6(q.o[q.c])})); }
+      var sg = ov.querySelector('[data-quiz-seguir]'); if(sg){ sg.hidden = false; try{ sg.focus(); }catch(e){} }
+    }, seguir:function(){
+      i++;
+      if(i < Q.length){ tela(); return; }
+      if(certas >= 4){ concluir('quiz'); return; }
+      var n = certas; i = 0; certas = 0; tela(); status(t('quizFim', {n:n}));
+    }};
+    tela();
+  }
+
   // ---------- cliques ----------
   document.addEventListener('click', function(e){
     var el = e.target && e.target.closest ? e.target : null; if(!el) return;
+    var qz = el.closest('[data-quiz]'); if(qz && jogo && jogo.responder){ jogo.responder(+qz.getAttribute('data-quiz')); return; }
+    if(el.closest('[data-quiz-seguir]') && jogo && jogo.seguir){ jogo.seguir(); return; }
     var pc = el.closest('[data-pc]'); if(pc && jogo && jogo.tocar){ jogo.tocar(+pc.getAttribute('data-pc')); return; }
     var sa = el.closest('[data-twpa-seta]'); if(sa && jogo && jogo.tecla){ jogo.tecla(sa.getAttribute('data-twpa-seta')); return; }
     if(el.closest('[data-twpa-dica]') && jogo && jogo.dica){ jogo.dica(); return; }
     var b = el.closest('[data-twpa]'); if(!b) return;
     var k = b.getAttribute('data-twpa');
-    if(k === 'abrir') abrir(); else if(k === 'caca') jogarCaca(); else if(k === 'dif') jogarDif(); else if(k === 'lab') jogarLab();;
+    if(k === 'abrir') abrir(); else if(k === 'caca') jogarCaca(); else if(k === 'dif') jogarDif(); else if(k === 'lab') jogarLab(); else if(k === 'plateia') jogarPlateia(); else if(k === 'quiz') jogarQuiz();
   });
 
   function contaMudou(){ fechar(); feitosSrv = null; feitosDia = ''; carregar(); redesenhar(); }
-  window.TW_PASSA = {t:t, feitos:feitos, abrir:abrir, contaMudou:contaMudou, _montarCaca:montarCaca, _montarLab:montarLab, _montarDif:montarDif};
+  window.TW_PASSA = {t:t, feitos:feitos, abrir:abrir, contaMudou:contaMudou, _montarCaca:montarCaca, _montarLab:montarLab, _montarDif:montarDif, _montarPlateia:montarPlateia, _montarQuiz:montarQuiz, _quiz:QUIZ};
   if(logado()) carregar();
 })();
 

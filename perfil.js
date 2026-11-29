@@ -67,7 +67,13 @@ var PERF_INS = [   // insígnias: [chave (calculada no servidor), emoji, nome, c
   ['jogo_barista', '🧋', 'Barista perfeito', '12 pedidos perfeitos em um turno do Happy⭐Cafe!'],
   ['jogo_memoria', '🤝', 'Memória de fã', 'Combo de 10 acertos no Handshake⭐Event!'],
   ['jogo_caderno', '📒', 'Caderno completo', 'Todas as receitas do Caderno do Happy⭐Cafe!'],
-  ['jogo_passatempo', '🧩', 'Passatempo em dia', 'Os 3 passatempos do dia no mesmo dia']
+  ['jogo_passatempo', '🧩', 'Passatempo em dia', 'Os 3 passatempos do dia no mesmo dia'],
+  // 29/11/2026: os jogos que ainda não davam insígnia (calculadas no servidor depois da migração em supabase/sql/proposta)
+  ['karaoke_voz',   '🎙️', 'Voz de Ouro',     'Músicas cantadas até o fim no Karaoke⭐Time!'],
+  ['jardim_flores', '🌷', 'Mão Verde',       'Flores colhidas no Bloom⭐Garden!'],
+  ['battle_arena',  '⚔️', 'Arena Invicta',   'Vitórias no Idol⭐Battle!'],
+  ['studio_clique', '📸', 'Clique Perfeito', 'Fotos do dia salvas no Photo⭐Studio!'],
+  ['hs_aperto',     '🤝', 'Aperto de Mão',   'Fãs atendidos no Handshake⭐Event!']
 ];
 // Oshi: membros atuais do BRS48, com a cor e o emoji de cada um (lista do Blog de Membros do BRS48, out/2026).
 // Para atualizar, é só mexer nesta lista: [apelido, emoji, cor].
@@ -805,7 +811,7 @@ function perfUltimas(L, adm){
   }).join('');
 }
 // Insígnias que evoluem: [nível 1, nível 2, nível 3, o que conta]. A chave do servidor vira "presenca:2" no nível 2.
-var PERF_TIERS = { duo:[5, 25, 100, 'cenas'], presenca:[7, 30, 100, 'dias diferentes'], maratona:[100, 500, 1000, 'corridas'], amada:[10, 50, 200, 'corações recebidos'], carteiro:[10, 50, 200, 'recados'], amizade:[10, 50, 200, 'corações dados'], fashion:[5, 15, 30, 'compras'] };
+var PERF_TIERS = { karaoke_voz:[10, 50, 200, 'músicas'], jardim_flores:[20, 100, 500, 'flores'], battle_arena:[5, 25, 100, 'vitórias'], studio_clique:[5, 25, 100, 'fotos'], hs_aperto:[50, 250, 1000, 'fãs'], duo:[5, 25, 100, 'cenas'], presenca:[7, 30, 100, 'dias diferentes'], maratona:[100, 500, 1000, 'corridas'], amada:[10, 50, 200, 'corações recebidos'], carteiro:[10, 50, 200, 'recados'], amizade:[10, 50, 200, 'corações dados'], fashion:[5, 15, 30, 'compras'] };
 var perfInsTem = [];
 //→perfInsNv
 //→perfInsHtml

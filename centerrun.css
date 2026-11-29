@@ -128,7 +128,7 @@ canvas{width:100%;height:100%;display:block}
 .btn.alt{background:var(--chip);color:var(--b1);box-shadow:0 5px 0 var(--sub), 0 8px 15px rgba(0,0,0,0.25);border: 2px solid var(--card)}
 .tabs{display:flex;gap:6px;justify-content:center;margin-top:10px}.tabs button{border:0;border-radius:99px;padding:4px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:var(--chip);color:var(--sub)}.tabs button[aria-pressed="true"]{background:#7b3ff0;color:#fff}.tabs button:focus-visible{outline:3px solid var(--pink)}
 .nb{background:var(--pink);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;animation:pl .9s infinite alternate}@keyframes pl{to{transform:scale(1.12)}}
-.lang{display:flex;gap:4px;justify-content:center;margin-bottom:12px}.lang button{border:0;border-radius:99px;padding:4px 9px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;background:var(--chip);color:var(--sub)}.lang button[aria-pressed="true"]{background:#7b3ff0;color:#fff}.lang button:focus-visible{outline:3px solid var(--pink)}
+.lang{display:flex;gap:4px;justify-content:center;margin-bottom:12px}.lang button{border:0;border-radius:99px;padding:4px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:var(--chip);color:var(--sub)}.lang button[aria-pressed="true"]{background:#7b3ff0;color:#fff}.lang button:focus-visible{outline:3px solid var(--pink)}
 .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 /* O Center Run virou uma janela da tela de início, que já tem os links e o tema do Oshi: some com os repetidos.
    Durante a corrida some também a dica e o rodapé (tela limpa, sem toques sem querer) */

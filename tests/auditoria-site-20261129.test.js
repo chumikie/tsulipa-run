@@ -35,3 +35,33 @@ assert(idx.includes('<link rel="preconnect" href="https://fsggtvgbyhchblyazgmt.s
 const man=JSON.parse(ler('manifest.json'));
 assert.equal(man.id,'./');assert.equal(man.start_url,'./');assert.equal(man.lang,'pt-BR');
 console.log('auditoria 29/11: cabeçalhos, contraste, busca e PWA ok');
+
+// 4) Supabase do CDN com integridade (SRI): se o arquivo do jsDelivr mudar, o navegador não roda
+const SRI='sha384-4gGeyPSquYHrZEJmJCQzoCNHpg6DDGf2QladEfZjglbzKQ9rnJtLT7kDFMJS3LIN';
+assert(idx.includes('supabase-js@2.39.0/dist/umd/supabase.js" integrity="'+SRI+'" crossorigin="anonymous"'),'index.html: supabase-js com SRI');
+assert(ler('sora-jump.html').includes("script.integrity='"+SRI+"';script.crossOrigin='anonymous';"),'sora-jump.html: supabase-js com SRI');
+for(const f of ['index.html','sora-jump.html','karaoke-time.html']){const t=ler(f);const n=(t.match(/supabase-js@/g)||[]).length,c=(t.match(new RegExp(SRI.replace(/[+/]/g,'\\$&'),'g'))||[]).length;assert(c>=n,f+': todo supabase-js do CDN tem integridade');}
+
+// 5) Fotografia das funções de admin que só existiam no banco: texto igual ao do banco e checagem de admin primeiro
+const crypto=require('node:crypto');
+const foto=ler('supabase/sql/aplicado/20261129_fotografia_funcoes_admin.sql');
+assert(/NÃO É MIGRAÇÃO\. NÃO EXECUTAR\./.test(foto),'fotografia avisa que não é para executar');
+const blocos=[...foto.matchAll(/-- md5: ([0-9a-f]{32})\n(CREATE OR REPLACE FUNCTION public\.(admin_\w+)[\s\S]*?\$function\$\n);/g)];
+assert.equal(blocos.length,10,'as 10 funções de admin que estavam fora do repositório');
+for(const [,md5,def,nome] of blocos){
+  assert.equal(crypto.createHash('md5').update(def).digest('hex'),md5,nome+': texto igual ao lido do banco');
+  assert(/SECURITY DEFINER/.test(def)&&/SET search_path TO 'public'/.test(def),nome+': definer com search_path fixo');
+  const corpo=def.split(/AS \$function\$\n/)[1].replace(/^declare[^\n]*\n/,'').replace(/^begin\n/,'');
+  assert(/^\s*(if not public\.eh_admin\(\)|select case when not public\.eh_admin\(\))/.test(corpo),nome+': checa eh_admin() antes de tudo');
+}
+console.log('auditoria 29/11: SRI e fotografia das funções de admin ok');
+
+// 6) Versões de cache iguais em todo lugar: o mesmo arquivo nunca é carregado com ?v= diferentes (páginas, módulos e testes).
+// Para subir uma versão em todos os lugares de uma vez: node tools/versao.cjs arquivo.js
+{
+  const {spawnSync}=require('node:child_process');
+  const todos=new Set();for(const f of ['index.html','karaoke-time.html','sora-jump.html'])for(const m of ler(f).matchAll(/\.\/([A-Za-z0-9_./-]+\.(?:js|css))\?v=\d+/g))todos.add(m[1]);
+  const r=spawnSync(process.execPath,[path.join(root,'tools/versao.cjs'),'--conferir',...todos],{cwd:root,encoding:'utf8'});
+  assert.equal(r.status,0,'versões divergentes:\n'+r.stdout.split('\n').filter(l=>l.startsWith('⚠')).join('\n'));
+  console.log('auditoria 29/11: '+todos.size+' arquivos com a mesma versão em todo lugar');
+}

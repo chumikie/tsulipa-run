@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="./tw-nitidez.js?v=9"></script>
 <script src="./tw-audio.js?v=2"></script>
-<script src="./tw-motion-lifecycle.js?v=3"></script>
+<script src="./tw-motion-lifecycle.js?v=4"></script>
 <script src="./tw-avatar-items.js?v=4"></script>
 <script src="./tw-avatar-hair.js?v=17"></script><script src="./tw-avatar-roupa.js?v=28"></script><script src="./tw-avatar-rosto.js?v=13"></script>
 <meta name="description" content="TsuLiPa⭐World: Corra no Center⭐Run!, pule no Sora⭐Jump!, cante no Karaoke⭐Time!, cuide do seu pet, gire o Star⭐Gacha! e monte cenas no Moon⭐Duo! Um jogo do TsuLiPa (BRS48).">
@@ -537,6 +537,7 @@ function soraEnsureSupabaseClient(){
     }
     var script=document.createElement('script');
     script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.js';
+    script.integrity='sha384-4gGeyPSquYHrZEJmJCQzoCNHpg6DDGf2QladEfZjglbzKQ9rnJtLT7kDFMJS3LIN';script.crossOrigin='anonymous';
     script.onload=create;
     script.onerror=function(){reject(new Error('Não foi possível carregar o SDK Supabase.'));};
     document.head.appendChild(script);

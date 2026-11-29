@@ -76,3 +76,34 @@ console.log('auditoria 29/11: SRI e fotografia das funções de admin ok');
   assert(fs.readFileSync(path.join(root,'index-principal.js'),'utf8').includes('window.TW_JOGOS_SEM_LOGIN = false;'),'conteúdo no arquivo novo');
   console.log('auditoria 29/11: script principal em index-principal.js');
 }
+
+// 8) Medição da abertura: só no site no ar, 1 em 5 visitas, sem dado pessoal, sem guardar nada no aparelho
+{
+  const vm=require('node:vm');
+  const fonte=ler('tw-medicao.js');
+  assert(!/localStorage|sessionStorage|document\.cookie|nick|email|contaJ|deviceId|did\b/.test(fonte.replace(/\/\*[\s\S]*?\*\//g,'')),'medição não lê nem guarda dado pessoal');
+  function roda(host,sorteio){
+    const enviados=[],ouv={};
+    const doc={readyState:'complete',querySelector:()=>({getAttribute:()=>'./index-principal'+'.js?v=7'})};
+    const win={LANG:'ja',addEventListener:(t,f)=>{ouv[t]=f;},setTimeout:f=>f(),matchMedia:()=>({matches:true}),
+      performance:{getEntriesByType:()=>[{domContentLoadedEventEnd:2301.6}],getEntriesByName:()=>[{startTime:1840.2}]},
+      _supabase:{rpc:(n,a)=>{enviados.push([n,a]);return Promise.resolve({});}}};
+    vm.runInNewContext(fonte,{window:win,document:doc,location:{protocol:'https:',hostname:host},Math:Object.assign(Object.create(Math),{random:()=>sorteio})});
+    return {enviados,ouv,win};
+  }
+  assert.equal(roda('localhost',0).enviados.length,0,'fora do site no ar não manda');
+  assert.equal(roda('tsulipa-world.vercel.app',0.5).enviados.length,0,'fora do sorteio não manda');
+  const r=roda('tsulipa-world.vercel.app',0.1);
+  assert.equal(JSON.stringify(r.enviados),JSON.stringify([['medir_abertura',{p:{primeira_tela:1840,pronto:2302,celular:true,idioma:'ja',versao:'7',erros:0}}]]));
+  assert.deepEqual([...Object.keys(r.enviados[0][1].p)].sort(),['celular','erros','idioma','primeira_tela','pronto','versao'],'só estes campos');
+  const mig=ler('supabase/migrations/20261129120000_auditoria_indices_e_medicao.sql');
+  assert(/Ainda não aplicada/.test(mig),'migração marcada como não aplicada');
+  assert(/grant execute on function public\.medir_abertura\(jsonb\) to anon, authenticated/.test(mig)&&/revoke all on function public\.admin_medicoes_abertura\(integer\) from public, anon/.test(mig),'visitante manda, só admin lê');
+  const priv=ler('privacidade.html');
+  for(const t of ['Velocidade do site','Kecepatan situs','Site speed','Velocidad del sitio','ความเร็วของเว็บ','サイトの速さ'])assert(priv.includes(t),'privacidade explica a medição: '+t);
+  assert(/function admAbertura\(\)/.test(ler('admin.js')),'admin mostra o resumo');
+  console.log('auditoria 29/11: medição da abertura só no ar, por sorteio, sem dado pessoal');
+}
+
+// 9) Contorno dos bonecos: a escala é arredondada antes de virar chave do cache (ruído de ponto flutuante assava de novo)
+assert(/k = Math\.round\(k \* 1e6\) \/ 1e6;/.test(ler('perfil.js')),'escala do contorno arredondada');

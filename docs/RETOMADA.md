@@ -110,8 +110,11 @@ A revisão de jogabilidade traz treino de cabo e caixa de som no Center⭐Run!, 
 - Prêmio dos lightsticks do Battle (`supabase/sql/proposta/20261115_battle_lightsticks_premio.sql`).
 - Roupa como prêmio do nível 3 do bairro.
 
+**Banco: migração a aplicar quando a dona pedir**
+- `supabase/migrations/20261129120000_auditoria_indices_e_medicao.sql` (Ainda não aplicada): 4 índices do concurso de visual + `medir_abertura` (visitante e jogador mandam) e `admin_medicoes_abertura` (só admin). Testada em `supabase/tests/auditoria_20261129_pg.sh` (também no CI). Até aplicar, o site tenta mandar a medição e falha em silêncio; o painel do admin não mostra a caixa.
+
 **Código**
-- PR #135, Auditoria completa (29/11, 2 rodadas): cabeçalhos de proteção, contraste, preconnect, robots/sitemap/canônico, manifest, SRI do supabase-js, fotografia das 10 funções `admin_*` que só estavam no banco (`supabase/sql/aplicado/20261129_fotografia_funcoes_admin.sql`, todas checam `eh_admin()`), varredura de animações fora da abertura e `tools/versao.cjs` (sobe `?v=` em todo lugar; teste cobra versões iguais). Próximo, em PR própria depois do merge: tirar o script de 183 KB do `index.html` para um `.js` (37 testes leem o `index.html` e precisam mudar junto) e juntar o `drawChar` (Karaoke e Sora têm cópias antigas: sem chapéu de palha, sem cor de meia, marias/rabo/chanel do desenho velho; muda o visual nesses jogos, precisa do OK da dona).
+- PR #135, Auditoria completa (29/11, 4 rodadas): cabeçalhos, contraste, SRI do supabase-js, fotografia das funções `admin_*`, `tools/versao.cjs`; script principal em `index-principal.js` (testes leem o index remontado por `tests/index-montado.js`); um `drawChar` só (`tools/sincronizar-drawchar.cjs` copia o do site para Karaoke e Sora; teste cobra); contorno dos bonecos sem reassar por ruído de escala; medição da abertura (`tw-medicao.js`, 1 em 5 visitas, sem dado pessoal, privacidade atualizada nos 6 idiomas).
 - PR #135, Clean UI (28/11, 2 rodadas): interface, Perfil, títulos e memória do contorno feitos. Pendente: testar no iPhone físico. Auditoria: `tools/auditoria-interface.cjs`.
 - PR #135, Identity Restoration: desenho dos personagens voltou ao da main. Próximo passo é a **arte desenhada à mão** seguindo `docs/arte/MOLDE-AVATAR.md` (prévia com `?arte=<pacote>`); depois, folhas de pose, vista de lado e mecha bicolor no motor `tw-avatar-camadas.js`. iPhone físico pendente.
 - Conferir com a conta real a pasta "Mais", o Gacha em Jogos e o Esta semana no Calendário (#130).

@@ -11,12 +11,16 @@ test('Identity Restoration: drawChar copies equal main; official signatures only
   // 27/11/2026: corpo, rosto e vista de lado voltam ao da main (d2a3cb9). A assinatura de cada Idol continua
   // só nas poses articuladas, sem gravar nada no avatar.
   const {execFileSync}=require('node:child_process');
-  const dc=s=>{const i=s.indexOf('function drawChar(');return s.slice(i,s.indexOf('\nfunction ',i+20));};
+  const dc=s=>{const i=s.indexOf('function drawChar(');let d=0,k=s.indexOf('{',s.indexOf(')',i));for(;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'&&!--d)break;}return s.slice(i,k+1);};   // a função inteira, pelas chaves
+  // 29/11/2026 (auditoria, aprovado pela dona): um desenho só. O Karaoke e a Sora recebem a cópia exata do drawChar
+  // do site (tools/sincronizar-drawchar.cjs), e o do site continua igual ao da main.
+  let mainCr=null;try{mainCr=execFileSync('git',['show','d2a3cb98d8:centerrun.js'],{cwd:path.join(__dirname,'..'),encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch(e){}
   for(const p of ['centerrun.js','karaoke-time.html','sora-jump.html']){
-    let main=null;try{main=execFileSync('git',['show','d2a3cb98d8:'+p],{cwd:path.join(__dirname,'..'),encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch(e){}
-    if(main)assert.equal(dc(read(p)),dc(main),p+': drawChar igual ao da main');   // clone raso do CI sem a main: confere só o resto
+    assert.equal(dc(read(p)),dc(read('centerrun.js')),p+': drawChar igual ao do site');
+    if(mainCr)assert.equal(dc(read(p)),dc(mainCr),p+': drawChar igual ao da main (centerrun.js)');   // clone raso do CI sem a main: confere só o resto
     assert.ok(!/TWR\.(camisa|bracosBase|pescoco|coques|reta)\b|TWAvatarRoupa\.(pernas|pixie)\b/.test(dc(read(p))),p);
   }
+  assert.equal(require('node:child_process').spawnSync(process.execPath,[path.join(__dirname,'../tools/sincronizar-drawchar.cjs'),'--conferir']).status,0,'cópias do drawChar sincronizadas');
   const c={n:'Tsu',outcol:'#fff'},antes=JSON.stringify(c);R.articulacao(c,'v','R');assert.equal(JSON.stringify(c),antes);
   assert.equal(R.assinatura({n:'Idol'}),R.assinatura({n:'__proto__'}));
   assert.equal(R.assinatura({}),R.assinatura(null));

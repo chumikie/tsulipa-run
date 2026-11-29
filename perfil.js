@@ -499,6 +499,10 @@ function perfCharContorno(x, tx, ty, sc, desenha){
   // k = escala que o canvas de destino já usa (zoom do aparelho, twNitido, petDpr). O boneco é desenhado no
   // auxiliar com essa resolução; antes saía na resolução lógica e era ampliado (borrado no computador). Sem escala, k = 1.
   var k = 1; try{ var mt = x.getTransform && x.getTransform(); if(mt) k = Math.min(4, Math.max(1, Math.hypot(mt.a, mt.b))); }catch(e){}
+  // Auditoria 29/11/2026: a escala vinha com ruído de ponto flutuante (2.109375, 2.1093749999999996, 2.1093750000000004…)
+  // e cada variação virava um contorno novo, assado de novo (~60 vezes em 6 s no Início). Arredondar na 6ª casa junta
+  // essas variações sem mudar nenhum pixel (a diferença era de 1e-15).
+  k = Math.round(k * 1e6) / 1e6;
   var ux = -42, uy = -28, uw = 130, uh = 80, w = Math.ceil(uw * sc * k), h = Math.ceil(uh * sc * k);
   var og = g, wasPortrait = perfCharPortrait, chave = null;
   if(typeof document !== 'undefined'){

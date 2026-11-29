@@ -33,11 +33,11 @@ function getPartner(currentSel) {
 }
 // Textos das metas e do fim (17/11), com tradução própria aqui (as tabelas do tw-i18n têm contagem fixa)
 var CR_TXT={
- en:{'Meta cumprida!':'Goal complete!','Pegue {n} estrelas':'Grab {n} stars','Passe de {n} pontos':'Pass {n} points','Pule {n} obstáculos':'Jump {n} obstacles','Pegue uma carta':'Grab a card','Meta':'Goal','Estrelas':'Stars','Faltam {n} pontos para {r}':'{n} points to {r}','{n} dias seguidos':'{n} days in a row'},
- es:{'Meta cumprida!':'¡Meta cumplida!','Pegue {n} estrelas':'Atrapa {n} estrellas','Passe de {n} pontos':'Supera {n} puntos','Pule {n} obstáculos':'Salta {n} obstáculos','Pegue uma carta':'Atrapa una carta','Meta':'Meta','Estrelas':'Estrellas','Faltam {n} pontos para {r}':'Faltan {n} puntos para {r}','{n} dias seguidos':'{n} días seguidos'},
- id:{'Meta cumprida!':'Target selesai!','Pegue {n} estrelas':'Ambil {n} bintang','Passe de {n} pontos':'Lewati {n} poin','Pule {n} obstáculos':'Lompati {n} rintangan','Pegue uma carta':'Ambil satu kartu','Meta':'Target','Estrelas':'Bintang','Faltam {n} pontos para {r}':'{n} poin lagi menuju {r}','{n} dias seguidos':'{n} hari berturut-turut'},
- th:{'Meta cumprida!':'ทำเป้าหมายสำเร็จ!','Pegue {n} estrelas':'เก็บดาว {n} ดวง','Passe de {n} pontos':'ทำคะแนนเกิน {n}','Pule {n} obstáculos':'กระโดดข้ามสิ่งกีดขวาง {n} ครั้ง','Pegue uma carta':'เก็บการ์ด 1 ใบ','Meta':'เป้าหมาย','Estrelas':'ดาว','Faltam {n} pontos para {r}':'อีก {n} คะแนนถึง {r}','{n} dias seguidos':'ติดต่อกัน {n} วัน'},
- ja:{'Meta cumprida!':'目標クリア！','Pegue {n} estrelas':'スターを{n}個とろう','Passe de {n} pontos':'{n}点をこえよう','Pule {n} obstáculos':'障害物を{n}回とびこえよう','Pegue uma carta':'カードを1枚とろう','Meta':'目標','Estrelas':'スター','Faltam {n} pontos para {r}':'{r}まであと{n}点','{n} dias seguidos':'{n}日連続'}};
+ en:{'Pegue {n} cartas':'Grab {n} cards','Meta {i}/3':'Goal {i}/3','Metas da corrida completas!':'All run goals done!','Por um triz!':'Close call!','Pouso perfeito!':'Perfect landing!','Respiro':'Breather','Acelera!':'Speed up!','Meta cumprida!':'Goal complete!','Pegue {n} estrelas':'Grab {n} stars','Passe de {n} pontos':'Pass {n} points','Pule {n} obstáculos':'Jump {n} obstacles','Pegue uma carta':'Grab a card','Meta':'Goal','Estrelas':'Stars','Faltam {n} pontos para {r}':'{n} points to {r}','{n} dias seguidos':'{n} days in a row'},
+ es:{'Pegue {n} cartas':'Atrapa {n} cartas','Meta {i}/3':'Meta {i}/3','Metas da corrida completas!':'¡Metas de la carrera completas!','Por um triz!':'¡Por un pelo!','Pouso perfeito!':'¡Aterrizaje perfecto!','Respiro':'Respiro','Acelera!':'¡Acelera!','Meta cumprida!':'¡Meta cumplida!','Pegue {n} estrelas':'Atrapa {n} estrellas','Passe de {n} pontos':'Supera {n} puntos','Pule {n} obstáculos':'Salta {n} obstáculos','Pegue uma carta':'Atrapa una carta','Meta':'Meta','Estrelas':'Estrellas','Faltam {n} pontos para {r}':'Faltan {n} puntos para {r}','{n} dias seguidos':'{n} días seguidos'},
+ id:{'Pegue {n} cartas':'Ambil {n} kartu','Meta {i}/3':'Target {i}/3','Metas da corrida completas!':'Semua target lari selesai!','Por um triz!':'Nyaris!','Pouso perfeito!':'Mendarat sempurna!','Respiro':'Jeda napas','Acelera!':'Ngebut!','Meta cumprida!':'Target selesai!','Pegue {n} estrelas':'Ambil {n} bintang','Passe de {n} pontos':'Lewati {n} poin','Pule {n} obstáculos':'Lompati {n} rintangan','Pegue uma carta':'Ambil satu kartu','Meta':'Target','Estrelas':'Bintang','Faltam {n} pontos para {r}':'{n} poin lagi menuju {r}','{n} dias seguidos':'{n} hari berturut-turut'},
+ th:{'Pegue {n} cartas':'เก็บการ์ด {n} ใบ','Meta {i}/3':'เป้าหมาย {i}/3','Metas da corrida completas!':'ทำเป้าหมายครบทั้งรอบ!','Por um triz!':'เฉียดฉิว!','Pouso perfeito!':'ลงสวยเป๊ะ!','Respiro':'พักหายใจ','Acelera!':'เร่งความเร็ว!','Meta cumprida!':'ทำเป้าหมายสำเร็จ!','Pegue {n} estrelas':'เก็บดาว {n} ดวง','Passe de {n} pontos':'ทำคะแนนเกิน {n}','Pule {n} obstáculos':'กระโดดข้ามสิ่งกีดขวาง {n} ครั้ง','Pegue uma carta':'เก็บการ์ด 1 ใบ','Meta':'เป้าหมาย','Estrelas':'ดาว','Faltam {n} pontos para {r}':'อีก {n} คะแนนถึง {r}','{n} dias seguidos':'ติดต่อกัน {n} วัน'},
+ ja:{'Pegue {n} cartas':'カードを{n}枚とろう','Meta {i}/3':'目標 {i}/3','Metas da corrida completas!':'今回の目標ぜんぶクリア！','Por um triz!':'ギリギリ！','Pouso perfeito!':'ナイス着地！','Respiro':'ひと休み','Acelera!':'加速！','Meta cumprida!':'目標クリア！','Pegue {n} estrelas':'スターを{n}個とろう','Passe de {n} pontos':'{n}点をこえよう','Pule {n} obstáculos':'障害物を{n}回とびこえよう','Pegue uma carta':'カードを1枚とろう','Meta':'目標','Estrelas':'スター','Faltam {n} pontos para {r}':'{r}まであと{n}点','{n} dias seguidos':'{n}日連続'}};
 function crTr(k){ var l = typeof LANG !== 'undefined' ? LANG : 'pt', d = CR_TXT[l]; return (d && d[k]) || tr(k); }
 // ---------- Onde se perde (17/11): tipo do obstáculo, se estava no ar, velocidade e se era padrão montado ----------
 // Vai para runs.causa/meta pela corrida_telemetria, só depois que o servidor confirma a corrida (conta.js).
@@ -45,7 +45,7 @@ function crTelemetriaAnotar(o){
   try{
     var vel = typeof sp === 'number' ? Math.round(sp) : 0;
     window.crTelemetria = {causa:(o && o.k || 'x') + ':' + (P.air ? 'ar' : 'chao') + ':v' + vel + (o && o.padrao ? ':pad' : ''),
-      meta:crMeta ? crMeta.k + ':' + (crMeta.feita ? 'ok' : crMetaProgresso() + '-' + crMeta.alvo) : ''};
+      meta:crMetaPrimeira ? crMetaPrimeira.k + ':' + (crMetaPrimeira.feita ? 'ok' : crMetaProgresso() + '-' + crMetaPrimeira.alvo) : ''};   // 29/11: a 1ª meta da corrida, como antes das metas em sequência
   }catch(e){}
 }
 // ---------- Metas curtas (17/11): uma por corrida, no topo da tela; cumprida, vale +★5 na hora ----------
@@ -55,19 +55,44 @@ var CR_METAS = [
   {k:'pontos', alvo:1500, txt:'Passe de {n} pontos'},
   {k:'pulos', alvo:12, txt:'Pule {n} obstáculos'},
   {k:'carta', alvo:1, txt:'Pegue uma carta'}
-], CR_META_PREMIO = 5, crMeta = null;
-function crMetaNova(){ var m = CR_METAS[Math.floor(Math.random() * CR_METAS.length)]; crMeta = {k:m.k, alvo:m.alvo, txt:m.txt, feita:false, cartas:0, pulos:0, brilho:0, frame0:frame}; }
+], CR_META_PREMIO = 5, crMeta = null, crMetaPrimeira = null;
+// 29/11/2026: metas na medida de cada jogador e em sequência de 3 por corrida.
+// O alvo acompanha o recorde (quem faz 30 mil não recebe "passe de 1.500"; quem começa não recebe uma meta impossível).
+// Só a 1ª meta da corrida vale ★ (como antes: ★5 + sequência de dias); a 2ª e a 3ª valem pontos (+200 e +400),
+// então as estrelas por corrida não mudam. "pontos" e "estrelas" contam a partir de quando a meta aparece.
+function crMetaEscala(){ var r = typeof best === 'number' ? best : 0; return r < 3000 ? 1 : r < 10000 ? 1.5 : r < 30000 ? 2 : 2.5; }
+function crMetaAlvo(k, i){
+  var e = crMetaEscala() * (1 + i * .25), rec = typeof best === 'number' ? best : 0;
+  if(k === 'pontos') return Math.max(1500, Math.min(40000, Math.round(Math.max(1500, rec * .45) * (1 + i * .3) / 100) * 100));
+  if(k === 'estrelas') return Math.round(15 * e);
+  if(k === 'pulos') return Math.round(12 * e);
+  return e >= 2.5 ? 2 : 1;   // carta
+}
+function crMetaNova(i){
+  i = i || 0;
+  var ant = crMeta && i ? crMeta.k : '', op = CR_METAS.filter(function(m){ return m.k !== ant; }), m = op[Math.floor(Math.random() * op.length)];
+  var alvo = crMetaAlvo(m.k, i), base = m.k === 'pontos' && i ? Math.floor(score) : 0;
+  crMeta = {k:m.k, i:i, alvo:m.k === 'pontos' && i ? base + alvo : alvo, txt:m.k === 'carta' && alvo > 1 ? 'Pegue {n} cartas' : m.txt, feita:false, cartas:0, pulos:0, brilho:0, frame0:frame, est0:stars};
+  if(!i) crMetaPrimeira = crMeta;
+}
 function crMetaProgresso(){
   if(!crMeta) return 0;
-  var v = crMeta.k === 'estrelas' ? stars : crMeta.k === 'pontos' ? Math.floor(score) : crMeta.k === 'pulos' ? crMeta.pulos : crMeta.cartas;
+  var v = crMeta.k === 'estrelas' ? stars - (crMeta.est0 || 0) : crMeta.k === 'pontos' ? Math.floor(score) : crMeta.k === 'pulos' ? crMeta.pulos : crMeta.cartas;
   return Math.min(crMeta.alvo, v);
 }
 function crMetaConferir(){
   if(!crMeta || crMeta.feita || state !== 'play' || isTestGame) return;
   if(crMetaProgresso() >= crMeta.alvo){
-    crMeta.feita = true; crMeta.brilho = 120; stars += CR_META_PREMIO;
-    var seq = crMetaSequencia(); crMeta.seq = seq.n; crMeta.extra = seq.extra; if(seq.extra) stars += seq.extra;
-    toast = '🎯 ' + crTr('Meta cumprida!') + ' +★' + (CR_META_PREMIO + seq.extra) + (seq.n > 1 ? ' · 🔥 ' + crTr('{n} dias seguidos').replace('{n}', seq.n) : ''); toastT = 140;
+    crMeta.feita = true; crMeta.brilho = 120;
+    if(!crMeta.i){
+      stars += CR_META_PREMIO;
+      var seq = crMetaSequencia(); crMeta.seq = seq.n; crMeta.extra = seq.extra; if(seq.extra) stars += seq.extra;
+      toast = '🎯 ' + crTr('Meta cumprida!') + ' +★' + (CR_META_PREMIO + seq.extra) + (seq.n > 1 ? ' · 🔥 ' + crTr('{n} dias seguidos').replace('{n}', seq.n) : ''); toastT = 140;
+    }else{
+      crMeta.pontos = crMeta.i === 1 ? 200 : 400; score += crMeta.pontos;
+      toast = (crMeta.i === 2 ? '🏅 ' + crTr('Metas da corrida completas!') : '🎯 ' + crTr('Meta cumprida!')) + ' +' + crMeta.pontos; toastT = 140;
+    }
+    crMeta.proxima = frame + 150;   // a próxima aparece depois do brilho
     try{ if(sfx && sfx.rank) sfx.rank(); }catch(e){}
   }
 }
@@ -88,7 +113,7 @@ function crMetaSequencia(){
 function crMetaDesenhar(){
   if(!crMeta || state !== 'play' || isTestGame || crPratica) return;
   var txt = crTr(crMeta.txt).replace('{n}', crMeta.alvo), prog = crMetaProgresso(), fim = crMeta.feita;
-  var rot = (fim ? '✓ ' : '🎯 ') + txt + (crMeta.alvo > 1 && !fim ? '  ' + prog + '/' + crMeta.alvo : '') + (fim ? '  +★' + CR_META_PREMIO : '');
+  var rot = (fim ? '✓ ' : '🎯 ') + crTr('Meta {i}/3').replace('{i}', (crMeta.i || 0) + 1) + ' · ' + txt + (crMeta.alvo > 1 && !fim && crMeta.k !== 'pontos' ? '  ' + prog + '/' + crMeta.alvo : '') + (fim ? (crMeta.i ? '  +' + crMeta.pontos : '  +★' + CR_META_PREMIO) : '');
   g.save(); g.font = '700 12px "M PLUS Rounded 1c",sans-serif'; var pt = W < 500, w = Math.min(pt ? W - 20 : W - 230, g.measureText(rot).width + 26), x0 = pt ? 10 : W / 2 - w / 2 + 50, y0 = pt ? 92 : 10;   // celular em pé: abaixo do placar, longe dos botões de pausa/câmera/som
   if(crMeta.brilho > 0){ crMeta.brilho--; g.shadowColor = '#b6ff3b'; g.shadowBlur = 14; }
   g.fillStyle = fim ? 'rgba(78,154,0,.85)' : 'rgba(23,12,37,.72)'; g.beginPath(); if(g.roundRect) g.roundRect(x0, y0, w, 24, 12); else g.rect(x0, y0, w, 24); g.fill(); g.shadowBlur = 0;
@@ -172,7 +197,7 @@ function jump(){
   if(state==='menu'||state==='over'||paused)return;
   if(pw && pw.k==='alien')return;
   held=true;
-  if(!P.air){P.vy=-12.5;P.air=true;sfx.jump();crPuloGuardado=0}
+  if(!P.air){P.vy=-12.5;P.air=true;sfx.jump();crPuloGuardado=0;crTrizDecolou()}
   else crPuloGuardado=9;   // 17/11: toque um pouco antes de pousar fica guardado e o pulo sai ao encostar no chão (~150 ms)
 }
 var crPuloGuardado=0,crPuloSegura=0;
@@ -493,7 +518,7 @@ function crPularQuadro(dt){
     P.y = GY - P.h;
     P.vy = 0;
     P.air = false;
-    if(crPuloGuardado > 0 && state === 'play' && !paused){ P.vy = -12.5; P.air = true; sfx.jump(); crPuloSegura = 8; }   // pulo guardado
+    if(crPuloGuardado > 0 && state === 'play' && !paused){ P.vy = -12.5; P.air = true; sfx.jump(); crPuloSegura = 8; crTriz.encadeou = true; crTrizDecolou(); }   // pulo guardado (29/11: conta como pouso perfeito)
     crPuloGuardado = 0;
   }
 }
@@ -605,8 +630,55 @@ function crPraticaQuadro(dt){
   }
   $('crPraticaTempo').textContent=crPraticaTexto(1).replace('{n}',Math.ceil((crPratica.limite-crPratica.tempo)/60));
 }
+// 29/11/2026: velocidade em ondas. Depois de ~50 s a corrida já está no ritmo máximo e ficava igual até o fim;
+// agora, a cada 35 s, vem um respiro de 6 s em que o palco desacelera até 85% e volta, com aviso no canto.
+// Só desacelera (nunca passa do máximo de antes), então nenhum padrão de obstáculos fica impossível.
+// Depende só do tempo de corrida: a Corrida do Dia continua igual para todo mundo.
+var CR_ONDA = {inicio:3000, ciclo:2100, respiro:360, fundo:.85};
+function crOnda(f){
+  if(f < CR_ONDA.inicio) return 1;
+  var t = (f - CR_ONDA.inicio) % CR_ONDA.ciclo, r0 = CR_ONDA.ciclo - CR_ONDA.respiro;
+  if(t < r0) return 1;
+  var u = (t - r0) / CR_ONDA.respiro, v = Math.sin(Math.PI * u);   // desce e sobe suave
+  return 1 - (1 - CR_ONDA.fundo) * v * v * (3 - 2 * v);
+}
+var crOndaAviso = 0;   // 1 = respiro anunciado, 2 = aceleração anunciada
+function crOndaQuadro(){
+  if(frame < CR_ONDA.inicio || isTestGame) return;
+  var t = (frame - CR_ONDA.inicio) % CR_ONDA.ciclo, r0 = CR_ONDA.ciclo - CR_ONDA.respiro;
+  if(t >= r0 && t < r0 + 30 && crOndaAviso !== 1){ crOndaAviso = 1; crPop('🌬️ ' + crTr('Respiro'), '#9fe7ff'); }
+  else if(t >= CR_ONDA.ciclo - 50 && crOndaAviso !== 2){ crOndaAviso = 2; crPop('⚡ ' + crTr('Acelera!'), '#ffd166'); }
+}
+// Avisos curtos acima do Idol (não ocupam o toast, que é das metas e das cartas)
+function crPop(txt, cor){ var n = pops.filter(function(p){ return p.cor && p.t < 24; }).length; pops.push({x:P.x + 15, y:P.y - 18 - n * 19, t:0, s:txt, cor:cor}); }   // empilha se vierem juntos
+// 29/11/2026: "por um triz" e "pouso perfeito", para premiar a mão boa sem dar estrela.
+// · Por um triz: decolar com o obstáculo a no máximo 14 px da frente do Idol e passar sem dano. Medido com um robô que segura o pulo
+//   como gente: de 20 a 46 px quase nunca bate; a 14 px já bate às vezes; a 8 px bate 1 em 3. É o último instante de verdade.
+//   (Medido no jogo: a folga vertical não serve, porque todo pulinho curto já passa raspando com a folga da colisão.)
+// · Pouso perfeito: pousar já emendando o próximo pulo (o pulo guardado) até meio segundo depois de passar um obstáculo.
+// Cada um soma 1 no combo de estrelas (o ×2/×3 multiplica os PONTOS das estrelas, não a quantidade) e dá pontos.
+var CR_TRIZ_PX = 14, crTriz = {pousoAte:0, encadeou:false};
+function crTrizDecolou(){   // chamado no pulo (toque ou pulo guardado): quem está logo à frente?
+  if(state !== 'play' || isTestGame || typeof obs === 'undefined') return;
+  for(var i = 0; i < obs.length; i++){ var o = obs[i], d = o.x - (P.x + P.w); if(d >= -4 && d <= CR_TRIZ_PX && !o.passou2){ o.triz = true; o.trizInv = inv > 0; break; } }
+}
+function crTrizQuadro(){
+  if(state !== 'play' || isTestGame) return;
+  var i, o;
+  for(i = 0; i < obs.length; i++){
+    o = obs[i];
+    if(o.passou2 || o.x + o.w >= P.x) continue;
+    o.passou2 = true; crTriz.pousoAte = frame + 30;
+    if(o.triz && !(inv > 0 && !o.trizInv)) crTrizGanhar(50, '✨ ' + crTr('Por um triz!'));   // sem dano no caminho (o dano liga a invencibilidade)
+  }
+  if(crTriz.encadeou){ crTriz.encadeou = false; if(frame <= crTriz.pousoAte){ crTriz.pousoAte = 0; crTrizGanhar(30, '💫 ' + crTr('Pouso perfeito!')); } }
+}
+function crTrizGanhar(pts, txt){
+  s2Combo++; if(s2Combo > s2MaxCombo) s2MaxCombo = s2Combo; score += pts;
+  crPop(txt + ' +' + pts, pts >= 50 ? '#b6ff3b' : '#ff9dcc'); try{ if(sfx && sfx.star) sfx.star(); }catch(e){}
+}
 function update(dt){
-  frame+=dt;var s0=Math.min(5.5+frame*.0011,12)+Math.min(3,Math.max(0,score-5000)*.0003);sp=s0*SC;dist+=sp*dt;score+=s0*CFG.DIST_RATE*dt;
+  frame+=dt;var s0=(Math.min(5.5+frame*.0011,12)+Math.min(3,Math.max(0,score-5000)*.0003))*crOnda(frame);sp=s0*SC;dist+=sp*dt;score+=s0*CFG.DIST_RATE*dt;crOndaQuadro();
 
 	// --- LÓGICA DO PAPARAZZI ---
   var curPapa = Math.floor(score / 2500); // Dispara a cada 2500 pontos exatos
@@ -729,7 +801,7 @@ if(curMic > (window.lastMic||0) && score > 0 && state === 'play') {
   }
   if(crPuloGuardado > 0) crPuloGuardado = Math.max(0, crPuloGuardado - dt);
 
-  obs.forEach(function(o){o.x-=sp*dt});items.forEach(function(o){o.x-=sp*dt});nextX-=sp*dt;
+  obs.forEach(function(o){o.x-=sp*dt});crTrizQuadro();items.forEach(function(o){o.x-=sp*dt});nextX-=sp*dt;
 	fans.forEach(function(f){ f.x -= sp*dt });
     fans = fans.filter(function(f){ return f.x > -40 });
 	items.forEach(function(it){
@@ -739,6 +811,7 @@ if(curMic > (window.lastMic||0) && score > 0 && state === 'play') {
     }
   });
   if(state==='play' && (!crMeta || crMeta.acabou || crMeta.frame0 > frame)) crMetaNova();   // corrida nova (o frame volta a 0 no começo)
+  else if(state==='play' && crMeta && crMeta.feita && crMeta.i < 2 && frame >= crMeta.proxima) crMetaNova(crMeta.i + 1);   // 29/11: metas 2 e 3 da corrida
   if(crMeta && state==='play') for(var mo=0; mo<obs.length; mo++){ var ob=obs[mo]; if(!ob.passou && ob.x+ob.w < P.x){ ob.passou=true; crMeta.pulos++; } }
   crMetaConferir();
   obs=obs.filter(function(o){return o.x>-90});items=items.filter(function(o){return o.x>-40&&!o.got});
@@ -1352,7 +1425,7 @@ g.save();
   }
   
 	
-  g.textAlign='center';g.font='800 15px "M PLUS Rounded 1c",sans-serif';pops.forEach(function(p){g.globalAlpha=Math.max(0,1-p.t/40);g.fillStyle='#ffe14d';g.fillText(p.s,p.x+9,p.y-p.t*.9)});g.globalAlpha=1;
+  g.textAlign='center';g.font='800 15px "M PLUS Rounded 1c",sans-serif';pops.forEach(function(p){g.globalAlpha=Math.max(0,1-p.t/40);if(p.cor){g.lineWidth=3.5;g.strokeStyle='rgba(23,12,37,.75)';g.strokeText(p.s,p.x+9,p.y-p.t*.9);}g.fillStyle=p.cor||'#ffe14d';g.fillText(p.s,p.x+9,p.y-p.t*.9)});g.globalAlpha=1;   // 29/11: avisos coloridos (triz, pouso, respiro) com contorno
   if(!crPratica){
     if(s2ArtActive())s2ArtHudBacking();
     g.fillStyle='rgba(255,255,255,.92)';g.font='800 18px "M PLUS Rounded 1c",sans-serif';g.textAlign='left';

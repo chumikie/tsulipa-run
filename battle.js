@@ -563,6 +563,38 @@ function rankingHtml(){
 }
 function fechar(){battleSessao++;cartaTeste=null;pararShow();if(ov)ov.hidden=true;}
 function nomeRound(i){return trB(['cant','dance','charm'][i]);}
+// 29/11/2026: prévia do confronto. No rival do dia o servidor sorteia a ordem do trio a cada partida (de propósito,
+// para ninguém calcular o confronto antes), então a prévia mostra de quantos dos 3 rivais o seu card ganha naquele
+// atributo. Na Arena a defesa joga na ordem em que foi escalada, então aí a prévia é rodada a rodada.
+// O atributo escondido do rival entra como "?". É só a conta dos cards: o ±1 do dia, as habilidades ✦ e a torcida
+// podem virar uma rodada, e quem decide é o servidor.
+var PREVIA_TR={
+ pt:['Prévia do confronto','Ganha de {v} dos 3','Ganha de {v} dos 3 · {q} com ?','vence','perde','empata','?','Pelos números dos cards; o ±1 do dia, habilidades ✦ e torcida podem virar. A ordem do rival é sorteada a cada partida.','Pelos números dos cards; o ±1 do dia, habilidades ✦ e torcida podem virar.'],
+ en:['Matchup preview','Beats {v} of 3','Beats {v} of 3 · {q} unknown','wins','loses','ties','?','By the card numbers; the daily ±1, ✦ skills and the crowd can turn it. The rival order is drawn every match.','By the card numbers; the daily ±1, ✦ skills and the crowd can turn it.'],
+ es:['Vista previa del duelo','Gana a {v} de 3','Gana a {v} de 3 · {q} con ?','gana','pierde','empata','?','Según los números de los cards; el ±1 del día, las habilidades ✦ y la hinchada pueden cambiarlo. El orden del rival se sortea en cada partida.','Según los números de los cards; el ±1 del día, las habilidades ✦ y la hinchada pueden cambiarlo.'],
+ id:['Pratinjau duel','Menang dari {v} dari 3','Menang dari {v} dari 3 · {q} tersembunyi','menang','kalah','seri','?','Berdasarkan angka kartu; ±1 harian, skill ✦ dan penonton bisa membaliknya. Urutan rival diundi tiap pertandingan.','Berdasarkan angka kartu; ±1 harian, skill ✦ dan penonton bisa membaliknya.'],
+ th:['ดูคู่ประชันก่อน','ชนะ {v} จาก 3','ชนะ {v} จาก 3 · ซ่อน {q}','ชนะ','แพ้','เสมอ','?','ตามตัวเลขบนการ์ด ±1 ประจำวัน สกิล ✦ และกองเชียร์พลิกได้ ลำดับคู่แข่งสุ่มใหม่ทุกครั้ง','ตามตัวเลขบนการ์ด ±1 ประจำวัน สกิล ✦ และกองเชียร์พลิกได้'],
+ ja:['対決プレビュー','3人中{v}人に勝てる','3人中{v}人に勝てる・{q}人は非公開','勝ち','負け','引き分け','?','カードの数値だけの目安。日替わり±1、スキル✦、応援で逆転もあり。ライバルの順番は毎回抽選。','カードの数値だけの目安。日替わり±1、スキル✦、応援で逆転もあり。']
+};
+function previaHtml(rivais,ordemFixa){
+ var T=PREVIA_TR[lang()]||PREVIA_TR.pt;
+ if(!rivais||rivais.length<3||!estado||!estado.cards||!estado.cards.length||unit.length!==3)return '';
+ return '<section class="battle-previa" aria-label="'+esc(T[0])+'"><h3>'+esc(T[0])+'</h3><ol>'+[0,1,2].map(function(i){
+   var eu=valor(cardDe(unit[i]),i),res,conta;
+   if(ordemFixa){
+     var r=rivais[i],esconde=oculto(r)===i,eles=valor(r,i);
+     res=esconde?'q':eu>eles?'v':eu<eles?'d':'e';
+     conta=(esconde?'?':eles)+' '+esc(r&&r.nick||'');
+   }else{
+     var v=0,q=0;rivais.forEach(function(r){if(oculto(r)===i)q++;else if(eu>valor(r,i))v++;});
+     res=v===3?'v':v===0&&!q?'d':'e';
+     conta=esc((q?T[2]:T[1]).replace('{v}',v).replace('{q}',q));
+   }
+   var rot=ordemFixa?{v:T[3],d:T[4],e:T[5],q:T[6]}[res]:'';
+   return '<li class="bp-'+res+'"><span class="bp-rod">'+ico(i)+esc(nomeRound(i))+'</span><span class="bp-conta"><b>'+esc(unit[i])+' '+eu+'</b>'+
+     (ordemFixa?' × <b>'+conta+'</b>':' · '+conta)+'</span>'+(rot?'<em>'+esc(rot)+'</em>':'')+'</li>';
+ }).join('')+'</ol><p class="battle-hint">'+esc(ordemFixa?T[8]:T[7])+'</p></section>';
+}
 function valor(c,i){return Number(c&&c[ATR[i]])||0;}
 function cardDe(n){return estado.cards.find(function(c){return c.nick===n;})||null;}
 // Sugestão inicial: a combinação de 3 cards diferentes com a maior soma nas três rodadas.
@@ -689,7 +721,7 @@ function render(){
    '</div><p class="battle-hint">'+esc(trocaTxt(0))+' · '+esc(trocaTxt(1))+'</p>'+
    '<p class="battle-hint">'+esc(estado.starter?trB('none'):trB('tapSlot'))+'</p>'+
    (estado.starter?'<div class="btns battle-semcards"><button type="button" class="btn alt" data-battle="ir-gacha">'+esc(trB('toGacha'))+'</button></div>':'');
- texto+=slotsHtml()+'</section>'+torcidaHtml();
+ texto+=slotsHtml()+'</section>'+(revanche?'':previaHtml(emArena?alvo.idols:estado.rival,emArena))+torcidaHtml();
  if(revanche)texto+='<p class="battle-hint">'+esc(textoRevanche[1])+'</p>';
  if(msg)texto+='<p class="battle-error">'+esc(msg)+'</p>';
  texto+='<div class="btns"><button type="button" class="btn battle-start" data-battle="jogar"'+(limite||ocupado?' disabled':'')+'>'+

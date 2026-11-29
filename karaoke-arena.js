@@ -141,6 +141,23 @@
       x.fillStyle = 'rgba(255,255,255,.85)'; rr(x, cx - nw / 2 + 6, y - nh / 2 + 3, nw * .4, 3, 2); x.fill();
       x.restore();
     });
+    // Dueto (treino): notas da oshi tracejadas na cor dela e o aviso de quem canta agora.
+    if(s.dueto){
+      s.dueto.notas.forEach(function(n){
+        if(n.done) return;
+        var delta = now - n.at; if(delta < -s.fall || delta > 0) return;
+        var y = g.target + delta * speed, cx = g.left + n.lane * g.lw + g.lw / 2, nw = g.lw * .74;
+        x.save(); x.globalAlpha = (y < g.top + 30 ? Math.max(0, (y - g.top + 10) / 40) : 1) * .8; x.fillStyle = s.dueto.cor;
+        rr(x, cx - nw / 2, y - nh / 2, nw, nh, nh / 2); x.fill(); x.setLineDash([6, 4]); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.8)'; x.stroke();
+        x.restore();
+      });
+      if(now >= s.start && !s.paused){
+        x.save(); x.font = '900 ' + Math.round(Math.max(13, g.lw * .16)) + 'px "M PLUS Rounded 1c",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        var dw = x.measureText(s.dueto.vez).width + 28, dy = g.top + 22;
+        x.fillStyle = /✨/.test(s.dueto.vez) ? '#ffe6a8' : s.dueto.cor; rr(x, W / 2 - dw / 2, dy - 14, dw, 28, 14); x.fill();
+        x.fillStyle = '#211331'; x.fillText(s.dueto.vez, W / 2, dy + 1); x.restore();
+      }
+    }
     var prog = Math.max(0, Math.min(1, (now - s.start) / s.durationMs));
     hud(x, W, H, g, s, prog, now);
     // Retorno do acerto acima dos botões e combo grande no meio da pista.

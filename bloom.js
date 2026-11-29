@@ -100,6 +100,7 @@
       var c = +b.getAttribute('data-c'), a = b.getAttribute('data-bloom');
       if(stDono!==donoJardim()){ abrir(); return; }
       if(ocupado)return;
+      if(a==='buque'){ if(window.TW_PET_VIDA && TW_PET_VIDA.buque()) ui(); return; }
       if(a==='arranjo-flor'){trocarFlor(b.getAttribute('data-s'));return;}
       if(a==='arranjo-studio'){
         var flores=arranjo.filter(temFlor);
@@ -303,6 +304,12 @@
           (ocupado || !selecionada && arranjo.length>=3 ? ' disabled' : '')+'>'+icone(k,1)+'<span>'+esc(t(k))+'</span></button>';
       }).join('')+'</div><button type="button" class="btn" data-bloom="arranjo-studio"'+(ocupado||arranjo.length<2?' disabled':'')+
         '>'+esc(texto[1])+'</button></fieldset>';
+    }
+    // 29/11/2026: buquê para o pet (não gasta a flor; 1 por dia, em tw-pet-vida.js)
+    var bq = tem.length && window.TW_PET_VIDA ? TW_PET_VIDA.podeBuque() : 'semPet';
+    if(bq !== 'semPet'){   // sem pet adotado, o botão nem aparece
+      h += '<div class="btns bloombuque"><button type="button" class="btn alt" data-bloom="buque"' + (bq ? ' aria-disabled="true"' : '') + '>' + esc(TW_PET_VIDA.t('buqueBt')) + '</button></div>' +
+        (bq ? '<p class="bloomdica">' + esc(TW_PET_VIDA.t(bq)) + '</p>' : '');
     }
     corpo.innerHTML = h; icones(); desenhar();
   }

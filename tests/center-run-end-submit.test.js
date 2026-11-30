@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 function extract(file,first,last){
-  const text=fs.readFileSync(path.join(root,file),'utf8');
+  const text=file==='index.html'?require('./index-montado.js')():fs.readFileSync(path.join(root,file),'utf8');
   const a=text.indexOf(first),marker=text.indexOf(last,a+first.length);
   const b=marker>=0?marker:text.length;
   assert(a>=0&&b>a,'missing expected code in '+file);

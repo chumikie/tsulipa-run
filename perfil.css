@@ -26,14 +26,19 @@
 .perflogo{font-weight:900;background:linear-gradient(90deg,#b04fe6,#4ade80 50%,#4a74ee);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .perflogo i{font-style:normal;-webkit-text-fill-color:#f5b400;color:#f5b400}
 .perftabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}
-.perftabs button{border:2px solid transparent;border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:var(--chip);color:var(--sub)}
+.perftabs button{border-radius:99px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:var(--chip);color:var(--sub)}
 .perftabs button[aria-pressed="true"]{background:linear-gradient(90deg,#7b3ff0,#ff6fb5);color:#fff;box-shadow:0 3px 10px rgba(123,63,240,.35)}
 .perftabs button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .perfp h3{margin:18px 0 8px;font-size:14px;color:var(--b1)}
 .perfp h3::after{content:" ✧";color:var(--pink)}
-.perfnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}
-.perfnums div{border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 rgba(123,63,240,.12)}
-.perfnums .n1{background:linear-gradient(160deg,#fff4c2,#ffe0f0)}.perfnums .n2{background:linear-gradient(160deg,#e9e0ff,#dff1ff)}.perfnums .n3{background:linear-gradient(160deg,#ffe0f0,#e9e0ff)}
+/* Clean UI 28/11/2026: os números do Perfil eram três cartões com degradês diferentes e sombra; agora uma faixa só,
+   com divisórias finas, para não competir com a foto e a vitrine. */
+.perfnums{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 16px;border:1px solid rgba(123,63,240,.16);border-radius:16px;background:rgba(255,255,255,.72)}
+.perfnums div{padding:8px 4px;text-align:center}
+.perfnums div+div{border-left:1px solid rgba(123,63,240,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .perfnums{background:rgba(40,26,70,.55);border-color:rgba(200,170,255,.22)}:root:not([data-theme="light"]) .perfnums div+div{border-left-color:rgba(200,170,255,.18)}:root:not([data-theme="light"]) .perfnums b{color:#f3e9ff}:root:not([data-theme="light"]) .perfnums small{color:#cbb8ec}}
+:root[data-theme="dark"] .perfnums{background:rgba(40,26,70,.55);border-color:rgba(200,170,255,.22)}
+:root[data-theme="dark"] .perfnums b{color:#f3e9ff}:root[data-theme="dark"] .perfnums small{color:#cbb8ec}
 .perfnums b{display:block;font-size:18px;color:#2c1a5e}.perfnums small{font-size:11px;color:#6b5a8e;font-weight:800}
 .perfchips{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
 .perfchips span{background:var(--chip);border-radius:99px;padding:4px 11px;font-weight:700}
@@ -151,13 +156,26 @@ button.perfcora:not([aria-pressed="true"]){animation:perfbate 1.6s ease-in-out i
 .perfdiario-hoje li{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
 /* Perfil em telas estreitas: foto em cima, dados centralizados; abas em uma linha */
 @media (max-width:380px){
-  .perfhero{flex-direction:column;text-align:center;gap:10px;padding:16px 14px 14px}
-  .perfid{align-items:center}
+  .perfhero{flex-direction:row;text-align:start;gap:12px;padding:14px}
+  .perfid{align-items:flex-start;min-width:0}
   .perfnm{max-width:100%}
   .perfbr.b4{left:24px}
   .perftabs{flex-wrap:nowrap}
-  .perftabs button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .perftabs button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 6px;}
 }
 @media (max-width:380px){.perftabs button{white-space:normal;line-height:1.15;overflow:visible;text-overflow:clip;font-size:11.5px}}
 .perfrecresp{margin-top:4px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--b1,#7b3ff0);background:transparent;color:var(--b1,#7b3ff0);font:800 11.5px/1.3 inherit;cursor:pointer}
 .perfrecresp:hover{background:rgba(123,63,240,.1)}
+
+/* Vitrine e perfil: o conteúdo define as colunas, não o contrário. */
+#perfCorpo .twp-vit-lado:empty{display:none}
+#perfCorpo .twp-vit-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#perfCorpo .twp-vit-grade:has(.twp-vit-card):has(.twp-vit-lado:not(:empty)){grid-template-columns:minmax(80px,112px) minmax(0,1fr)}
+#perfCorpo .twp-vit-card canvas{display:block;width:100%;max-width:112px;height:auto;aspect-ratio:5/7;margin-inline:auto}
+#perfCorpo .twp-vit-lado{min-width:0}
+#perfCorpo .twp-vit-lado b,#perfCorpo .perfnm{white-space:normal;overflow-wrap:anywhere}
+#perfCorpo .twp-vit-ed{min-height:44px}
+@media(max-width:420px){#perfCorpo .perfhero{padding:12px;gap:8px}#perfCorpo .perftabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#perfCorpo .perftabs button{white-space:normal;overflow-wrap:normal;line-height:1.2;padding:8px 6px}}
+/* 30/11/2026: contador de corações legível no tema claro (rosa mais fundo). */
+:root:not([data-theme="dark"]) .perfcora{color:#d6458f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .perfcora{color:var(--pink)}}

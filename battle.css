@@ -204,3 +204,36 @@ html body .battlep .battle-slotbtn.on .battle-idol{outline:3px solid var(--b1,#7
 .battle-carta-teste [aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px}
 
 .battle-carta-alvo{width:min(100%,140px);margin:0 auto 8px}
+
+.battle-slotbtn .battle-idol b{max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+.battle-picks{scroll-padding-inline:6px;padding:6px}
+
+/* Palco e controles permanecem alcançáveis em telas curtas. */
+body.tw-cel #battleStage,body.tw-cel #battleOv .battle-resultado h3{scroll-margin-top:calc(84px + env(safe-area-inset-top))}
+@media(max-width:420px) and (max-height:700px){
+  #battleStage{width:min(100%,34dvh);height:auto;margin-inline:auto}
+  .battlep .battle-chips{flex-wrap:wrap}
+}
+.battlep .battle-skip{min-height:44px}
+/* 29/11/2026: prévia do confronto (antes do show) */
+.battle-previa{margin:12px 0 4px}
+.battle-previa h3{margin:0 0 6px;font-size:14px;text-align:center}
+.battle-previa ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.battle-previa li{display:grid;grid-template-columns:minmax(6.5em,auto) 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:#f6f0ff;border:1px solid #e2d4fa;font-size:13px}
+.battle-previa .bp-rod{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#5a2bc4}
+.battle-previa .bp-conta{min-width:0;overflow-wrap:anywhere}
+.battle-previa em{font-style:normal;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;background:#ece4fb;color:#5a2bc4}
+.battle-previa .bp-v em{background:#dff7c9;color:#2c5d0c}
+.battle-previa .bp-d em{background:#ffe0ea;color:#8a1538}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .battle-previa li{background:#2a1d4d;border-color:#46337a;color:#efe6ff}:root:not([data-theme="light"]) .battle-previa .bp-rod{color:#d6c2ff}}
+:root[data-theme="dark"] .battle-previa li{background:#2a1d4d;border-color:#46337a;color:#efe6ff}
+:root[data-theme="dark"] .battle-previa .bp-rod{color:#d6c2ff}
+.battle-previa li.bp-v{border-color:#9fdc6f;box-shadow:inset 4px 0 0 #7cc94a}
+.battle-previa li.bp-d{border-color:#ff9cb8;box-shadow:inset 4px 0 0 #ff6f9a}
+/* 30/11/2026: Plano B (rival do dia oficial) */
+.battle-planob{margin:10px 0 2px;text-align:center}
+.battle-planob .btn[aria-pressed="true"]{background:#b6ff3b;color:#2c4a00;border-color:#7cc94a}
+.battle-planob .battle-hint{margin:6px 0 0}
+.battle-planob-ok{font-weight:800;color:#3c6a10}
+:root[data-theme="dark"] .battle-planob-ok{color:#c9ff7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .battle-planob-ok{color:#c9ff7a}}

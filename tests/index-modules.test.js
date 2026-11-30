@@ -12,7 +12,7 @@ const vm = require("node:vm");
 const assert = require("node:assert");
 
 const root = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const html = require('./index-montado.js')();
 const noIndex = new Set([...html.matchAll(/^function ([A-Za-z_$][\w$]*)\s*\(/gm)].map((m) => m[1]));
 const iMain = html.indexOf("window.TW_JOGOS_SEM_LOGIN = false;");
 const MODULOS = [
@@ -47,7 +47,7 @@ for (const m of MODULOS) {
   const i = html.indexOf('<script src="./' + m.js + '?v=');
   assert(i > anterior && iMain > i, m.js + " carrega na ordem certa, antes do script principal");
   anterior = i;
-  if (m.css) assert(new RegExp('<link rel="stylesheet" href="\\./' + m.css.replace(".", "\\.") + '\\?v=\\d+">').test(html), "index.html liga o " + m.css);
+  if (m.css) assert(new RegExp('<link rel="stylesheet" href="\\./' + m.css.replace(".", "\\.") + '\\?v=\\d+"( media="print" data-tarde)?>').test(html), "index.html liga o " + m.css);
   m.cssTem.forEach((re) => { assert(re.test(css), m.css + " tem " + re); assert(!re.test(html), "estilo " + re + " duplicado no index.html"); });
   // 3. Nenhuma função declarada em dois lugares.
   const dup = declarados.filter((n) => noIndex.has(n) || vistos.has(n));

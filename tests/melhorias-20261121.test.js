@@ -8,7 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const ler = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-const index = ler('index.html');
+const index = require('./index-montado.js')();
 
 test('compartilhar: imagem de data URL vira arquivo e só liga no celular com Web Share', () => {
   const src = ler('tw-marca.js');
@@ -108,7 +108,7 @@ test('parte 2: site — Duo, álbum, corrida, perfil e retrospectiva', () => {
   assert.match(com, /searchParams\.get\('perfil'\)/, 'abre perfil pelo link');
   assert.match(com, /tw_retro_auto_/, 'retrospectiva automática uma vez por mês e por conta');
   assert.match(ler('centerrun-corrida.js'), /new CustomEvent\('tw-corrida-fim'/);
-  assert.match(ler('centerrun.js'), /TW_CORRIDA_ARQ='\.\/centerrun-corrida\.js\?v=18'/);
+  assert.match(ler('centerrun.js'), /TW_CORRIDA_ARQ='\.\/centerrun-corrida\.js\?v=31'/);
   const album = ler('album.js');
   assert.match(album, /contaRpc\('album_metas'\)/);
   assert.match(album, /contaRpc\('album_meta_resgatar'/);
@@ -161,7 +161,7 @@ test('parte 4: Encontro e Rival no Hoje, sequência das Missões, Sora e selo No
 });
 
 test('parte 5: conquistas à vista, destaques, pet com rotina e passatempos do dia', () => {
-  const idx = ler('index.html');
+  const idx = require('./index-montado.js')();
   for (const f of ['tw-conquistas.js', 'tw-passatempos.js']) assert.ok(idx.includes(`src="./${f}?v=`), f);
   const cq = ler('tw-conquistas.js');
   for (const r of ['meu_progresso_conquistas', 'salvar_destaques', 'destaques_de']) assert.ok(cq.includes(`'${r}'`), r);
@@ -193,5 +193,5 @@ test('parte 6: bicolor no admin, Responder recado, vitórias do Battle na semana
   assert.match(ler('perfil-tela.js'), /data-perfresp="/); assert.match(ler('tw-conquistas.js'), /function responder\(nick\)/);
   assert.match(ler('tw-celular.js'), /thj\('vitSemana', \{n:\+sm\.battle\}\)/);
   const pa = ler('tw-passatempos.js');
-  assert.doesNotMatch(pa, /jogarColorir/, 'Colorir foi removido'); assert.equal((pa.match(/<canvas data-nitido="0"/g) || []).length, 3, 'canvas dos passatempos cuidam da própria nitidez');
+  assert.doesNotMatch(pa, /jogarColorir/, 'Colorir foi removido'); assert.equal((pa.match(/<canvas data-nitido="0"/g) || []).length, 4, 'canvas dos passatempos cuidam da própria nitidez (29/11: + Chamada da plateia)');
 });

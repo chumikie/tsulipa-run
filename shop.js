@@ -14,10 +14,46 @@ var SHOP_PROVADOR_TR={
   ja:['試着','現在のコーデ','試着したコーデ','試着をやめる']
 };
 function shopProvaTexto(i){return (SHOP_PROVADOR_TR[LANG]||SHOP_PROVADOR_TR.pt)[i];}
+// 30/11/2026: provador completo. Além da roupa, dá para provar junto um acessório, um item, uma pose ou uma
+// expressão da lojinha (um de cada vez, somado à roupa). É só prévia: salvar continua exigindo a compra.
+var shopProvaExtra='';
+var SHOP_FALA_TR={
+  pt:['Ficou a sua cara!','Combina tanto com você!','Esse look brilha no palco!','Guardei na sua lista 💜','{i} está com 30% off esta semana!','Já dá para levar {i}! 💜','Compre a peça para salvar com ela.'],
+  en:['That is so you!','It suits you so well!','This look shines on stage!','Saved to your wishlist 💜','{i} is 30% off this week!','You can already take {i}! 💜','Buy the piece to save with it.'],
+  es:['¡Te queda perfecto!','¡Te combina muchísimo!','¡Este look brilla en el escenario!','Lo guardé en tu lista 💜','¡{i} tiene 30% de descuento esta semana!','¡Ya puedes llevarte {i}! 💜','Compra la prenda para guardar con ella.'],
+  id:['Cocok banget buatmu!','Serasi sekali denganmu!','Penampilan ini bersinar di panggung!','Sudah kusimpan di daftarmu 💜','{i} diskon 30% minggu ini!','Kamu sudah bisa membawa {i}! 💜','Beli barangnya untuk menyimpan dengan itu.'],
+  th:['เข้ากับคุณสุด ๆ!','เหมาะกับคุณมาก!','ลุคนี้เปล่งประกายบนเวที!','เก็บไว้ในรายการของคุณแล้ว 💜','{i} ลด 30% สัปดาห์นี้!','ซื้อ {i} ได้แล้วนะ! 💜','ซื้อชิ้นนี้ก่อนจึงจะบันทึกได้'],
+  ja:['すごく似合ってる！','ぴったりだね！','このコーデ、ステージで映える！','ほしいものリストに入れたよ 💜','{i}は今週30%オフ！','もう{i}を買えるよ！💜','保存するにはアイテムを買ってね。']
+};
+function shopFalaTxt(i,item){return String((SHOP_FALA_TR[LANG]||SHOP_FALA_TR.pt)[i]).replace('{i}',item||'');}
+function shopFalar(txt){ shopFala={txt:txt,t0:shopT+(shopT<40?40-shopT:0)}; }
+function shopExtraInfo(k){ if(!k||typeof LOJA_EXTRA==='undefined')return null; for(var i=0;i<LOJA_EXTRA.length;i++)if(LOJA_EXTRA[i][0]===k)return LOJA_EXTRA[i];
+  if(/^pose_/.test(k)&&typeof PERF_POSES!=='undefined')for(var j=0;j<PERF_POSES.length;j++)if('pose_'+PERF_POSES[j][0]===k)return [k,PERF_POSES[j][1],PERF_POSES[j][2],PERF_POSES[j][3],'pose'];
+  return null; }
+function shopExtraProvavel(k){ return /^(pose_|expr_|det_(coelho|tulipa|torrada)$|hat_palha$)/.test(k||''); }
+function shopExtraAplicar(av,k){
+  if(!k||!av)return av;
+  if(/^pose_/.test(k))av.pose=k.slice(5);
+  else if(/^expr_/.test(k))av.expr=+k.slice(5);
+  else if(/^det_/.test(k)){av.c.det=k.slice(4);}
+  else if(k==='hat_palha')av.c.hat='palha';
+  return av;
+}
+function shopProvarExtra(k){
+  if(!shopExtraProvavel(k))return;
+  shopProvaExtra=shopProvaExtra===k?'':k;
+  document.querySelectorAll('#shopCorpo [data-provar2]').forEach(function(b){
+    var ativo=b.dataset.provar2===shopProvaExtra;b.setAttribute('aria-pressed',String(ativo));
+    var card=b.closest('.perfroupa');if(card)card.classList.toggle('on',ativo);
+  });
+  if(shopProvaExtra)shopFalar(shopFalaTxt((shopT>>4)%3));
+  shopProvador();
+}
 function shopProvar(codigo){
   var item=perfLojaInfo(codigo);
   if(!item)return;
   perfProva=perfProva===codigo?'':codigo;
+  if(perfProva)shopFalar(shopFalaTxt((shopT>>4)%3));
   var lista=$('perfLoja');
   lista.querySelectorAll('button[data-provar]').forEach(function(b){
     var ativo=b.dataset.provar===perfProva;
@@ -40,7 +76,7 @@ function shopHtml(){
     '<button type="button" class="perfx tw-window-control tw-window-close" id="shopX" aria-label="' + escHtml(tr('Fechar')) + '">✕</button>' +
     '<h2 class="tw-modal-title" id="shopTit" translate="no">🛍️ Zipper<span class="tw-modal-star">⭐</span>Shop!</h2><small class="tw-modal-jp" lang="ja">ジッパー・ショップ</small>' +
     '<p class="tw-modal-lede" id="shopLede"></p>' +
-    '<details class="shop-saudacao"><summary>'+escHtml(tr('Ver a loja'))+'</summary><canvas id="shopCv" width="640" height="380" aria-hidden="true"></canvas></details>' +
+    '<details class="shop-saudacao"><summary>'+escHtml(({pt:'Ver a loja',en:'See the shop',es:'Ver la tienda',id:'Lihat toko',th:'ดูร้าน',ja:'お店を見る'})[window.LANG]||'Ver a loja')+'</summary><canvas id="shopCv" width="640" height="380" aria-hidden="true"></canvas></details>' +
     '<p class="shopsaldo" id="shopSaldo"></p>' +
     '<div id="shopCorpo"></div></div>';
 }
@@ -57,7 +93,7 @@ function shopCorpoHtml(){   // os mesmos blocos (e ids) da lojinha do perfil: as
     '<p class="perfmsg" id="shopProvMsg" hidden></p></section>' +
     '<div id="shopVestindo">'+shopLookHtml()+'<h3>✏️ ' + escHtml(tr('Montar Idol')) + '</h3><div class="cust perfmont" id="perfMont"></div>' +
     '<div class="btns shopmontbtns"><button type="button" class="btn alt" id="shopFotoPerfil">📸 ' + escHtml(tr('Foto do perfil')) + '</button></div></div>' +
-    '<div id="shopPecas"><p id="shopSemPecas" role="status" hidden>'+escHtml(shopAbasTexto()[3])+'</p><h3>👗 ' + escHtml(tr('Roupas')) + '</h3><p class="perfdica">' + escHtml(tr('Toque em Provar para ver no seu Idol antes de comprar.')) + '</p>' +
+    '<div id="shopPecas"><p id="shopSemPecas" role="status" hidden>'+escHtml(shopAbasTexto()[3])+'</p><div id="shopRecom"></div><div id="shopLooks"></div><h3>👗 ' + escHtml(tr('Roupas')) + '</h3><p class="perfdica">' + escHtml(tr('Toque em Provar para ver no seu Idol antes de comprar.')) + '</p>' +
     '<div class="perfloja" id="perfLoja"></div><p class="perfmsg" id="perfLojaMsg" hidden></p>' +
     '<h3>🎀 ' + escHtml(tr('Acessórios')) + '</h3><div class="perfloja" id="perfLojaAcessorios"></div>' +
     '<h3>🍞 ' + escHtml(tr('Itens')) + '</h3><div class="perfloja" id="perfLojaItens"></div>' +
@@ -89,6 +125,7 @@ function shopExibirAba(aba){
     if(visiveis)tem=true;
   });
   $('shopSemPecas').hidden=tem||aba!=='minhas';
+  ['shopRecom','shopLooks'].forEach(function(id){var el=$(id);if(el)el.hidden=aba!=='loja';});   // 30/11: recomendação e looks só na aba Loja
   if(aba==='vestindo'&&typeof perfMontUI==='function')perfMontUI();
 }
 function shopUI(){
@@ -97,10 +134,13 @@ function shopUI(){
   $('shopSaldo').textContent = '★ ' + (starT || 0);
   if(typeof perfLojaUI === 'function') perfLojaUI();
   if(typeof perfLoja2UI === 'function') perfLoja2UI();
+  if(window.TW_LOOKS) try{ TW_LOOKS.ui(); }catch(e){}
   shopProvador();shopExibirAba(shopAba);
 }
-function shopAvAtual(comProva){   // o seu Idol (com a roupa que está provando)
-  var av = perfAvAtual({ fundo:'basico', pose:'v', expr:3 }); if(perfProva && comProva!==false) av.c.out = perfProva; return av;
+function shopAvAtual(comProva){   // o seu Idol (com a roupa e o extra que está provando)
+  var av = perfAvAtual({ fundo:'basico', pose:'v', expr:3 }); if(perfProva && comProva!==false) av.c.out = perfProva;
+  if(shopProvaExtra && comProva!==false) shopExtraAplicar(av, shopProvaExtra);
+  return av;
 }
 // Look do dia (dress-up da Barbie): um tema de cor por dia (0h de Brasília), igual para todo mundo.
 // Combina quando a cor da roupa entra no tema; com as meias no mesmo tom, vira "Look completo".
@@ -202,13 +242,14 @@ function shopLookFoto(){
 }
 function shopProvador(){
   var cv = $('shopProvCv'), x = cv && cv.getContext('2d'); if(!x) return;
-  var info=perfLojaInfo(perfProva), antes=$('shopAntes'), botao=$('shopLimparProva'), status=$('shopProvStatus');
-  antes.hidden=botao.hidden=!info;
-  status.textContent=info?shopProvaTexto(2)+' · '+tr(info[2]):shopProvaTexto(1);
+  var info=perfLojaInfo(perfProva), extra=shopExtraInfo(shopProvaExtra), antes=$('shopAntes'), botao=$('shopLimparProva'), status=$('shopProvStatus');
+  antes.hidden=botao.hidden=!info&&!extra;
+  var nomes=[info?tr(info[2]):'',extra?tr(extra[2]):''].filter(Boolean).join(' + ');
+  status.textContent=nomes?shopProvaTexto(2)+' · '+nomes:shopProvaTexto(1);
   x.clearRect(0,0,cv.width,cv.height);
   try{
     perfDesenharIdol(x,cv.width,cv.height,shopAvAtual(),true);
-    if(info){
+    if(info||extra){
       var base=$('shopAntesCv'), b=base.getContext('2d');
       b.clearRect(0,0,base.width,base.height);
       perfDesenharIdol(b,base.width,base.height,shopAvAtual(false),true);
@@ -226,6 +267,11 @@ function shopPng(a){   // PNG 1024×1024 com assinatura, como o do perfil
 function shopSalvar(){
   var m = $('shopProvMsg');
   if(perfProva && !perfLojaTem(perfProva)){ if(m){ m.textContent = tr('Compre a roupa para salvar com ela.'); m.hidden = false; } return; }
+  if(shopProvaExtra){   // o extra só é prévia: se ainda não é seu, avisa; se já é, ele se veste no Montar Idol
+    if(m){ m.textContent = shopFalaTxt(6); m.hidden = false; }
+    if(typeof lojaTem === 'function' && !lojaTem(shopProvaExtra)) return;
+    shopProvaExtra = '';
+  }
   if(perfProva){ perfMontMudou('out', perfProva); perfProva = ''; }
   if(typeof lookSalvar === 'function') lookSalvar(true, m);
   if(contaJ && (!perfMeuAv || perfMeuAv.auto)) contaRpc('salvar_avatar', { p_avatar: perfAvAtual({ auto:true }) }).catch(function(){});
@@ -237,11 +283,15 @@ function shopAbrir(){
   if(!perfOv.hidden) petLifeCancelar('trofeus'); // troca de rota a partir do Perfil
   if(perfOv.hidden){ var pc = $('perfAbaCorpo'); if(pc) pc.innerHTML = ''; }   // os ids da lojinha passam a ser os da Zipper⭐Shop!
   else perfFechar();
-  perfProva = '';shopAba='loja';
+  perfProva = '';shopProvaExtra='';shopAba='loja';
   $('shopCorpo').innerHTML = shopCorpoHtml();
   shopOv.hidden = false; shopOv.scrollTop = 0; shopT = 0;
   var shopFoco = shopOv.querySelector('.tw-window-close') || $('shopTit'); if(shopFoco) try{ shopFoco.focus({preventScroll:true}); }catch(e){}   // foco dentro da janela (22/11)
   shopFala = { txt:SHOP_OI[Math.floor(Math.random() * SHOP_OI.length)], t0:40 };
+  var pr = window.TW_PROMO, prInfo = pr && pr.k && typeof perfLojaInfo === 'function' ? perfLojaInfo(pr.k) : null;
+  var podeDesejo = window.TW_DESEJOS ? TW_DESEJOS.podeLevar() : null;
+  if(podeDesejo) shopFala = { txt:shopFalaTxt(5, podeDesejo.nome), t0:40 };
+  else if(prInfo && !perfLojaTem(pr.k)) shopFala = { txt:shopFalaTxt(4, prInfo[1] + ' ' + tr(prInfo[2])), t0:40 };
   shopUI();
   var dono=petPhoneContaChave(), corpo=$('shopProvCv');
   contaRpc('meu_perfil').then(function(d){   // compras atualizadas (podem ter sido feitas em outro aparelho)
@@ -253,9 +303,12 @@ function shopAbrir(){
   if(window.TWMotionLifecycle)shopCenaGate=TWMotionLifecycle.watchLoop(cena,function(){return !shopOv.hidden&&painel.open;},function(){
     if(!shopAnim)shopAnim=requestAnimationFrame(shopLoop);
   },function(){cancelAnimationFrame(shopAnim);shopAnim=0;});
-  painel.ontoggle=function(){if(shopCenaGate)shopCenaGate.refresh();};
+  painel.ontoggle=function(){
+    if(painel.open&&!shopOv.hidden)shopDesenhar(); // primeiro quadro nítido, sem esperar o relógio da animação
+    if(shopCenaGate)shopCenaGate.refresh();
+  };
 }
-function shopFechar(){ if(shopCenaGate){shopCenaGate.destroy();shopCenaGate=null;} shopOv.hidden = true; perfProva = ''; perfMiniaturasLiberar($('shopCorpo')); $('shopCorpo').innerHTML = ''; if(!petLifeRetornar('espelho')) hubMostrar(); }
+function shopFechar(){ if(shopCenaGate){shopCenaGate.destroy();shopCenaGate=null;} shopOv.hidden = true; perfProva = ''; shopProvaExtra = ''; perfMiniaturasLiberar($('shopCorpo')); $('shopCorpo').innerHTML = ''; if(!petLifeRetornar('espelho')) hubMostrar(); }
 function shopLoop(ms){
   shopAnim = 0; if(!twAnimacaoVisivel(shopOv)||!$('shopCv').closest('details').open) return;
   var d = window.TWMotionLifecycle ? TWMotionLifecycle.frameDelta($('shopCv'), ms) : 1, ant = shopT; shopT += d;
@@ -265,15 +318,25 @@ function shopLoop(ms){
 function shopDesenhar(){
   var cv = $('shopCv'); if(!cv) return; if(typeof twNitido === 'function') twNitido(cv);
   var x = cv.getContext('2d'), W2 = cv.width, H2 = cv.height, t = shopT, i, chao = H2 * .9, a = shopAtendente();
+  var reduz=typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, visualT=reduz?0:t;
   x.clearRect(0, 0, W2, H2);
   if(typeof KaraokeRoomViews === 'object' && KaraokeRoomViews){   // a rua de Harajuku ao fundo
-    x.save(); try{ KaraokeRoomViews.draw(x, -20, -20, W2 + 40, H2 * .82 + 20, t, 'harajuku', KaraokeRoomViews.isNight(Date.now())); }catch(e){} x.restore();
-  } else perfFundo(x, W2, H2, 'temporada', '#ff6fb5', t);
+    x.save(); try{ KaraokeRoomViews.draw(x, -20, -20, W2 + 40, H2 * .82 + 20, visualT, 'harajuku', KaraokeRoomViews.isNight(Date.now())); }catch(e){} x.restore();
+  } else perfFundo(x, W2, H2, 'temporada', '#ff6fb5', visualT);
   x.fillStyle = '#f6e7ff'; x.fillRect(0, chao - 6, W2, H2 - chao + 6); x.fillStyle = '#e3cdf7'; x.fillRect(0, chao - 6, W2, 4);
   var bx = W2 * .66;
+  // Sombra de contato da fachada e do balcão na mesma direção do piso.
+  x.fillStyle='rgba(74,45,107,.12)';x.beginPath();x.ellipse(bx,chao+2,184,9,0,0,Math.PI*2);x.fill();
   // fachada: toldo listrado nas cores do TsuLiPa e letreiro
   x.fillStyle = '#fff'; x.fillRect(bx - 170, 62, 340, chao - 62);
   x.fillStyle = '#ffe3f2'; x.fillRect(bx - 160, 108, 320, chao - 170);
+  // Laterais e piso da loja recuam para a parede atrás da arara e do caixa.
+  x.fillStyle='#d1b6d4'; x.beginPath(); x.moveTo(bx-160,100);
+  x.lineTo(bx-133,116); x.lineTo(bx-133,chao-20); x.lineTo(bx-160,chao); x.closePath(); x.fill();
+  x.fillStyle='#eed6de'; x.beginPath(); x.moveTo(bx+160,100);
+  x.lineTo(bx+133,116); x.lineTo(bx+133,chao-20); x.lineTo(bx+160,chao); x.closePath(); x.fill();
+  x.fillStyle='#e3c9bc'; x.beginPath(); x.moveTo(bx-133,chao-20);
+  x.lineTo(bx+133,chao-20); x.lineTo(bx+160,chao); x.lineTo(bx-160,chao); x.closePath(); x.fill();
   for(i = 0; i < 8; i++){ x.fillStyle = ['#9b30d9', '#ffffff', '#5cc72c', '#ffffff', '#4169e1', '#ffffff', '#ff6fb5', '#ffffff'][i]; x.beginPath(); x.moveTo(bx - 172 + i * 43, 70); x.lineTo(bx - 129 + i * 43, 70); x.lineTo(bx - 129 + i * 43, 104); x.quadraticCurveTo(bx - 150 + i * 43, 116, bx - 172 + i * 43, 104); x.fill(); }
   x.fillStyle = '#ff6fb5'; x.fillRect(bx - 178, 44, 356, 28);
   x.fillStyle = '#fff'; x.font = '900 17px "Mochiy Pop One","M PLUS Rounded 1c",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ZIPPER ⭐ SHOP!', bx, 59);
@@ -281,28 +344,37 @@ function shopDesenhar(){
   x.strokeStyle = '#8a6a9e'; x.lineWidth = 4; x.beginPath(); x.moveTo(bx - 150, 132); x.lineTo(bx - 30, 132); x.stroke();
   x.beginPath(); x.moveTo(bx - 146, 132); x.lineTo(bx - 146, chao - 70); x.moveTo(bx - 34, 132); x.lineTo(bx - 34, chao - 70); x.stroke();
   ['#ff6fb5', '#4dd8ff', '#ffe14d', '#b6ff3b', '#9b30d9'].forEach(function(cor, j){
-    var hx = bx - 132 + j * 23, sw = Math.sin(t * .05 + j) * 1.5;
+    var hx = bx - 132 + j * 23, sw = reduz?0:Math.sin(t * .05 + j) * 1.5;
     x.strokeStyle = '#8a6a9e'; x.lineWidth = 2; x.beginPath(); x.arc(hx, 138, 4, Math.PI, 0); x.stroke();
-    x.fillStyle = cor; x.beginPath(); x.moveTo(hx - 9 + sw, 144); x.lineTo(hx + 9 + sw, 144); x.lineTo(hx + 11 + sw, 182); x.lineTo(hx - 11 + sw, 182); x.closePath(); x.fill();
-    x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(hx - 9 + sw, 150, 18, 3);
+    // Silhueta de figurino no cabide: ombros, mangas e gola em vez de uma faixa retangular.
+    x.save();x.translate(hx+sw,144);
+    x.fillStyle='rgba(83,48,111,.14)';x.fillRect(-7,4,16,37);
+    x.fillStyle=cor;x.beginPath();x.moveTo(-5,0);x.lineTo(-10,3);x.lineTo(-11,12);x.lineTo(-7,13);x.lineTo(-7,38);x.lineTo(7,38);x.lineTo(7,13);x.lineTo(11,12);x.lineTo(10,3);x.lineTo(5,0);x.quadraticCurveTo(0,5,-5,0);x.closePath();x.fill();
+    x.strokeStyle='rgba(83,48,111,.27)';x.lineWidth=.85;x.stroke();
+    x.strokeStyle='rgba(255,255,255,.65)';x.beginPath();x.moveTo(-5,1);x.quadraticCurveTo(0,7,5,1);x.moveTo(-5,25);x.lineTo(5,25);x.stroke();
+    x.restore();
   });
   // atendente do dia atrás do balcão
-  var oS = state, oPw = pw, oDpw = dpw, oR = rankI, oSa = sash, oA = accSel, oF = frame, sc = 2.6;
+  var oS = state, oPw = pw, oDpw = dpw, oR = rankI, oSa = sash, oA = accSel, oF = frame, oP=charPose,oAnt=perfAntena, sc = 2.6;
   try{
-    state = 'play'; pw = null; dpw = null; rankI = 0; sash = false; accSel = ''; frame = t;
-    var ax = bx + 80, bob = Math.sin(t * .06) * 1.2;
+    state = 'play'; pw = null; dpw = null; rankI = 0; sash = false; accSel = ''; frame = visualT;
+    var ax = bx + 80, bob = reduz?0:Math.sin(t * .06) * 1.2;
     perfCharContorno(x, ax - 15 * sc, chao - 70 - 34 * sc + bob, sc, function(){ charPose = 'v'; drawChar(CH[a[1]], 0, 0, 0, t - shopFala.t0 < 150 && t > shopFala.t0 ? 3 : 2, false); });
     charPose = ''; perfAntena = '';
     x.fillStyle = '#c98b55'; x.fillRect(bx + 10, chao - 70, 150, 70); x.fillStyle = '#a0673a'; x.fillRect(bx + 10, chao - 70, 150, 8);   // balcão
+    x.fillStyle='#efd2ac'; x.beginPath(); x.moveTo(bx+4,chao-70);
+    x.lineTo(bx+17,chao-81); x.lineTo(bx+149,chao-81); x.lineTo(bx+162,chao-70); x.closePath(); x.fill();
+    x.fillStyle='#e4ac84'; x.fillRect(bx+20,chao-54,130,42);
     x.font = '22px sans-serif'; x.fillText('🛍️', bx + 50, chao - 84); x.fillText('🎀', bx + 128, chao - 82);
     // o seu Idol entra pela esquerda (com a roupa que estiver provando)
     var c = Object.assign({}, CU); if(perfProva) c.out = perfProva;   // na loja é sempre o seu Idol (o que você monta aqui)
-    var psc = 3, alvo = bx - 230, px = Math.min(alvo, -30 + t * 3), anda = px < alvo;
+    if(/^det_/.test(shopProvaExtra)) c.det = shopProvaExtra.slice(4); else if(shopProvaExtra === 'hat_palha') c.hat = 'palha';
+    var psc = 3, alvo = bx - 230, px = reduz?alvo:Math.min(alvo, -30 + t * 3), anda = px < alvo;
     accSel = typeof perfAvAtual === 'function' ? (perfAvAtual().a || '') : '';
     x.fillStyle = 'rgba(30,10,60,.25)'; x.beginPath(); x.ellipse(px, chao, 14 * psc, 2.4 * psc, 0, 0, 7); x.fill();
     perfCharContorno(x, px - 15 * psc, chao - 44 * psc - (anda ? Math.abs(Math.sin(t * .3)) * 4 : 0), psc, function(){ charPose = anda ? '' : (perfProva ? 'v' : ''); drawChar(c, 0, 0, anda ? 1 : 0, perfProva ? 3 : 2, false); });
   }catch(e){}
-  finally{ state = oS; pw = oPw; dpw = oDpw; rankI = oR; sash = oSa; accSel = oA; frame = oF; charPose = ''; perfAntena = ''; }
+  finally{ state = oS; pw = oPw; dpw = oDpw; rankI = oR; sash = oSa; accSel = oA; frame = oF; charPose = oP; perfAntena = oAnt; }
   // balão da atendente
   var rg = t - shopFala.t0;
   if(shopFala.txt && rg >= 0 && rg < 220){

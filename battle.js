@@ -78,6 +78,25 @@ var ov=null,estado=null,unit=[],rodadas=null,ocupado=false,msg='',servidor=false
 var revanche=null;
 var fase='escalar',showT0=0,showRaf=0,rodadaCalma=0;
 var trocaTreino=false,trocaFeita=false,trocaResumo='';
+// 30/11/2026: Plano B no rival do dia oficial. A troca do treino acontece no meio do show, com o resultado já
+// conhecido; no oficial o servidor decide tudo de uma vez, então o Plano B é combinado ANTES do show: se a
+// 1ª rodada for perdida, o 2º e o 3º card trocam de lugar, e o servidor calcula as rodadas 2 e 3 já com a troca
+// (proposta supabase/sql/proposta/20261130_battle_plano_b.sql). Enquanto ela não estiver no banco, o botão some.
+var planoB=false,planoBIndisp=false,planoOrdem=null;
+var PLANO_B_TR={
+ pt:['🔁 Plano B','Se perder a 1ª rodada, {b} e {c} trocam de lugar.','Plano B!','{b} e {c} trocaram de lugar depois da 1ª rodada.','Ligado','Desligado'],
+ en:['🔁 Plan B','If you lose round 1, {b} and {c} swap places.','Plan B!','{b} and {c} swapped places after round 1.','On','Off'],
+ es:['🔁 Plan B','Si pierdes la 1.ª ronda, {b} y {c} cambian de lugar.','¡Plan B!','{b} y {c} cambiaron de lugar después de la 1.ª ronda.','Activado','Desactivado'],
+ id:['🔁 Rencana B','Kalau kalah di ronde 1, {b} dan {c} bertukar posisi.','Rencana B!','{b} dan {c} bertukar posisi setelah ronde 1.','Aktif','Mati'],
+ th:['🔁 แผนสำรอง','ถ้าแพ้รอบแรก {b} กับ {c} จะสลับตำแหน่งกัน','แผนสำรอง!','{b} กับ {c} สลับตำแหน่งหลังรอบแรก','เปิด','ปิด'],
+ ja:['🔁 プランB','1ラウンド目に負けたら、{b}と{c}の順番を入れ替えます。','プランB！','1ラウンド目のあと、{b}と{c}が入れ替わりました。','オン','オフ']
+};
+function planoTxt(i,b,c){return String((PLANO_B_TR[lang()]||PLANO_B_TR.pt)[i]).replace('{b}',b||'').replace('{c}',c||'');}
+function planoBHtml(){
+ if(planoBIndisp||unit.length!==3)return '';
+ return '<div class="battle-planob"><button type="button" class="btn alt" data-battle="plano-b" aria-pressed="'+planoB+'">'+esc(planoTxt(0))+' · '+esc(planoTxt(planoB?4:5))+'</button>'+
+   '<p class="battle-hint">'+esc(planoTxt(1,unit[1],unit[2]))+'</p></div>';
+}
 var TROCA_TR={
  pt:['Cada posição usa o atributo da sua rodada.','Só no treino e na revanche','Troca feita'],
  en:['Each position uses its round’s stat.','In practice and rematches','Positions swapped'],
@@ -255,6 +274,7 @@ function desenharIdol(x,nick,meu,cx,chao,sc,t,o){
  o=o||{};var v=visual(nick,meu),bob=o.bob||0,feito=false,salvo=null;
  x.save();
  if(o.apagado)x.globalAlpha=.45;
+ if(o.reverencia){x.translate(cx,chao);x.rotate(o.reverencia);x.translate(-cx,-chao);}   // 30/11: o rival se curva no fim
  x.fillStyle='rgba(20,6,50,.3)';x.beginPath();x.ellipse(cx,chao,10*sc,2*sc,0,0,Math.PI*2);x.fill();
  if(o.vira){x.translate(cx*2,0);x.scale(-1,1);}
  if(v&&typeof drawChar==='function'&&typeof perfCharContorno==='function'){
@@ -290,13 +310,18 @@ function montar(){
  document.body.appendChild(ov);
  // tocar no palco (ou apertar espaço) durante o show também agita o lightstick
  ov.addEventListener('pointerdown',function(e){if(fase==='show'&&e.target&&e.target.id==='battleStage'){e.preventDefault();agitar();}});
- document.addEventListener('keydown',function(e){if(fase==='show'&&ov&&!ov.hidden&&(e.key===' '||e.key==='Enter')&&!(e.target&&e.target.closest&&e.target.closest('button,select,input'))){e.preventDefault();agitar();}});
+ document.addEventListener('keydown',function(e){if(fase!=='show'||!ov||ov.hidden||(e.key!==' '&&e.key!=='Enter'))return;
+   var alvo=e.target&&e.target.closest&&e.target.closest('button,select,input,textarea,[contenteditable="true"]');
+   if(alvo){if(e.repeat&&alvo.matches('[data-battle="agitar"]'))e.preventDefault();return;}
+   e.preventDefault();if(!e.repeat)agitar();
+ });
  ov.addEventListener('click',function(e){
    if(e.target===ov){fechar();return;}
    var b=e.target.closest&&e.target.closest('[data-battle]');if(!b)return;
    var a=b.getAttribute('data-battle');
    if(a==='fechar'){fechar();return;}
    if(a==='trocar-restantes'){ trocarRestantes(); return; }
+   if(a==='plano-b'){ planoB=!planoB; render(); var pb=ov.querySelector('[data-battle="plano-b"]'); if(pb)pb.focus(); return; }
    if(a==='proxima-rodada' && fase==='show-troca'){
      fase='show';rodadaCalma=1;showT0=agora()-DUR;render();quadroShow();
      var agita=ov.querySelector('[data-battle="agitar"]');if(agita)agita.focus();
@@ -326,8 +351,15 @@ function montar(){
      cartaTeste=null;render();var pos=ov.querySelector('[data-battle="abrir-slot"]');if(pos)pos.focus();return;
    }
    if(cartaTeste)return;
-   if(a==='slot'){var si=Number(b.getAttribute('data-slot')),sv=b.getAttribute('data-nick'),sj=unit.indexOf(sv);if(sj>=0&&sj!==si)unit[sj]=unit[si];unit[si]=sv;slotAberto=-1;render();return;}
-   if(a==='abrir-slot'){var so=Number(b.getAttribute('data-slot'));slotAberto=slotAberto===so?-1:so;render();var sl=ov.querySelector('.battle-slot');if(sl&&sl.scrollIntoView)try{sl.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}return;}
+   if(a==='slot'){var si=Number(b.getAttribute('data-slot')),sv=b.getAttribute('data-nick'),sj=unit.indexOf(sv);if(sj>=0&&sj!==si)unit[sj]=unit[si];unit[si]=sv;slotAberto=-1;render();focarPosicao(si);return;}
+   if(a==='abrir-slot'){
+     var so=Number(b.getAttribute('data-slot'));
+     slotAberto=slotAberto===so?-1:so;
+     render();
+     var escolhido=ov.querySelector('.battle-pick[aria-pressed="true"]');
+     if(escolhido) escolhido.focus(); else focarPosicao(so);
+     return;
+   }
    if(a==='ir-gacha'){fechar();if(typeof gachaAbrir==='function')setTimeout(gachaAbrir,60);return;}
    if(a==='jogar'){jogar();return;}
    if(a==='revanche' && fase==='fim' && rodadas && !naArena()){
@@ -406,9 +438,14 @@ function abrir(atalho){
  }
 }
 // Ranking semanal de vitórias. Sem a função no servidor (ou com erro) a seção simplesmente não aparece.
+function mesmaVisita(sessao){
+ return sessao===battleSessao && battleDono===contaBattle() && ov && !ov.hidden;
+}
 function carregarRanking(){
  if(!logado())return;
+ var sessao=battleSessao;
  contaRpc('battle_ranking').then(function(r){
+   if(!mesmaVisita(sessao))return;
    if(!r||!r.ok||!Array.isArray(r.top))return;
    ranking=r;if(ov&&!ov.hidden&&(fase==='escalar'||fase==='fim'))render();
  }).catch(function(){});
@@ -416,7 +453,9 @@ function carregarRanking(){
 // Torcida de flores (v3). Sem a função no servidor a seção não aparece e nada muda.
 function carregarTorcida(){
  if(!logado())return;
+ var sessao=battleSessao;
  contaRpc('battle_torcida').then(function(r){
+   if(!mesmaVisita(sessao))return;
    if(!r||!r.ok||!r.flores||typeof r.flores!=='object')return;
    torcida=r;if(ov&&!ov.hidden&&fase==='escalar'&&!ocupado)render();
  }).catch(function(){});
@@ -429,10 +468,12 @@ function florDot(k){return FLOR[k]?'<i class="battle-fdot" style="background:'+F
 function levarFlor(k){
  if(ocupado||!torcida||torcida.hoje||!FLOR[k]||!(Number(torcida.flores[k])>0))return;
  ocupado=true;msg='';render();
+ var sessao=battleSessao;
  contaRpc('battle_torcida_levar',{p_flor:k}).then(function(r){
+   if(!mesmaVisita(sessao))return;
    if(!r||!r.ok)throw Error('flor');
    torcida.hoje=k;torcida.flores[k]=Number(r.qtd)||0;
- }).catch(function(){msg=trB('error');msgOk=false;carregarTorcida();}).then(function(){ocupado=false;render();});
+ }).catch(function(){if(!mesmaVisita(sessao))return;msg=trB('error');msgOk=false;carregarTorcida();}).then(function(){if(!mesmaVisita(sessao))return;ocupado=false;render();});
 }
 function torcidaHtml(){
  if(revanche||!torcida||!servidor)return '';
@@ -453,9 +494,9 @@ function torcidaHtml(){
 // Arena dos Idols (v2). Sem as funções no servidor a aba não aparece e nada muda.
 function carregarArena(){
  if(!logado())return Promise.resolve();
- var sess=battleSessao,dono=battleDono;
+ var sess=battleSessao;
  return contaRpc('battle_arena').then(function(r){
-   if(sess!==battleSessao || dono!==contaBattle())return;
+   if(!mesmaVisita(sess))return;
    if(!r||!r.ok||!Array.isArray(r.lista))return;
    arena=r;if(ov&&!ov.hidden&&fase==='escalar'&&!ocupado)render();
  }).catch(function(){});
@@ -465,12 +506,18 @@ function salvarUnit(){
  if(ocupado||!naArena())return;
  if(unit.length!==3||new Set(unit).size!==3){msg=trB('choose');msgOk=false;render();return;}
  ocupado=true;msg='';render();
+ var sessao=battleSessao;
  contaRpc('battle_unit_salvar',{p_unit:unit.slice()}).then(function(r){
+   if(!mesmaVisita(sessao))return;
    if(!r||!r.ok||!Array.isArray(r.unit))throw Error('unit');
    arena.minha={fas:Number(r.fas)||0,unit:r.unit};msg=trB('arenaSaved');msgOk=true;
- }).catch(function(){msg=trB('error');msgOk=false;}).then(function(){ocupado=false;render();});
+ }).catch(function(){if(!mesmaVisita(sessao))return;msg=trB('error');msgOk=false;}).then(function(){if(!mesmaVisita(sessao))return;ocupado=false;render();});
 }
 var slotAberto=-1;   // 17/11: a escolha abre só para a rodada tocada no trio
+function focarPosicao(i){
+ var botao=ov.querySelector('[data-battle="abrir-slot"][data-slot="'+i+'"]');
+ if(botao)botao.focus();
+}
 function slotsHtml(){
  var h='';
  for(var i=0;i<3;i++){
@@ -500,6 +547,10 @@ function arenaStatusHtml(){
  var max=Number(arena.max_desafios)||3,feitos=Number(arena.desafios)||0;
  return '<div class="battle-status real">'+esc(trB('arenaLeft'))+': '+Math.max(0,max-feitos)+' / '+max+'<br><small>'+esc(trB('friendly'))+'</small></div>';
 }
+function botoesEscalacao(){
+ return unit.map(function(n,i){var c=cardDe(n)||{nick:n},card=idolHtml(c,true,ico(i)+esc(nomeRound(i)),i).replace(/^<div /,'<span ').replace(/<\/div>$/,'</span>');
+     return '<button type="button" class="battle-slotbtn'+(slotAberto===i?' on':'')+'" data-battle="abrir-slot" data-slot="'+i+'" aria-expanded="'+(slotAberto===i)+'">'+card+'</button>';}).join('');
+}
 function lobbyHtml(){
  var max=Number(arena.max_desafios)||3,cheio=(Number(arena.desafios)||0)>=max;
  var minha=arena.minha&&Array.isArray(arena.minha.unit)&&arena.minha.unit.length===3?arena.minha:null;
@@ -507,7 +558,7 @@ function lobbyHtml(){
  if(minha)h+='<div class="battle-trio">'+minha.unit.map(function(c,i){return idolHtml(c,true,ico(i)+esc(nomeRound(i)),i);}).join('')+
    '</div><p class="battle-fas">'+ico(2)+(Number(minha.fas)||0)+' '+esc(trB('fans'))+'</p>';
  else h+='<p class="battle-hint">'+esc(trB('arenaNone'))+'</p>';
- h+='<p class="battle-hint">'+esc(trB('arenaSaveHint'))+'</p>'+slotsHtml()+
+ h+='<p class="battle-hint">'+esc(trB('arenaSaveHint'))+'</p><div class="battle-trio">'+botoesEscalacao()+'</div>'+slotsHtml()+
    '<div class="btns"><button type="button" class="btn alt" data-battle="salvar-unit"'+(ocupado?' disabled':'')+'>'+esc(trB('arenaSave'))+'</button></div>';
  if(msg)h+='<p class="battle-error'+(msgOk?' ok':'')+'">'+esc(msg)+'</p>';
  h+='</section>';
@@ -533,6 +584,38 @@ function rankingHtml(){
 }
 function fechar(){battleSessao++;cartaTeste=null;pararShow();if(ov)ov.hidden=true;}
 function nomeRound(i){return trB(['cant','dance','charm'][i]);}
+// 29/11/2026: prévia do confronto. No rival do dia o servidor sorteia a ordem do trio a cada partida (de propósito,
+// para ninguém calcular o confronto antes), então a prévia mostra de quantos dos 3 rivais o seu card ganha naquele
+// atributo. Na Arena a defesa joga na ordem em que foi escalada, então aí a prévia é rodada a rodada.
+// O atributo escondido do rival entra como "?". É só a conta dos cards: o ±1 do dia, as habilidades ✦ e a torcida
+// podem virar uma rodada, e quem decide é o servidor.
+var PREVIA_TR={
+ pt:['Prévia do confronto','Ganha de {v} dos 3','Ganha de {v} dos 3 · {q} com ?','vence','perde','empata','?','Pelos números dos cards; o ±1 do dia, habilidades ✦ e torcida podem virar. A ordem do rival é sorteada a cada partida.','Pelos números dos cards; o ±1 do dia, habilidades ✦ e torcida podem virar.'],
+ en:['Matchup preview','Beats {v} of 3','Beats {v} of 3 · {q} unknown','wins','loses','ties','?','By the card numbers; the daily ±1, ✦ skills and the crowd can turn it. The rival order is drawn every match.','By the card numbers; the daily ±1, ✦ skills and the crowd can turn it.'],
+ es:['Vista previa del duelo','Gana a {v} de 3','Gana a {v} de 3 · {q} con ?','gana','pierde','empata','?','Según los números de los cards; el ±1 del día, las habilidades ✦ y la hinchada pueden cambiarlo. El orden del rival se sortea en cada partida.','Según los números de los cards; el ±1 del día, las habilidades ✦ y la hinchada pueden cambiarlo.'],
+ id:['Pratinjau duel','Menang dari {v} dari 3','Menang dari {v} dari 3 · {q} tersembunyi','menang','kalah','seri','?','Berdasarkan angka kartu; ±1 harian, skill ✦ dan penonton bisa membaliknya. Urutan rival diundi tiap pertandingan.','Berdasarkan angka kartu; ±1 harian, skill ✦ dan penonton bisa membaliknya.'],
+ th:['ดูคู่ประชันก่อน','ชนะ {v} จาก 3','ชนะ {v} จาก 3 · ซ่อน {q}','ชนะ','แพ้','เสมอ','?','ตามตัวเลขบนการ์ด ±1 ประจำวัน สกิล ✦ และกองเชียร์พลิกได้ ลำดับคู่แข่งสุ่มใหม่ทุกครั้ง','ตามตัวเลขบนการ์ด ±1 ประจำวัน สกิล ✦ และกองเชียร์พลิกได้'],
+ ja:['対決プレビュー','3人中{v}人に勝てる','3人中{v}人に勝てる・{q}人は非公開','勝ち','負け','引き分け','?','カードの数値だけの目安。日替わり±1、スキル✦、応援で逆転もあり。ライバルの順番は毎回抽選。','カードの数値だけの目安。日替わり±1、スキル✦、応援で逆転もあり。']
+};
+function previaHtml(rivais,ordemFixa){
+ var T=PREVIA_TR[lang()]||PREVIA_TR.pt;
+ if(!rivais||rivais.length<3||!estado||!estado.cards||!estado.cards.length||unit.length!==3)return '';
+ return '<section class="battle-previa" aria-label="'+esc(T[0])+'"><h3>'+esc(T[0])+'</h3><ol>'+[0,1,2].map(function(i){
+   var eu=valor(cardDe(unit[i]),i),res,conta;
+   if(ordemFixa){
+     var r=rivais[i],esconde=oculto(r)===i,eles=valor(r,i);
+     res=esconde?'q':eu>eles?'v':eu<eles?'d':'e';
+     conta=(esconde?'?':eles)+' '+esc(r&&r.nick||'');
+   }else{
+     var v=0,q=0;rivais.forEach(function(r){if(oculto(r)===i)q++;else if(eu>valor(r,i))v++;});
+     res=v===3?'v':v===0&&!q?'d':'e';
+     conta=esc((q?T[2]:T[1]).replace('{v}',v).replace('{q}',q));
+   }
+   var rot=ordemFixa?{v:T[3],d:T[4],e:T[5],q:T[6]}[res]:'';
+   return '<li class="bp-'+res+'"><span class="bp-rod">'+ico(i)+esc(nomeRound(i))+'</span><span class="bp-conta"><b>'+esc(unit[i])+' '+eu+'</b>'+
+     (ordemFixa?' × <b>'+conta+'</b>':' · '+conta)+'</span>'+(rot?'<em>'+esc(rot)+'</em>':'')+'</li>';
+ }).join('')+'</ol><p class="battle-hint">'+esc(ordemFixa?T[8]:T[7])+'</p></section>';
+}
 function valor(c,i){return Number(c&&c[ATR[i]])||0;}
 function cardDe(n){return estado.cards.find(function(c){return c.nick===n;})||null;}
 // Sugestão inicial: a combinação de 3 cards diferentes com a maior soma nas três rodadas.
@@ -607,6 +690,7 @@ function render(){
    area.innerHTML = '<div class="battle-showhud" role="status"><b>' + esc(nomeRound(i)) + ' · ' +
      (i + 1) + '/' + rodadas.length + '</b><span>' + esc(textoCalmo[2].replace('{n}', r.ganhou ? meu : rival)) + '</span></div>' +
      '<p class="battle-ritmo">' + esc(meu) + ' ' + Number(r.eu || 0) + ' × ' + Number(r.eles || 0) + ' ' + esc(rival) + '</p>' +
+     (planoOrdem&&i===1 ? '<p class="battle-hint battle-planob-ok">🔁 ' + esc(planoTxt(2)+' '+planoTxt(3,planoOrdem[1],planoOrdem[2])) + '</p>' : '') +
      (trocaTreino&&i===0 ? '<p class="battle-hint" role="status" id="battlePreviaTroca" data-battle-troca>' +
        esc(trocaResumo || (previaTxt[0]+' · '+previa.efeito)) + '</p>' : '') +
      '<div class="btns">' + (previa ? '<button type="button" class="btn alt" data-battle="trocar-restantes" aria-describedby="battlePreviaTroca">' +
@@ -633,6 +717,7 @@ function render(){
    var wins=rodadas.filter(function(c){return c.ganhou===true;}).length,losses=3-wins;
    var cab=wins>losses?trB('win'):trB('lose');
    texto+='<section class="battle-resultado"><h3>'+esc(cab)+' <span class="battle-placar">'+wins+' × '+losses+'</span></h3>';
+   if(planoOrdem)texto+='<p class="battle-hint battle-planob-ok">🔁 '+esc(planoTxt(2)+' '+planoTxt(3,planoOrdem[1],planoOrdem[2]))+'</p>';
    texto+='<div class="battle-result-grid">'+rodadas.map(function(r,i){return '<div class="battle-round'+(r.ganhou?' win':'')+'"><b>'+ico(i)+esc(nomeRound(i))+'</b>'+
       '<span>'+esc(r.meu||unit[i])+(Number(r.bonus)>0&&torcida&&FLOR[torcida.hoje]?' <em class="battle-bonus">'+florDot(torcida.hoje)+'+1</em>':'')+' <strong>'+Number(r.eu||0)+'</strong> : <strong>'+Number(r.eles||0)+'</strong> '+esc(r.rival||'?')+'</span>'+
       (revanche ? '<small>'+esc(textoRevanche[2])+' · '+esc(revanche[i].meu)+' '+Number(revanche[i].eu||0)+' : '+Number(revanche[i].eles||0)+'</small>' + viradaRevanche(r,i) : '')+'</div>';}).join('')+'</div>';
@@ -655,12 +740,11 @@ function render(){
    (emArena?alvo.idols:estado.rival).map(function(c){return idolHtml(c,false,'',-1,oculto(c));}).join('')+
    '</div><p class="battle-hint">'+esc(trB('rivalHint'))+'</p></section>';
  texto+='<section class="battle-escalar"><h3>'+esc(trB('stage'))+'</h3><div class="battle-trio">'+
-   unit.map(function(n,i){var c=cardDe(n)||{nick:n},card=idolHtml(c,true,ico(i)+esc(nomeRound(i)),i).replace(/^<div /,'<span ').replace(/<\/div>$/,'</span>');
-     return '<button type="button" class="battle-slotbtn'+(slotAberto===i?' on':'')+'" data-battle="abrir-slot" data-slot="'+i+'" aria-expanded="'+(slotAberto===i)+'">'+card+'</button>';}).join('')+
+   botoesEscalacao()+
    '</div><p class="battle-hint">'+esc(trocaTxt(0))+' · '+esc(trocaTxt(1))+'</p>'+
    '<p class="battle-hint">'+esc(estado.starter?trB('none'):trB('tapSlot'))+'</p>'+
    (estado.starter?'<div class="btns battle-semcards"><button type="button" class="btn alt" data-battle="ir-gacha">'+esc(trB('toGacha'))+'</button></div>':'');
- texto+=slotsHtml()+'</section>'+torcidaHtml();
+ texto+=slotsHtml()+'</section>'+(revanche?'':previaHtml(emArena?alvo.idols:estado.rival,emArena))+(servidor&&!revanche&&!emArena?planoBHtml():'')+torcidaHtml();
  if(revanche)texto+='<p class="battle-hint">'+esc(textoRevanche[1])+'</p>';
  if(msg)texto+='<p class="battle-error">'+esc(msg)+'</p>';
  texto+='<div class="btns"><button type="button" class="btn battle-start" data-battle="jogar"'+(limite||ocupado?' disabled':'')+'>'+
@@ -687,7 +771,7 @@ function jogar(){
  if(unit.length!==3||new Set(unit).size!==3||unit.some(function(x){return !cardDe(x);})){
    msg=trB('choose');render();return;
  }
- ocupado=true;msg='';trocaTreino=!servidor||!!revanche;trocaFeita=false;trocaResumo='';render();
+ ocupado=true;msg='';trocaTreino=!servidor||!!revanche;trocaFeita=false;trocaResumo='';planoOrdem=null;render();
  if(!servidor||revanche){
    rodadas=treinoShow();ocupado=false;comecarShow();return;
  }
@@ -697,10 +781,12 @@ function jogar(){
    msg=trB('error');ocupado=false;render();return;
  }
  var requisicao=window.crypto.randomUUID();
+ var sessao=battleSessao;
  if(naArena()&&alvo){
    // Desafio amistoso: o servidor resolve com a ordem secreta da defesa; nunca há ★.
    var desafiado=alvo;
    contaRpc('battle_desafiar',{p_alvo:desafiado.nick,p_unit:unit.slice(),p_requisicao:requisicao}).then(function(r){
+     if(!mesmaVisita(sessao))return;
      if(r&&r.ok===false&&r.erro){
        msg=r.erro==='limite'?trB('arenaLimit'):r.erro==='repetido'?trB('challenged'):(r.erro==='alvo'||r.erro==='indisponivel')?trB('arenaGone'):trB('error');
        if(r.erro!=='unit'){alvo=null;carregarArena();}
@@ -710,10 +796,18 @@ function jogar(){
      rodadas=r.rodadas;arena.desafios=Number(r.desafios)||0;desafiado.desafiado=true;estado.ultimo_premio=0;
      if(window.TWVidaCidade)window.TWVidaCidade.registrar('battle',{id:'arena/'+String(r.dia||'')+'/'+String(r.desafios||'')});
      ocupado=false;comecarShow();
-   }).catch(function(){msg=trB('error');ocupado=false;render();});
+   }).catch(function(){if(!mesmaVisita(sessao))return;msg=trB('error');ocupado=false;render();});
    return;
  }
- contaRpc('battle_jogar',{p_unit:unit.slice(),p_requisicao:requisicao}).then(function(r){
+ var comPlano=planoB&&!planoBIndisp,args={p_unit:unit.slice(),p_requisicao:requisicao};
+ if(comPlano)args.p_plano_b=true;
+ // Sem a função nova no banco (PGRST202), nada foi jogado: repete a MESMA requisição sem o Plano B e esconde o botão.
+ contaRpc('battle_jogar',args).catch(function(e){
+   if(comPlano&&e&&e.code==='PGRST202'){planoBIndisp=true;planoB=false;return contaRpc('battle_jogar',{p_unit:unit.slice(),p_requisicao:requisicao});}
+   throw e;
+ }).then(function(r){
+   if(!mesmaVisita(sessao))return;
+   planoOrdem=r&&r.trocou===true?[unit[0],unit[2],unit[1]]:null;
    if(!r||!r.ok||!Array.isArray(r.rodadas)||r.rodadas.length!==3)throw Error('invalid result');
    rodadas=r.rodadas;estado.tentativas=Number(r.tentativas);estado.ultimo_premio=Number(r.premio)||0;
    if(estado.ultimo_premio===5)estado.premiado=true;
@@ -723,7 +817,7 @@ function jogar(){
      if(typeof setBest==='function')try{setBest();}catch(e){}
    }
    ocupado=false;comecarShow();carregarRanking();
- }).catch(function(){msg=trB('error');ocupado=false;render();});
+ }).catch(function(){if(!mesmaVisita(sessao))return;msg=trB('error');ocupado=false;render();});
 }
 
 /* ---------- Show no palco ---------- */
@@ -806,15 +900,19 @@ function ritmoResultado(){
    '<p class="battle-ritmo battle-skillres">'+esc(trB('skillRes').replace('{n}',ritmo.skN||0).replace('{c}',ritmo.cor||0))+'</p>';
 }
 function pararShow(){if(showRaf){cancelAnimationFrame(showRaf);showRaf=0;}}
+function mostrarPalco(){
+ var palco=ov&&ov.querySelector('#battleStage');
+ if(palco&&typeof palco.scrollIntoView==='function')palco.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+}
 function comecarShow(){
  if(!ov||ov.hidden||!rodadas)return;
  pararShow();
  if(calmo()||typeof requestAnimationFrame!=='function'){
-   fase='show-calmo'; rodadaCalma=0; ritmo=null; render();
+   fase='show-calmo'; rodadaCalma=0; ritmo=null; render();mostrarPalco();
    ov.querySelector('[data-battle="proxima-rodada"]').focus();
    return;
  }
- fase='show';rodadaCalma=0;showT0=agora();showSom=-1;ritmo={n:0,erros:0,pegas:{},festa:[],cor:0,sk:{},skN:0};render();
+ fase='show';rodadaCalma=0;showT0=agora();showSom=-1;ritmo={n:0,erros:0,pegas:{},festa:[],cor:0,sk:{},skN:0};render();mostrarPalco();
  quadroShow();
 }
 function quadroShow(){
@@ -835,7 +933,7 @@ function quadroShow(){
    if(ri>showSom&&t-ri*DUR>1.3){showSom=ri;som(rodadas[ri].ganhou?'star':'hit');
      // quem usa leitor de tela acompanha o placar de cada rodada (a área é aria-live)
      var nr=ov.querySelector('#battleNarra'),rr=rodadas[ri];
-     if(nr)nr.textContent=nomeRound(ri)+': '+(rr.meu||unit[ri])+' '+Number(rr.eu||0)+' × '+Number(rr.eles||0)+' '+(rr.rival||'');
+     if(nr)nr.textContent=(planoOrdem&&ri===1?planoTxt(2)+' '+planoTxt(3,planoOrdem[1],planoOrdem[2])+' ':'')+nomeRound(ri)+': '+(rr.meu||unit[ri])+' '+Number(rr.eu||0)+' × '+Number(rr.eles||0)+' '+(rr.rival||'');
    }
    desenharPalco(t);showRaf=requestAnimationFrame(quadroShow);
 }
@@ -843,6 +941,7 @@ function fimDoShow(){
  if(!rodadas || fase==='fim')return;
  if(!revanche && window.TW_HUMOR) window.TW_HUMOR.evento('battle');
  pararShow();fase='fim';render();desenharPalco(-1);desenharPolaroid();
+ var resumo=ov.querySelector('.battle-resultado h3');if(resumo&&typeof resumo.scrollIntoView==='function')resumo.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
  som(rodadas.filter(function(r){return r.ganhou;}).length>=2?'rank':'over');
  var st=ov.querySelector('#battleStage');
  if(st){var w=rodadas.filter(function(r){return r.ganhou;}).length;st.setAttribute('aria-label','Idol⭐Battle! '+w+' × '+(3-w));}
@@ -897,6 +996,16 @@ function fundoPalco(x,cor,t){
  // faixas diagonais suaves (ornamento do fundo)
  x.save();x.globalAlpha=.18;x.fillStyle=cor;
  [[380,40],[430,18]].forEach(function(f){x.beginPath();x.moveTo(f[0],0);x.lineTo(f[0]+f[1],0);x.lineTo(f[0]+f[1]-200,SH);x.lineTo(f[0]-200,SH);x.closePath();x.fill();});
+ x.restore();
+ // O salão tem dois pilares e um friso, atrás do telão e dos competidores.
+ x.save();[26,SW-46].forEach(function(px){x.fillStyle='#b6a2db';x.fillRect(px,60,20,240);x.fillStyle='#ece3fa';x.fillRect(px+2,60,12,240);x.fillStyle='#c5afd9';x.fillRect(px-4,58,28,9);x.fillRect(px-4,291,28,9);});
+ x.fillStyle='#cab7e9';x.fillRect(0,93,SW,5);x.restore();
+ // Estrutura do telão: treliça e apoios, mantendo a área do placar livre.
+ x.save();x.fillStyle='#9784c0';x.fillRect(62,103,436,9);
+ for(var k=0;k<8;k++){
+   var bx=68+k*53;x.beginPath();x.moveTo(bx,103);x.lineTo(bx+26,115);x.lineTo(bx+52,103);
+   x.strokeStyle='#b5a3d8';x.lineWidth=2;x.stroke();
+ }
  x.restore();
  // telão com arco-íris de giz e estrelinhas
  rrect(x,70,118,420,170,16);x.fillStyle='#d8b98c';x.fill();
@@ -966,7 +1075,7 @@ function medidor(x,cx,cy,r,frac,cor,txt,rot){
 }
 function maoDeCards(x,ativo,feitas,tt){   // a "mão" com os 3 cards da unit; o da vez sobe e brilha
  x.save();var fy=SH-6;rrect(x,-10,SH-82,SW+20,90,22);x.fillStyle='rgba(43,29,74,.82)';x.fill();x.restore();
- unit.forEach(function(n,i){
+ (planoOrdem&&(ativo>=1||ativo<0)?planoOrdem:unit).forEach(function(n,i){   // Plano B: depois da 1ª rodada a mão já mostra a ordem nova
    var sel=i===ativo,cx=SW/2+(i-1)*96,cy=SH-44-(sel?14:0)+(sel?Math.sin(tt*4)*2:0);
    cartaMini(x,n,i,cx,cy,64,90,{ang:(i-1)*.08,brilho:sel?'#b6ff3b':null,apagado:i<feitas&&!rodadas[i].ganhou,t:tt});
  });
@@ -977,6 +1086,32 @@ function contorno(x,txt,px,py,cor){
 }
 function brilhoAte(tt){   // placar de Brilho: soma dos seus pontos já mostrados (o mesmo número que veio do servidor)
  var s=0;for(var k=0;k<3;k++){var u=tt-k*DUR;if(u<=.4)break;s+=Number(rodadas[k].eu||0)*Math.min(1,(u-.4)/.8);}return s*1000;
+}
+// 30/11/2026: entrada e saída do rival. No começo do show o trio rival entra com uma faixa "VS" (≈1 s, por cima da
+// 1ª rodada, sem atrasar nada); no fim, se você venceu, o trio rival se curva ao fundo; se perdeu, ele comemora.
+var RIVAL_PALCO_TR={pt:['VS','Obrigado pelo show!','Foi por pouco!'],en:['VS','Thanks for the show!','So close!'],es:['VS','¡Gracias por el show!','¡Faltó poco!'],id:['VS','Terima kasih atas pertunjukannya!','Hampir saja!'],th:['VS','ขอบคุณสำหรับโชว์!','เกือบแล้ว!'],ja:['VS','すてきなステージをありがとう！','おしかった！']};
+function rivalPalcoTxt(i){return (RIVAL_PALCO_TR[lang()]||RIVAL_PALCO_TR.pt)[i];}
+function rivaisDoShow(){return (rodadas||[]).map(function(r){return r&&r.rival;}).filter(Boolean);}
+function entradaRival(x,tt,reduz){
+ if(tt>1.05)return;
+ var nomes=rivaisDoShow();if(!nomes.length)return;
+ var a=tt<.15?tt/.15:tt>.8?Math.max(0,1-(tt-.8)/.25):1,desl=reduz?0:(1-Math.min(1,tt/.3))*SW*.6;
+ x.save();x.globalAlpha=a;
+ var g=x.createLinearGradient(0,40,SW,40);g.addColorStop(0,'rgba(123,63,240,.0)');g.addColorStop(.2,'rgba(123,63,240,.88)');g.addColorStop(.8,'rgba(65,105,225,.88)');g.addColorStop(1,'rgba(65,105,225,0)');
+ x.fillStyle=g;x.fillRect(desl,226,SW,62);
+ x.font=fonte(30);contorno(x,rivalPalcoTxt(0),SW/2+desl,262,'#ffe14d');
+ x.font=fonte(13);contorno(x,nomes.map(function(n){return nomeCurto(n,9);}).join(' · '),SW/2+desl,281,'#fff');
+ x.restore();
+}
+function saidaRival(x,venceu,tt,reduz){
+ var nomes=rivaisDoShow().slice(0,3);if(!nomes.length)return;
+ var curva=venceu?.32:0;   // a tela final é desenhada parada: a reverência já aparece inteira
+ // o trio rival fica no canto esquerdo do palco, menor, ao lado da sua unit (que ocupa o centro)
+ nomes.forEach(function(n,k){
+   var cx=30+k*31,bob=venceu||reduz?0:-Math.abs(Math.sin((tt||0)*6+k))*5;
+   desenharIdol(x,n,false,cx,372-(k===1?4:0),1.05,(tt||0)+k,{vira:true,reverencia:venceu?-curva:0,bob:bob,expr:venceu?2:3,apagado:false});
+ });
+ x.save();x.font=fonte(9);x.textAlign='left';contorno(x,venceu?rivalPalcoTxt(1):rivalPalcoTxt(2),8,394,'#fff');x.restore();
 }
 function desenharPalco(t){
  var cv=ov&&ov.querySelector('#battleStage'),x=cv&&cv.getContext&&cv.getContext('2d');if(!x||!rodadas)return;
@@ -989,6 +1124,7 @@ function desenharPalco(t){
    if(venceu)for(var k=0;k<34;k++){x.fillStyle=['#ff6fb5','#b6ff3b','#4dd8ff','#ffe14d','#7b3ff0'][k%5];
      x.save();x.translate((k*89+40)%SW,120+(k*47)%170);x.rotate(k);x.fillRect(-3,-1.5,6,3);x.restore();}
    coracoes(x,1.2,venceu?9:3);
+   saidaRival(x,venceu,agora(),typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
    unit.forEach(function(n,i){desenharIdol(x,n,true,SW/2+(i-1)*130,372-(i===1?0:6),3,0,{expr:venceu?3:null});
      x.font=fonte(15);contorno(x,nomeCurto(n,10),SW/2+(i-1)*130,400);});
    arcoProgresso(x,1,3);
@@ -1004,12 +1140,21 @@ function desenharPalco(t){
  placarBrilho(x,brilhoAte(tt));
  x.font=fonte(15);rotulo(x,i,nomeRound(i)+'  '+(i+1)+'/3',SW/2,168,15,'#fff');
  // o resto da unit dança atrás, e a dupla da rodada fica na frente
- unit.forEach(function(n,k){if(k===i)return;var bx=k===(i+1)%3?62:268;
+ (planoOrdem&&i>=1?planoOrdem:unit).forEach(function(n,k){if(k===i)return;var bx=k===(i+1)%3?62:268;
    desenharIdol(x,n,true,bx,322,1.7,tt+k,{bob:-Math.abs(Math.sin(tt*6+k))*3});});
  var entra=Math.min(1,u/.35),e=1-Math.pow(1-entra,3);
  var conta=Math.max(0,Math.min(1,(u-.4)/.8)),veredito=u>1.3;
  var mx=170-(1-e)*220,rx=400+(1-e)*220;
- var pulo=function(ganhou){return veredito?(ganhou?-Math.abs(Math.sin((u-1.3)*9))*10:0):-Math.abs(Math.sin(tt*7))*3;};
+ x.fillStyle='rgba(255,244,213,.17)';
+ [mx,rx].forEach(function(cx){x.beginPath();x.ellipse(cx,372,54,9,0,0,7);x.fill();});
+ var reduzPalco=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // A reação do vencedor assenta depois de dois passos, não repete indefinidamente.
+ var pulo=function(ganhou){
+   if(reduzPalco)return 0;
+   if(!veredito)return -Math.abs(Math.sin(tt*7))*3;
+   var idade=Math.max(0,u-1.3),queda=Math.max(0,1-idade/1.1);
+   return ganhou?-Math.abs(Math.sin(idade*9))*10*queda:0;
+ };
  desenharIdol(x,r.meu||unit[i],true,mx,372,2.8,tt,{bob:pulo(r.ganhou),apagado:veredito&&!r.ganhou,expr:veredito&&r.ganhou?3:null,semPose:!veredito});
  desenharIdol(x,r.rival,false,rx,372,2.8,tt,{bob:pulo(!r.ganhou),apagado:veredito&&r.ganhou,vira:true,expr:veredito&&!r.ganhou?3:null,semPose:!veredito});
  x.font=fonte(14);contorno(x,nomeCurto(r.meu||unit[i]),mx,392);contorno(x,nomeCurto(r.rival),rx,392,'#d9f3ff');
@@ -1036,6 +1181,12 @@ function desenharPalco(t){
  // o card de quem se apresenta entra deslizando pela direita (o "corte" das cartas)
  if(u<1.15){var ent=u<.3?u/.3:u>.85?Math.max(0,1-(u-.85)/.3):1,ez=1-Math.pow(1-ent,3);
    cartaMini(x,r.meu||unit[i],i,SW+60-ez*130,250,92,128,{brilho:'#ff6fb5',t:tt});}
+ if(planoOrdem&&i===1&&u<1.4){
+   var pa=u<.15?u/.15:u>1.1?Math.max(0,1-(u-1.1)/.3):1;
+   x.save();x.globalAlpha=pa;x.font=fonte(26);contorno(x,'🔁 '+planoTxt(2),SW/2,118,'#b6ff3b');
+   x.font=fonte(13);contorno(x,planoTxt(3,nomeCurto(planoOrdem[1],10),nomeCurto(planoOrdem[2],10)),SW/2,140,'#fff');x.restore();
+ }
+ if(i===0)entradaRival(x,tt,reduzPalco);
  if(fase==='show')ritmoDesenhar(x,tt);
 }
 function desenharPolaroid(){

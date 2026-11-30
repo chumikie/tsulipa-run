@@ -37,6 +37,6 @@ for (const f of ['centerrun.js', 'karaoke-time.html', 'sora-jump.html']) {
   assert.match(s, /TWAvatarRosto\.elfo\(g,c,x,y\)/, f + ': orelha de elfo');
 }
 for (const f of ['index.html', 'karaoke-time.html', 'sora-jump.html']) assert.ok(ler(f).includes('tw-avatar-rosto.js?v='), f + ' carrega o módulo');
-for (const id of ['colho', 'cboca', 'cbochecha']) assert.ok(ler('index.html').includes('<select id="' + id + '">'), id);
+for (const id of ['colho', 'cboca', 'cbochecha']) assert.ok(require('./index-montado.js')().includes('<select id="' + id + '">'), id);
 for (const f of ['centerrun.js', 'karaoke-time.html', 'sora-jump.html']) assert.match(ler(f), /TWAvatarRosto\.sobrancelha\(g,c,x,y,expr\);TWAvatarRosto\.bochecha\(g,c,x,y,bochechaPadrao\)/, f + ': bochecha');
 console.log('avatar-rosto ok');

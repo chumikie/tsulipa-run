@@ -20,7 +20,7 @@ ctx.hubCardsUI();assert.equal((html.match(/data-twnovo=/g)||[]).length,3,'não d
 ouvintes.click({target:{closest:()=>({getAttribute:()=>'battle'})}});
 assert.deepEqual(abriu,['battle']);
 assert.ok(!/contaRpc|localStorage|_supabase/.test(src),'sem RPC, save ou acesso direto ao banco');
-const idx=fs.readFileSync(path.join(raiz,'index.html'),'utf8');
+const idx=require('./index-montado.js')();
 assert.ok(idx.indexOf('hub-novos.js')>idx.indexOf('battle.js?v=')&&idx.indexOf('hub-novos.js')>idx.indexOf('hub.js?v='),'carrega depois do hub e dos jogos');
 console.log('OK: jogos novos no Hub — seis idiomas, três cards, aviso do jardim, sem RPC');
 
@@ -30,5 +30,50 @@ console.log('OK: jogos novos no Hub — seis idiomas, três cards, aviso do jard
  assert.ok(novos.includes('cards(); ordenar();'),'reordena depois de criar os cards novos');}
 
 // Battle e Studio têm treino sem conta: no clássico também abrem sem cadeado (igual ao visual do celular).
-{const idx=fs.readFileSync(path.join(raiz,'index.html'),'utf8');
+{const idx=require('./index-montado.js')();
  assert.equal((idx.match(/card\.dataset\.twnovo === 'battle' \|\| card\.dataset\.twnovo === 'studio'/g)||[]).length,2,'cadeado e clique liberam Battle e Studio para visitante');}
+
+// O destaque encaminha o toque ao cartão atual, inclusive depois de o Hub ser remontado.
+{
+  const elements = new Map(), opened = [];
+  let highlighted, daily;
+  const studio = target({twnovo:"studio"},"Studio");
+  const cards = {
+    querySelector(selector) {
+      if (selector === '.hubcard.tw-alert-pink') return highlighted;
+      if (selector === '[data-twnovo="studio"]') return studio;
+      if (!highlighted) return null;
+      const {ir, twnovo} = highlighted.dataset;
+      return (ir && selector === '[data-ir="'+ir+'"]') ||
+        (twnovo && selector === '[data-twnovo="'+twnovo+'"]') ? highlighted : null;
+    }
+  };
+  const document = {
+    readyState:'loading', addEventListener(){},
+    querySelector:s => s === '#hubHoje .hubenc' ? daily : null,
+    getElementById:id => elements.get(id),
+    createElement:() => ({dataset:{},after(el){elements.set(el.id,el);},remove(){elements.delete(this.id);},addEventListener(type, fn){ this[type] = fn; }})
+  };
+  elements.set('hubCards',cards);
+  elements.set('hubHoje',{parentNode:{insertBefore(el){ elements.set(el.id,el); }}});
+  const world = {document, hubCardsUI(){}, setInterval(){}, LANG:'pt'};
+  world.window = world;
+  vm.runInNewContext(fs.readFileSync(path.join(raiz,'tw-ritmo.js'),'utf8'),world);
+  vm.runInNewContext(fs.readFileSync(path.join(raiz,'hub-layout.js'),'utf8'),world);
+  function target(dataset,name){
+    return {dataset,textContent:name,querySelector:s=>s==='b'?{textContent:name}:null,querySelectorAll:()=>[],click:()=>opened.push(name)};
+  }
+  daily = target({},'encontro');
+  for(const entry of [target({ir:'cafe'},'café'),target({twnovo:'bloom'},'jardim'),null]){
+    highlighted = entry;
+    world.hubCardsUI();
+    elements.get('twDestaque').click();
+    const guide = elements.get('twPasseioHoje');
+    if (entry && entry.dataset.twnovo === 'bloom') {
+      assert.match(guide.innerHTML,/data-passeio="bloom"/);
+      assert.match(guide.innerHTML,/data-passeio="studio"/);
+      guide.click({target:{closest:()=>({dataset:{passeio:'studio'}})}});
+    } else assert.equal(guide,undefined);
+  }
+  assert.deepEqual(opened,['café','jardim','Studio','encontro']);
+}

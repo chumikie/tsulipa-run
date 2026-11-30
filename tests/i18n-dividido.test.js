@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');const fs=require('fs');const path=require('path');const {execFileSync}=require('child_process');
 const raiz=path.join(__dirname,'..');
 execFileSync(process.execPath,[path.join(raiz,'tools','i18n','dividir.js'),'--conferir'],{stdio:'pipe'});
-const index=fs.readFileSync(path.join(raiz,'index.html'),'utf8');
+const index=require('./index-montado.js')();
 assert.ok(index.includes('src="./tw-i18n-base.js'),'a página carrega a base');
 assert.ok(!/<script src="\.\/tw-i18n\.js/.test(index),'a página não baixa mais o catálogo inteiro');
 assert.ok(index.indexOf('tw-i18n-base.js')<index.indexOf('var DICT=window.TW_DICT'),'traduções antes do DICT');

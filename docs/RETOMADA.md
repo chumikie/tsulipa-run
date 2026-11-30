@@ -110,9 +110,15 @@ A revisão de jogabilidade traz treino de cabo e caixa de som no Center⭐Run!, 
 - Prêmio dos lightsticks do Battle (`supabase/sql/proposta/20261115_battle_lightsticks_premio.sql`).
 - Roupa como prêmio do nível 3 do bairro.
 
+**Banco: o que aplicar quando a dona pedir**
+- Tudo em `supabase/sql/proposta/LEIA-ME.md`: fila recomendada (medição da abertura → passatempos → Plano B → insígnias dos jogos → semana/herbário → soma em `insignias()` → concurso do Studio), dependências, antigas que ainda valem e o que não aplicar. Cada item tem teste no Postgres do CI. Ler a função atual com `pg_get_functiondef` antes de aplicar.
+
 **Código**
+- PR #135, rodadas 6 a 10 (29–30/11), relato no diário: Center⭐Run! (metas, ondas, cartas de poder), Battle (prévia, Plano B, rival no palco), pet (vida, truques), Karaoke (dueto, humor do pet), Bloom (cruzar flores, herbário), loja (desejos, looks completos, recomendação), missões da semana, Caça do bairro, Sintonia do Duo, moldura do tema, abertura mais leve (estilos tardios), primeiro minuto guiado, volta com presente (`tw-volta.js`), concurso do Studio (`tw-studio-concurso.js`).
+- PR #135, Auditoria completa (29/11, 5 rodadas): cabeçalhos, contraste, SRI do supabase-js, fotografia das funções `admin_*`, `tools/versao.cjs`; script principal em `index-principal.js` (testes leem o index remontado por `tests/index-montado.js`); um `drawChar` só (`tools/sincronizar-drawchar.cjs` copia o do site para Karaoke e Sora; teste cobra); contorno dos bonecos sem reassar por ruído de escala; medição da abertura (`tw-medicao.js`, 1 em 5 visitas, sem dado pessoal, privacidade atualizada nos 6 idiomas). Rodada 5: CSP estrita na página inicial (`tools/csp.cjs` gera os hashes no `vercel.json`; `telas.browser.cjs` roda com ela e falha em qualquer bloqueio), páginas `/en /es /id /ja /th` (`tools/idiomas-url.cjs` gera `idiomas/*.html`; rewrite na Vercel; hreflang e sitemap), 192 declarações CSS mortas removidas (comparação visual: 0 telas mudaram), `tools/comparar-visual.cjs` (fotos main × PR; job `visual-main` informativo no CI). **Toda mudança no `index.html` pede `node tools/csp.cjs && node tools/idiomas-url.cjs`** (o teste avisa).
+- PR #135, Clean UI (28/11, 2 rodadas): interface, Perfil, títulos e memória do contorno feitos. Pendente: testar no iPhone físico. Auditoria: `tools/auditoria-interface.cjs`.
+- PR #135, Identity Restoration: desenho dos personagens voltou ao da main. Próximo passo é a **arte desenhada à mão** seguindo `docs/arte/MOLDE-AVATAR.md` (prévia com `?arte=<pacote>`); depois, folhas de pose, vista de lado e mecha bicolor no motor `tw-avatar-camadas.js`. iPhone físico pendente.
 - Conferir com a conta real a pasta "Mais", o Gacha em Jogos e o Esta semana no Calendário (#130).
-- `tests/atalhos-calendario.browser.cjs` falha também na main (espera os atalhos fixados `cafe` e `cal`, que a #130 tirou do Início). Fora do CI; atualizar ou aposentar o teste.
 - A #117 continua separada e conflita com a main. Revisar desfecho, calibração e versões do Jornal em separado dos arquivos de áudio, cuja revisão ficou para depois.
 - Testar a #124 com conta real e conferência no aparelho de login, vitrine, retrospectiva e recompensas semanais. [Pilotos e matriz física do Karaoke](qa/pilotos-estreia-bairro-karaoke.md).
 - Medir em Android e PC reais: o teste aqui roda sem placa de vídeo.

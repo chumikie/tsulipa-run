@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<!--
+  ⚠️⚠️⚠️ ATENÇÃO: CHAVES DE SAVE E DO BANCO — NUNCA RENOMEAR ⚠️⚠️⚠️
+  O jogo pode mudar de nome (TsuLiPa⭐World), mas ESTES nomes ficam para sempre.
+  Se algum mudar, todos os jogadores perdem recorde, estrelas, visual, ranking local e pet.
+  localStorage: brs48cr_best · brs48cr_st · brs48cr_char · brs48cr_cu2 · brs48cr_ch2 · brs48cr_acc
+                brs48cr_seen · brs48cr_nick · brs48cr_lang · brs48cr_oshi · brs48cr_did
+                brs48cr_lb · brs48cr_lw · brs48cr_ld · brs48cr_pet · brs48cr_sync · brs48cr_tut (V2.1.3)
+                brs48cr_cor (cor do perfil: lightstick) · brs48cr_visual_rev (confirmação de correção administrativa de roupa)
+  Supabase:     tabela "leaderboard" · função "top_scores" · tabela "players" (contas, V2.1.2)
+  A lista comentada (o que cada chave guarda) fica no início do <script>.
+-->
+<html lang="es" data-idioma-url="es">
+<head>
+<!-- Gerado por tools/idiomas-url.cjs a partir do index.html. Não edite aqui. -->
+<link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<meta charset="utf-8">
+<!-- Mesmo com JS/CSS anterior em cache, nunca mostrar a espera decorativa. -->
+<style id="twSemEsperaDecorativa">.twc-carrega{display:none!important;pointer-events:none}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fsggtvgbyhchblyazgmt.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script src="./tw-nitidez.js?v=9"></script><script src="./tw-medicao.js?v=2"></script><script src="./tw-marca.js?v=5"></script><script defer src="./tw-camera.js?v=3"></script>
+<script src="./tw-audio.js?v=2"></script>
+<script src="./tw-motion-lifecycle.js?v=4"></script>
+<script src="./tw-avatar-items.js?v=4"></script>
+<script src="./tw-avatar-hair.js?v=17"></script>
+<script defer src="./tw-lado.js?v=14"></script>
+<script src="./tw-avatar-roupa.js?v=28"></script><script src="./tw-avatar-rosto.js?v=13"></script>
+<meta name="description" content="TsuLiPa⭐World: corre en Center⭐Run!, canta en Karaoke⭐Time!, cuida a tu mascota, planta flores en Bloom⭐Garden!, arma la foto del día en Photo⭐Studio! y compite en Idol⭐Battle! Un juego de fans de TsuLiPa (BRS48), gratis y sin anuncios.">
+<meta name="theme-color" content="#0b1b3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TsuLiPa⭐World">
+<meta property="og:title" content="TsuLiPa⭐World">
+<meta property="og:description" content="corre en Center⭐Run!, canta en Karaoke⭐Time!, cuida a tu mascota, planta flores en Bloom⭐Garden!, arma la foto del día en Photo⭐Studio! y compite en Idol⭐Battle! Un juego de fans de TsuLiPa (BRS48), gratis y sin anuncios.">
+<link rel="canonical" href="https://tsulipa-world.vercel.app/es"><link rel="alternate" hreflang="pt-BR" href="https://tsulipa-world.vercel.app/"><link rel="alternate" hreflang="en" href="https://tsulipa-world.vercel.app/en"><link rel="alternate" hreflang="es" href="https://tsulipa-world.vercel.app/es"><link rel="alternate" hreflang="id" href="https://tsulipa-world.vercel.app/id"><link rel="alternate" hreflang="ja" href="https://tsulipa-world.vercel.app/ja"><link rel="alternate" hreflang="th" href="https://tsulipa-world.vercel.app/th"><link rel="alternate" hreflang="x-default" href="https://tsulipa-world.vercel.app/">
+<meta property="og:url" content="https://tsulipa-world.vercel.app/es">
+<meta property="og:image" content="https://tsulipa-world.vercel.app/og.jpg?v=16">
+<meta property="og:image:alt" content="TsuLiPa World: o jogo de fã do BRS48 com Tsu, Lirika e Pati, Center⭐Run!, Karaoke⭐Time! e mais.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TsuLiPa⭐World">
+<meta name="twitter:description" content="Corra, cante, plante, fotografe e batalhe com o TsuLiPa: Center⭐Run!, Karaoke⭐Time!, Backstage⭐Pet!, Bloom⭐Garden!, Photo⭐Studio!, Idol⭐Battle! e mais.">
+<meta name="twitter:image" content="https://tsulipa-world.vercel.app/og.jpg?v=16">
+<link rel="manifest" href="manifest.json">
+<meta name="google-site-verification" content="J49ekjyq4BDr6eOcluPFBIOG14ahyJAs0NrObrKJqOs" />
+<title>TsuLiPa⭐World</title>
+<!-- Fontes (20/11/2026): subconjuntos WOFF2 servidos pelo próprio site (latim, hiragana e katakana).
+     Só em japonês, que precisa dos kanji, entra a folha completa do Google Fonts (146 KB de CSS). -->
+<link rel="stylesheet" href="./kt-fonts.css?v=2">
+<script>function twFontesJa(){if(document.getElementById('twFontesJa'))return;var k=document.createElement('link');k.id='twFontesJa';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap';document.head.appendChild(k);}
+(function(){var l='';try{l=document.documentElement.getAttribute('data-idioma-url')||new URLSearchParams(location.search).get('lang')||localStorage.getItem('brs48cr_lang')||'';}catch(e){}if(l==='ja')twFontesJa();})();</script>
+<link rel="stylesheet" href="./centerrun.css?v=26">
+<link rel="stylesheet" href="./pet.css?v=21" media="print" data-tarde>
+<link rel="stylesheet" href="./perfil.css?v=8" media="print" data-tarde>
+<style>
+.lbn{border:0;background:none;padding:0;font:inherit;font-weight:800;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.lbn:hover,.lbn:focus-visible{color:var(--b1)}
+.conta-perfil{display:inline-flex;align-items:center;gap:6px;border:0;background:linear-gradient(90deg,#7b3ff0,#ff6fb5);color:#fff;border-radius:99px;padding:3px 12px 3px 3px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(123,63,240,.35)}
+.conta-perfil canvas{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+</style>
+<link rel="stylesheet" href="./admin.css?v=3" media="print" data-tarde>
+<style>
+.perfapagar{margin:16px 0 4px;padding:10px 12px;border-radius:14px;border:2px dashed rgba(255,79,154,.45);background:rgba(255,79,154,.06);text-align:left}
+.perfapagar summary{cursor:pointer;font-weight:800;color:#d6336c;text-align:center}
+.perfapagar p{font-size:13px;margin:8px 0}
+.perfapagar label{display:block;font-size:13px;font-weight:700}
+.perfapagar input{width:100%;margin-top:4px}
+.perfp .btn.perfperigo{background:linear-gradient(90deg,#ff4f6d,#d6336c);box-shadow:0 3px 0 rgba(140,20,60,.45)}
+.perfdica{text-align:center;font-size:13px}
+</style>
+<link rel="stylesheet" href="./hub.css?v=16">
+<link rel="stylesheet" href="./shop.css?v=11" media="print" data-tarde>
+<link rel="stylesheet" href="./jornal.css?v=16" media="print" data-tarde>
+<style>
+
+.hubaviso[hidden],.admform[hidden]{display:none}
+
+/* V2.1.3 · busca de perfil, links do BRS48, Gachapon e fundo fofo no site todo */
+.hubbusca input,.lbbusca input{width:100%;font:inherit;font-size:14px;padding:9px 14px;border-radius:99px;border:2px solid rgba(255,111,181,.45);background:var(--card);color:var(--ink);box-sizing:border-box}
+.lbbusca{margin:4px 0 10px}
+.buscares{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.buscares:empty{display:none}
+.buscares .lbn{border:0;border-radius:99px;padding:5px 12px;background:var(--chip);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.buscares em{font-size:12px;color:var(--sub)}
+</style>
+<link rel="stylesheet" href="./gacha.css?v=1" media="print" data-tarde>
+<link rel="stylesheet" href="./album.css?v=9" media="print" data-tarde>
+<link rel="stylesheet" href="./fa.css?v=3" media="print" data-tarde>
+<link rel="stylesheet" href="./handshake.css?v=5" media="print" data-tarde>
+<link rel="stylesheet" href="./cafe.css?v=14" media="print" data-tarde>
+<style>
+body{background:radial-gradient(circle at 0 0,rgba(255,111,181,.22),transparent 42%),radial-gradient(circle at 100% 30%,rgba(123,63,240,.2),transparent 45%),radial-gradient(circle at 20% 100%,rgba(92,199,44,.16),transparent 40%),linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;background-color:var(--bg2)}
+.sitepart{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sitepart i{position:absolute;top:-30px;font-style:normal;opacity:.45;animation:hubcai linear infinite}
+#menu .panel{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 7px rgba(255,111,181,.35),0 14px 34px rgba(60,20,120,.3)}
+@media (prefers-reduced-motion:reduce){.sitepart i{animation:none}}
+.logotsl{height:1.35em;width:auto;vertical-align:-.35em;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+/* Títulos com mais personalidade (Mochiy Pop One, estilo adesivo) */
+.hublogo,.logo b,.hubcard b,#gachaTit,.duotit{font-family:"Mochiy Pop One","Kosugi Maru","M PLUS Rounded 1c",sans-serif!important;font-weight:400;letter-spacing:.01em}
+</style>
+<link rel="stylesheet" href="./duo.css?v=10" media="print" data-tarde>
+<style>
+.perfduo{margin-top:10px}.duobtn{background:linear-gradient(90deg,#4169e1,#7b3ff0,#ff6fb5)!important;color:#fff!important}
+/* Últimos cards */
+#cardZCv{width:min(100%,340px);height:auto;border-radius:18px;box-shadow:0 8px 24px rgba(60,20,120,.3)}
+/* Aniversário */
+.aniverov .aniverp{width:min(100%,460px);position:relative;overflow:hidden;text-align:center;background:linear-gradient(160deg,#fff0f8,#f1e8ff 45%,#e6f7ff)}
+#aniverFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anivercont{position:relative}
+.aniverbolo{margin:0;font-size:56px;animation:hubpula 1.6s ease-in-out infinite}
+.anivertit{margin:2px 0 6px;font-family:"Mochiy Pop One","Kosugi Maru",sans-serif;font-weight:400;font-size:clamp(24px,6.4vw,32px);line-height:1.2;background:linear-gradient(90deg,#ff6fb5,#ff9a3c,#ffd23d,#5cc72c,#4dd8ff,#7b3ff0,#ff6fb5);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aniverarco 4s linear infinite;filter:drop-shadow(0 2px 0 #fff)}
+@keyframes aniverarco{to{background-position:300% 0}}
+.anivertxt{margin:0 0 10px;font-size:15px;line-height:1.5;color:#4b2a7a;font-weight:700}
+.aniverganhos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
+.aniverganhos span{padding:6px 12px;border-radius:99px;background:linear-gradient(90deg,#ff6fb5,#9b30d9);color:#fff;font-weight:800;font-size:14px;box-shadow:0 3px 10px rgba(155,48,217,.3)}
+#aniverCard{width:min(72%,260px);height:auto;border-radius:16px;box-shadow:0 8px 22px rgba(155,48,217,.35);transform:rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.anivertit,.perfaniv,.aniverbolo,.perfaniv-c{animation:none}}
+[hidden].duoov,[hidden].cardzov,[hidden].aniverov{display:none!important}
+.duoov{z-index:22}.cardzov{z-index:27}.aniverov{z-index:28}
+.panel p.aniverbolo{margin:0;font-size:58px;line-height:1.1}
+.panel p.anivertxt{font-size:15px;color:#4b2a7a}
+.aniverp a.btn,.duop a.btn,.cardzp a.btn,.gachap a.btn{text-decoration:none}
+.petph button.phtrava{opacity:.75}
+.lojaemo{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;font-style:normal;font-size:54px;border-radius:14px;background:linear-gradient(135deg,#2b1a6b,#7b3ff0 60%,#ff6fb5)}
+.siterodape{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px auto 8px;max-width:640px;padding:0 16px;text-align:center}
+.sitedir{margin:0;font-size:11.5px;line-height:1.5;color:var(--sub);opacity:.9}
+.sitedir2{margin:0;font-size:12px}.sitedir2 a{color:var(--b1);text-decoration:none;font-weight:700}
+.footlogo{height:46px;width:auto;filter:drop-shadow(0 2px 6px rgba(123,63,240,.35))}
+.sitefoot{padding-bottom:18px}
+/* V2.1.3 ajustes */
+.stsvg{width:.86em;height:.86em;vertical-align:-.1em;display:inline-block}
+.logo b .st .stsvg{width:.95em;height:.95em;vertical-align:-.14em}
+.ovsom{position:absolute;left:12px;top:12px;z-index:3;width:38px;height:38px;border:0;border-radius:50%;background:var(--chip);font-size:17px;cursor:pointer;box-shadow:0 2px 0 rgba(44,26,143,.15)}
+.gachap,.duop{position:relative}
+#admResumo .admnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;justify-content:stretch}
+#admResumo .admnums span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:12px;background:var(--chip);font-size:12px;text-align:center;line-height:1.25}
+#admResumo .admnums b{font-size:17px}
+.onlineov{z-index:24}.onlinep{width:min(100%,420px);text-align:center;position:relative}
+.gisov{z-index:29}.gisp{width:min(100%,360px);text-align:center;position:relative}#gisBtn{display:flex;justify-content:center;margin:10px 0}
+.hubonline{margin:14px auto 12px}.gacharesp,#gachaTxt{margin:12px 0 12px;line-height:1.45}
+.gisalt{margin:8px 0 0;font-size:12.5px}
+</style>
+<link rel="stylesheet" href="./encontro.css?v=1" media="print" data-tarde>
+<style>
+#shr{z-index:30!important}
+
+.hubadmmis{display:block;margin:8px auto 0;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+/* Mesma fonte de título no site todo (Center Run, Backstage Pet e painéis) */
+#menu-title,.bp-title,.panel h1{font-family:"Mochiy Pop One","Kosugi Maru","M PLUS Rounded 1c",sans-serif!important;font-weight:400;letter-spacing:.01em}
+#menu-title small,.bp-title small,.panel h1 small{font-family:"M PLUS Rounded 1c",sans-serif!important}
+.st{font-size:.82em;margin:0 .03em;vertical-align:.06em}
+.logo b .st{-webkit-text-fill-color:#f5b400;color:#f5b400;-webkit-background-clip:border-box;background-clip:border-box;background:none}
+/* Modo teste aberto (10 cliques no título): contorno rosa no palco do jogo */
+body.modo-teste .stage{outline:3px dashed var(--pink);outline-offset:4px}
+/* --- V2.1.3: o visual fofo do perfil no resto do site --- */
+.panel{background:radial-gradient(circle at 0 0,rgba(255,111,181,.14),transparent 36%),radial-gradient(circle at 100% 18%,rgba(123,63,240,.12),transparent 40%),radial-gradient(circle at 15% 100%,rgba(65,105,225,.1),transparent 40%),var(--card)}
+.tabs button[aria-pressed="true"]{background:linear-gradient(90deg,#7b3ff0,#ff6fb5);box-shadow:0 3px 10px rgba(123,63,240,.3)}
+.lb li{border-radius:10px}
+.lb li:nth-child(1){background:linear-gradient(90deg,rgba(255,210,63,.32),rgba(255,210,63,.06))}
+.lb li:nth-child(2){background:linear-gradient(90deg,rgba(190,200,220,.4),rgba(190,200,220,.06))}
+.lb li:nth-child(3){background:linear-gradient(90deg,rgba(225,150,90,.3),rgba(225,150,90,.06))}
+.chip[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(255,111,181,.25),0 4px 12px rgba(123,63,240,.25)}
+.conta-ok b{background:linear-gradient(90deg,#9b30d9,#ff6fb5);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<link rel="stylesheet" href="./tw-index2-preview.css?v=1" id="tw-index2-preview-css">
+<style id="twAntiFlash">body>*{visibility:hidden!important}</style><script>setTimeout(function(){var s=document.getElementById('twAntiFlash');if(s)s.remove();},6000);</script>
+<link rel="stylesheet" href="./index2-skin.css?v=7">
+<link rel="stylesheet" href="./karaoke-tickets.css?v=1">
+<link rel="stylesheet" href="./index2-launch-ui.css?v=11">
+<link rel="stylesheet" href="./tw-weekly-podium.css?v=9" media="print" data-tarde>
+<link rel="stylesheet" href="./tw-mic-cd-popup.css?v=3" media="print" data-tarde>
+<link rel="stylesheet" href="./karaoke-popup.css?v=4" media="print" data-tarde>
+<link rel="stylesheet" href="./tw-windows.css?v=4">
+<link rel="stylesheet" href="./atualizacao2.css?v=11">
+<link rel="stylesheet" href="./hub-polish.css?v=71">
+<link rel="stylesheet" href="./vida-cidade.css?v=4" media="print" data-tarde>
+<link rel="stylesheet" href="./tw-tema-cards.css?v=3">
+<script>if(/[?&]demo=1\b/.test(location.search)&&!/tsulipa-world\.vercel\.app$/.test(location.hostname))document.write('<script src="./demo.js?v=8"><'+'/script>');</script>
+<link rel="stylesheet" href="./tw-ritmo.css?v=2" media="print" data-tarde><script defer src="./tw-ritmo.js?v=4"></script>
+<script>/* Estilos de telas que não aparecem na abertura (Pet, Perfil, Loja, jornal, jogos…) baixam sem travar o 1º desenho e valem a partir daqui. */document.querySelectorAll('link[data-tarde]').forEach(function(l){l.media='all';});</script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo" title="Página inicial">
+    <i>
+      <img class="tw-ico" src="icon-76.png?v=1" width="38" height="38" alt="" aria-hidden="true">
+    </i>
+    <div><b translate="no">TsuLiPa<span class="st">⭐</span>World</b><small>ツリパ⭐ワールド</small></div>
+  </a>
+  <div class="tw-header-balances">
+    <div class="pill" id="best">Recorde: 0</div>
+    <span class="tw-ticket-counter" id="ktHeaderTickets" role="status" aria-live="polite" aria-label="Tickets de Karaoke: entre com Google"><span aria-hidden="true">🎟️</span> <b id="ktHeaderTicketNumber">—</b></span>
+  </div>
+</header>
+<div class="stage" id="stage">
+  <canvas id="c" width="720" height="300"></canvas>
+  <button class="mute" id="pause" style="right:88px;display:none" aria-label="Pausar">⏸</button>
+  <button class="mute" id="cam" style="right:48px;display:none" aria-label="Tirar Foto">📸</button>
+  <button class="jb" id="jb" aria-label="Pular" style="display:none">▲</button>
+  <button class="mute" id="mute" aria-label="Ligar ou desligar o som">🔊</button>
+  <div class="ov" id="menu">
+    <div class="panel">
+      <h1 id="menu-title" translate="no">Center<span class="st">⭐</span>Run! <a href="https://www.youtube.com/watch?v=v97xp_Ny4P8" target="_blank" rel="noopener noreferrer" id="tulipa-link" style="text-decoration:none; cursor:pointer;" title="✨ Surpresa! ✨">🌷</a><small>センターラン</small></h1>
+		<div class="kaomoji-deco" aria-hidden="true" style="font-size: 13px; color: var(--pink); font-weight: 700; margin: 2px 0 8px 0; text-align: center; user-select: none;">
+  ✨ <span id="kaomoji-visual">(*^▽^*)</span> ✨
+</div>
+      <p>Pule os obstáculos do palco, pegue estrelas e suba no ranking até o Center.</p>
+      
+      <div class="lang" role="group" aria-label="Idioma">
+       <button data-l="pt" aria-pressed="true">PT</button>
+       <button data-l="es">ES</button>
+       <button data-l="en">EN</button>
+       <button data-l="id">ID</button>
+       <button data-l="th">TH</button>
+       <button data-l="ja">日本語</button>
+     </div>
+
+
+      <!-- Container da Prévia com Botão de Foto -->
+      <div style="position:relative; width:140px; margin:0 auto 12px; display:flex; justify-content:center;">
+        <canvas id="prev" width="140" height="120" style="display:block;width:140px;height:120px" aria-hidden="true"></canvas>
+        <button id="dlAvatar" style="position:absolute; bottom:10px; right:-25px; background:var(--b1); color:#fff; border:none; border-radius:50%; width:36px; height:36px; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.3); font-size:16px; display:flex; align-items:center; justify-content:center; transition:transform 0.1s;" title="Baixar Render em PNG" aria-label="Baixar Render do Avatar">📸</button>
+        <button id="petBtn" style="position:absolute; top:6px; right:-25px; background:var(--pink); color:#fff; border:none; border-radius:50%; width:36px; height:36px; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.3); font-size:17px; display:flex; align-items:center; justify-content:center; transition:transform 0.1s;" title="Abrir o camarim do pet" aria-label="Abrir o camarim do pet">🐾<i id="petAlert" class="hubalerta" hidden style="width:18px;height:18px;font-size:11px;top:-5px;right:-5px">!</i></button>
+      </div>
+
+      <input class="nick" id="nick" maxlength="12" placeholder="✨ Digite seu nome de Idol! ✨" aria-label="✨ Digite seu nome de Idol! ✨" autocomplete="off">
+      <p id="nickMsg" hidden style="margin:-4px 0 10px;color:var(--pink);font-weight:800;font-size:12px">✨ Digite seu nome de Idol! ✨</p>
+      <div id="contaBox" class="conta"></div>
+
+		
+      <div class="chars" id="chars"></div>
+
+      <!-- JOGAR vem primeiro (15/11/2026): montar o visual fica recolhido aqui e também no Perfil e na Zipper Shop -->
+      <button class="btn" id="play">JOGAR</button>
+      <button class="btn alt" id="crDesafioMenu" type="button" hidden></button><p id="crDesafioMenuStatus" role="status"></p>
+      <button type="button" class="sec custtoggle" id="custToggle" aria-expanded="false" aria-controls="custBox">✏️ <span>Montar visual</span></button>
+      <div class="custbox" id="custBox" hidden>
+      <div class="cust" id="cust" hidden>
+        <div class="cmprev">
+          <canvas id="cmCv" width="440" height="360" role="img" aria-label="Prévia do visual"></canvas>
+          <div class="cmexpr" id="cmExpr" role="group" aria-label="Expressões"></div>
+          <div class="custacoes"><button type="button" class="btn alt" id="custSortear">🎲 <span>Sortear</span></button><button type="button" class="btn alt" id="custDesfazer" disabled>↩ <span>Desfazer</span></button></div>
+        </div>
+        <div class="cmfavs" id="cmFavs" role="group" aria-label="Favoritos"></div>
+        <div class="cmabas" id="cmAbas" role="tablist" aria-label="Partes"></div>
+        <div class="cmgrade" id="cmGrade" role="tabpanel"></div>
+        <h4 class="custt"><span aria-hidden="true">🎨</span> <span>Cores</span></h4>
+        <label>Cabelo <input type="color" id="chair" value="#ff7eb6"></label>
+        <div class="custpaleta" id="hairsw" role="group" aria-label="Cabelo"></div>
+        <div class="cmlista" hidden>
+          <label>Corte <select id="cback"><option value="">Curto</option><option value="pixie">Pixie</option><option value="onduladom" data-twh="Ondulado">Ondulado</option><option value="onduladom2" data-twh="Bicolor">Bicolor</option><option value="onduladof" data-twh="Repicado">Repicado</option><option value="chanel">Chanel</option><option value="longo">Longo</option><option value="marias">Marias</option><option value="rabo">Rabo</option><option value="cacheado">Cacheado</option><option value="lateral" data-twh="Rabo lateral">Rabo lateral</option><option value="trancas" data-twh="Tranças">Tranças</option><option value="coque" data-twh="Coque">Coque</option><option value="princesa" data-twh="Princesa">Princesa</option><option value="hime" data-twh="Hime">Hime</option></select></label>
+          <label>Mecha <select id="cstk"><option value="" data-twh="Nenhuma">Nenhuma</option><option value="uma" data-twh="Uma">Uma</option><option value="dupla" data-twh="Dupla">Dupla</option><option value="luzes" data-twh="Luzes">Luzes</option><option value="escondida" data-twh="Escondida">Escondida</option><option value="antena" data-twh="Antena">Antena</option><option value="coracao" data-twh="Coração">Coração</option></select></label>
+          <label>Franja <select id="cfront"><option value="bagunca">Bagunça</option><option value="reta">Reta</option><option value="lateral">Lateral</option><option value="espetada">Espetada</option><option value="arcoiris">Arco-íris</option><option value="ondulada" data-twh="Rebelde">Rebelde</option><option value="risca" data-twh="Risca">Risca</option><option value="repicada" data-twh="Repicada">Repicada</option><option value="cortina" data-twh="Cortina">Cortina</option><option value="curta" data-twh="Curtinha">Curtinha</option><option value="pontas" data-twh="Pontinhas">Pontinhas</option><option value="cacheada" data-twh="Cacheada">Cacheada</option></select></label>
+          <label>Detalhe <select id="cdet">
+          <option value="" data-r="0">Nenhum</option>
+          <option value="coques" data-r="0">Coques</option>
+          <option value="gato" data-r="0" data-twh="Gato">Gato</option>
+          <option value="elfo" data-r="0" data-twh="Elfo">Elfo</option>
+          <option value="olheiras" data-r="0" data-twh="Olheiras">Olheiras</option>
+          <option value="chifres" data-r="0">Chifres</option>
+        </select></label>
+        </div>
+        <label>Mecha <input type="color" id="cstr" value="#4dd8ff"></label>
+        <div class="custlinha"><span>Pele</span><span id="skins"></span></div>
+        <label>Olhos <input type="color" id="ceye" value="#5a3b2e"></label>
+        <div class="cmlista" hidden>
+          <label>Olhos <select id="colho"><option value="">Clássico</option><option value="redondo">Redondo</option><option value="brilhante">Brilhante</option><option value="pontinho">Pontinho</option><option value="gatinho">Gatinho</option><option value="sereno">Sereno</option><option value="estrela">Estrela</option><option value="cilios">Cílios</option><option value="gotinha">Gotinha</option></select></label>
+          <label>Sobrancelha <select id="csobr"><option value="">Nenhuma</option><option value="fina">Fina</option><option value="cheia">Cheia</option><option value="arqueada">Arqueada</option><option value="preocupada">Preocupada</option><option value="decidida">Decidida</option></select></label>
+          <label>Boca <select id="cboca"><option value="">Clássica</option><option value="sorriso">Sorriso</option><option value="gato">Gatinho ω</option><option value="aberta">Aberta</option><option value="dentinho">Dentinho</option><option value="lingua">Linguinha</option><option value="triangulo">Triângulo</option><option value="biquinho">Biquinho</option></select></label>
+          <label>Bochecha <select id="cbochecha"><option value="">Rosadinha</option><option value="sem">Sem</option><option value="forte">Corada</option><option value="sardas">Sardas</option><option value="estrelinha">Estrelinha</option></select></label>
+        </div>
+      </div>
+
+      <div class="cust" id="cust_roupa">
+        <h4 class="custt"><span aria-hidden="true">👗</span> <span>Roupa</span></h4>
+        <label>Roupa <select id="cout">
+          <option value="" data-r="0">Trainee</option>
+          <option value="seifuku" data-r="450">Debut (Team)</option>
+          <option value="estrelado" data-r="1000">Nagareboshi (Senbatsu)</option>
+          <option value="y2k" data-r="1800">Cheeky (Quad Center)</option>
+          <option value="zipper" data-r="2800">ZIPPER (tCenter)</option>
+          <option value="sweet" data-r="3900">Valentine (wCenter)</option>
+          <option value="citypop" data-r="5000">Mayonaka (Center)</option>
+          <option value="cr_fever" data-r="450" data-crn="Fever " data-crr="Team">🔥 Fever (Team)</option>
+          <option value="cr_ima" data-r="1000" data-crn="Ímã " data-crr="Senbatsu">🧲 Ímã (Senbatsu)</option>
+          <option value="cr_mega" data-r="1800" data-crn="Mega " data-crr="Quad Center">💗 Mega (Quad Center)</option>
+          <option value="cr_alien" data-r="2800" data-crn="Abdução " data-crr="tCenter">🛸 Abdução (tCenter)</option>
+          <option value="cr_center" data-r="5000" data-crn="Center">🎀 Center</option>
+          <option value="cr_solo" data-r="10000" data-crn="Solo Center">💫 Solo Center</option>
+          <option value="cr_capitao" data-r="15000" data-crn="Capitão">🎖️ Capitão</option>
+          <option value="cr_ace" data-r="30000" data-crn="Eternal Ace">🏆 Eternal Ace</option>
+          <option value="cr_kami" data-r="50000" data-crn="Kami-Oshi">😇 Kami-Oshi</option>
+        </select>
+        <input type="color" id="coutcol" value="#ffffff" title="Cor da Roupa">
+        </label>
+        <label>Parte de baixo <select id="cbaixo" title="Vale para Trainee, Cheeky, Seifuku e City Pop"><option value="">Padrão da roupa</option><option value="saia">Saia</option><option value="bermuda">Bermuda</option></select></label>
+        <label>Meias <input type="color" id="cleg" value="#1c1c30" title="Cor das meias ou botas"></label>
+        <label>Acessório <select id="chat">
+          <option value="" data-r="0">Nenhum</option>
+          <option value="presilhas" data-r="150">Presilhas (Kenkyuusei)</option>
+		  <option value="fones" data-r="450">Fones (Team)</option>
+          <option value="boina" data-r="1000">Boina (Senbatsu)</option>
+          <option value="bandaid" data-r="2800">Band-aid (tCenter)</option>
+		  <option value="coala" data-r="3900">Tiara (wCenter)</option><option value="capitao" data-r="15000">Quepe (Capitão)</option>
+          <option value="tiara" data-r="0">Arco estelar</option>
+        </select></label>
+        <label>Óculos <select id="cgl">
+          <option value="" data-r="0">Sem</option>
+          <option value="redonda" data-r="0">Redondo</option>
+          <option value="quadrada" data-r="0">Quadrado</option>
+        </select></label>
+        <label>Item <select id="acc"></select><b id="newb" class="nb" hidden>✨ NOVO!</b></label>
+      </div>
+      </div>
+<div class="cust" id="tstw" hidden><label>Modo teste <select id="tst"><option value="0">Audição (0)</option><option value="150">Kenkyuusei (150)</option><option value="450">Team (450)</option><option value="1000">Senbatsu (1000)</option><option value="1800">Quad Center (1800)</option><option value="2800">tCenter (2800)</option><option value="3900">wCenter (3900)</option><option value="5000">Center (5000)</option><option value="10000">Solo Center (10000)</option><option value="15000">Capitão (15000)</option><option value="30000">Eternal Ace (30000)</option><option value="50000">Kami-Oshi (50000)</option></select></label> <label>Parceiras <select id="tstP"><option value="0">0</option><option value="1">1 (dupla)</option><option value="2">2 (trio)</option><option value="3">3 (quarteto, só com Você)</option></select></label></div>
+
+
+      <div><button class="sec" id="seelb">Ver ranking</button></div>
+
+<div id="lbmw" hidden>
+        <div class="tabs">
+          <button data-t="day" aria-pressed="true">Hoje</button>
+          <button data-t="week">Semana</button>
+          <button data-t="all">Geral</button>
+        </div>
+        <ol class="lb" id="lbm"></ol>
+      </div>
+    </div>
+  </div>
+  <section id="crPraticaPainel" class="cr-pratica" hidden><b id="crPraticaTitulo"></b><span id="crPraticaTempo"></span><button type="button" class="btn alt" id="crPraticaSair"></button></section>
+  <div class="ov" id="over" hidden>
+
+    <div class="panel">
+      <h1>Fim do show<small>おつかれさま</small></h1>
+      <canvas id="cel" width="200" height="150" style="width:200px;height:150px;display:block;margin:0 auto 12px;border-radius:14px" aria-hidden="true"></canvas>
+      <div class="res" id="res"></div>
+      <p id="crPraticaStatus" role="status"></p><div class="btns"><button class="btn alt" type="button" id="crPraticaBt" hidden></button><button class="btn alt" type="button" id="crPraticaPista" hidden></button><button class="btn alt" type="button" id="crDesafioFim"></button><button class="btn" id="again">DE NOVO</button><button class="btn alt" id="tomenu">MENU</button><button class="btn alt" id="shbtn">SALVAR IMAGEM</button></div>
+      <div class="tabs"><button data-t="day">Hoje</button><button data-t="week">Semana</button><button data-t="all">Geral</button></div><ol class="lb" id="lbo"></ol>
+    </div>
+  </div>
+</div>
+<p class="hint">Toque rápido = pulo curto; segure = pulo alto. "O esforço com certeza será recompensado!" ✨</p>
+
+<div class="oshi-sel" role="group" aria-label="Tema do Oshi">
+  <button type="button" data-oshi="" aria-pressed="true" title="Padrão">☀️</button>
+  <button type="button" data-oshi="tsu" aria-pressed="false" title="Tsu">🎤</button>
+  <button type="button" data-oshi="lirika" aria-pressed="false" title="Lirika">🐨</button>
+  <button type="button" data-oshi="pati" aria-pressed="false" title="Pati">👑</button>
+</div>
+<div class="ov" id="pz" hidden><div class="panel"><h1>Pausado<small>一時停止</small></h1><div class="btns" style="margin-top:12px"><button class="btn" id="resume">CONTINUAR</button></div></div></div>
+<div class="ov" id="shr" hidden style="z-index:9"><div class="panel"><img id="shimg" alt="Imagem do seu resultado" style="max-width:100%;max-height:55vh;border-radius:12px"><div class="btns" style="margin-top:12px"><a class="btn" id="shdl" download="tsulipa-center-run.png" style="text-decoration:none">BAIXAR</a><button class="btn" id="shPhone" type="button" hidden>💗 Guardar em Momentos⭐</button><button class="btn alt" id="shx">FECHAR</button></div><p>Se o download não abrir, segure (celular) ou clique com o botão direito (computador) na imagem e escolha salvar.</p></div></div>
+<div class="ov tw-window-overlay" id="petov" hidden style="z-index:8"><div class="panel petp tw-window tw-window-surface" role="dialog" aria-modal="true" aria-labelledby="petWindowTitle"><button type="button" class="tw-window-control tw-window-close" id="petWindowClose" aria-label="Fechar">×</button><button type="button" class="ovsom tw-window-control tw-window-sound" data-som="1" aria-label="Som"></button>
+  <h1 class="bp-title tw-window-title" id="petWindowTitle" translate="no">Backstage<span class="st">⭐</span>Pet!<small class="tw-window-jp">バックステージ・ペット</small></h1>
+  <div id="petAdopt" hidden>
+    <p id="petPickTxt">Escolha seu primeiro pet. O primeiro é presente!</p>
+    <div class="petpick" id="petPick"></div>
+    <p class="pickmsg" id="petPickMsg" hidden></p>
+    <div id="petPickForm">
+      <input class="nick" id="petName" maxlength="12" placeholder="Nome do pet" aria-label="Nome do pet" autocomplete="off">
+      <div class="btns"><button class="btn" id="petGo">ADOTAR</button></div>
+    </div>
+    <button class="sec" id="petMkEdit" hidden>✏️ Editar Meu Pet</button>
+    <div><button class="sec" id="petBack" hidden>↩ Backstage</button></div>
+  </div>
+  <div id="petMake" hidden>
+    <p>Crie seu pet</p>
+    <canvas id="petMkCv" width="300" height="200" aria-hidden="true"></canvas>
+    <input class="nick" id="petMkName" maxlength="12" placeholder="Nome do pet" aria-label="Nome do pet" autocomplete="off">
+    <div class="petmk" id="petMkOpts"></div>
+    <div class="btns"><button class="btn" id="petMkSave">CRIAR</button></div>
+    <button class="sec" id="petMkCancel">Cancelar</button>
+  </div>
+  <div id="petRoom" hidden>
+    <canvas id="petc" width="360" height="220" aria-hidden="true"></canvas>
+    <button type="button" id="petCam" title="Tirar foto com o pet" aria-label="Tirar foto com o pet">📸</button>
+    <button type="button" id="petColBtn" title="Meus pets" aria-label="Meus pets">🐾</button>
+    <div class="petlife" id="petLifeNav" role="group" aria-label="Meu Camarim⭐Life!">
+      <button type="button" data-life="espelho">🪞 <span>Espelho</span></button>
+      <button type="button" data-life="celular">📱 <span>Celular</span></button>
+      <button type="button" data-life="estante" aria-expanded="false" aria-controls="petLifeEstante">🏆 <span>Estante</span></button>
+    </div>
+    <div class="petlife-poses" id="petLifePoses" role="group" aria-label="Descansar no sofá">
+      <button type="button" data-pose="sentar" aria-pressed="false">🛋️ <span>Sentar</span></button>
+      <button type="button" data-pose="descansar" aria-pressed="false">💤 <span>Descansar</span></button>
+      <button type="button" data-pose="conviver" aria-pressed="false">💗 <span>Conviver</span></button>
+    </div>
+    <div class="petlife-estante" id="petLifeEstante" role="group" aria-label="Estante de troféus e cards" hidden>
+      <button type="button" data-life="trofeus">🏅 <span>Troféus</span></button>
+      <button type="button" data-life="album">🃏 <span>Álbum</span></button>
+    </div>
+    <div class="petinfo"><b id="petNm"></b><span id="petSt"></span><span class="petstar" id="petStars"></span></div>
+    <div class="petrank" id="petRank"></div>
+    <div class="petbars" id="petBars"></div>
+    <p style="text-align:center;font-size:11px;margin:5px;color:var(--b1)" role="status" aria-live="polite" id="petSyncAviso"></p>
+    <div style="text-align:center"><button class="sec" type="button" id="petSyncResolver" hidden></button></div>
+    <div class="petacts" id="petActs"></div>
+    <div class="petmenu" id="petMenu" hidden></div>
+    <p class="pethint">Toque no pet ou no seu personagem 💕</p>
+    <div class="petdev" id="petDev" hidden></div>
+  </div>
+  <div class="petphone-mask" id="petPhone" hidden>
+    <section class="petphone-shell" role="dialog" aria-modal="true" aria-label="TsuPhone⭐">
+      <button type="button" class="petphone-x" id="petPhoneX" data-phone="fechar" aria-label="Fechar TsuPhone">×</button>
+      <span class="petphone-cristais" aria-hidden="true"><i></i><i></i><b>✦</b></span><span class="petphone-speaker" aria-hidden="true"></span>
+      <div class="petphone-screen">
+        <div class="petphone-status"><span id="petPhoneMarca">✦ TsuPhone⭐</span><span id="petPhoneHora">✧ ✧ ✧</span></div>
+        <div class="petphone-content" id="petPhoneCorpo" aria-live="polite"></div>
+      </div>
+      <button type="button" id="petPhoneHome" class="petphone-home" data-phone="voltar" aria-label="Início ou voltar ao Camarim"><span aria-hidden="true">□</span></button>
+      <span class="petphone-pingente" aria-hidden="true"><i>🎀</i><b>🌟</b></span>
+    </section>
+  </div>
+  <div class="btns" style="margin-top:10px"><button class="btn alt" id="petX">VOLTAR</button></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.js" integrity="sha384-4gGeyPSquYHrZEJmJCQzoCNHpg6DDGf2QladEfZjglbzKQ9rnJtLT7kDFMJS3LIN" crossorigin="anonymous"></script>
+<script src="./pet-sync.js?v=1"></script>
+<script src="./tw-i18n-base.js?v=5"></script>
+<script>/* Só o idioma escolhido é baixado (o português já vem no próprio site). Fonte: tw-i18n.js → tools/i18n/dividir.js */
+(function(){var l='';try{l=document.documentElement.getAttribute('data-idioma-url')||localStorage.getItem('brs48cr_lang')||'';}catch(e){}
+if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script src="./i18n/'+l+'.js?v=3"><'+'/script>');})();</script>
+<script>if(document.documentElement.getAttribute('data-idioma-url')==='id'||!document.documentElement.getAttribute('data-idioma-url')&&(new URLSearchParams(location.search).get('lang')==='id'||localStorage.getItem('brs48cr_lang')==='id'))document.write('<script src="./translations/id/preview-data.js?v=8"><'+'/script>');</script>
+<script defer src="./karaoke-room-views.js?v=1"></script>
+<script src="./centerrun.js?v=61"></script><script src="./tw-avatar-camadas.js?v=1"></script>
+<script defer src="./center-recovery.js?v=1"></script>
+<script src="./pet.js?v=172"></script><script src="./tw-pet-vida.js?v=2"></script>
+<script src="./perfil.js?v=57"></script>
+<script src="./gacha.js?v=9"></script>
+<script src="./album-fotos.js?v=9"></script>
+<script src="./album.js?v=10"></script>
+<script defer src="./gacha-po.js?v=2"></script>
+<script src="./troca.js?v=1"></script>
+<script src="./fa.js?v=2"></script>
+<script src="./hoje.js?v=1"></script>
+<script src="./evento.js?v=4"></script>
+<script src="./recordes.js?v=6"></script>
+<script>
+// Cursor de coração em TUDO que é clicável: quem tem cursor:pointer vindo de outro CSS (divs, canvas, itens de lista)
+// ganha o coração na primeira vez que o mouse passa por cima. Só com mouse.
+(function(){
+  if(!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
+  var CORACAO = getComputedStyle(document.documentElement).getPropertyValue('--tw-cursor-coracao');
+  document.addEventListener('pointerover', function(e){
+    for(var el = e.target, n = 0; el && el.nodeType === 1 && n < 6; el = el.parentElement, n++){
+      if(el.dataset.twCursor) return;
+      var c = getComputedStyle(el).cursor;
+      if(c === 'pointer'){ el.style.setProperty('cursor', CORACAO || c, 'important'); el.dataset.twCursor = '1'; return; }
+      if(c && c !== 'auto' && c !== 'default') return;
+    }
+  }, { passive:true });
+})();
+</script>
+<style>.tw-carga-aviso{position:fixed;bottom:max(5rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2147483646;border-radius:1rem;padding:.8rem 1rem;background:#35244c;color:white;text-align:center;box-shadow:0 3px 16px #0005}.tw-carga-aviso p{margin:.4rem}.tw-carga-aviso button{margin:.2rem}</style>
+<script src="./tw-carregamento.js?v=1"></script>
+<script src="./jogos-base.js?v=1"></script>
+<script>
+/* Handshake⭐Event! e Happy⭐Cafe! sob demanda (≈120 KB): o jogo baixa no primeiro toque, como o Battle e o Studio.
+   A base (jogos-base.js) já traz o que o Hub, o pet e o jornal leem. A ordem importa: o Café usa peças do Handshake,
+   as extensões do Café envolvem funções dele e as flores (flores.js) envolvem os dois. */
+(function(){var p=null,ARQ=['./handshake.js?v=26','./cafe.js?v=39','./cafe-gorjeta.js?v=1','./cafe-vip.js?v=1','./cafe-duplo.js?v=15','./flores.js?v=2'];
+  function um(u){return new Promise(function(ok,er){var e=document.createElement('script');e.src=u;e.async=false;e.onload=ok;e.onerror=function(){e.remove();er(new Error(u));};document.head.appendChild(e);});}
+  var proximo = 0;
+  async function restantes(){
+    while(proximo < ARQ.length){ await um(ARQ[proximo]); proximo++; }
+  }
+  function carregar(){
+    if(!p) p = restantes().catch(function(e){ p = null; throw e; });
+    return p;
+  }
+  function atalho(nome){
+    return function(){
+      var args = arguments;
+      TW_CARGA.abrir(nome === 'hsAbrir' ? 'Handshake⭐Event!' : 'Happy⭐Cafe!', carregar, function(){
+        window[nome].apply(window, args);
+      });
+    };
+  }
+  window.twAbrirJogoDoHub = function(nome){ atalho(nome)(); };
+  window.TW_JOGOS_SOB_DEMANDA=true;window.twJogosCarregar=carregar;window.hsAbrir=atalho('hsAbrir');window.cfAbrir=atalho('cfAbrir');})();
+</script>
+<script src="./duo-base.js?v=16"></script>
+<script src="./encontro-base.js?v=3"></script>
+<script src="./hub.js?v=36"></script>
+<script defer src="./hub-layout.js?v=7"></script>
+<script>/* O mapa baixa na primeira abertura, pelo TsuPhone ou pela entrada clássica. */
+(function(){
+  var pedido;
+  function carregarArquivo(url){
+    return new Promise(function(ok,falhou){
+      var script=document.createElement('script');script.src=url;
+      script.onload=ok;
+      script.onerror=function(){script.remove();falhou(new Error('mapa'));};
+      document.body.appendChild(script);
+    });
+  }
+  function carregar(){
+    if(!pedido){
+      var textos=window.TW_MAPA_TEXTOS?Promise.resolve():carregarArquivo('./mapa-textos.js?v=3');
+      pedido=textos.then(function(){return carregarArquivo('./tw-mapa.js?v=94');})
+        .catch(function(e){pedido=null;throw e;});
+    }
+    return pedido;
+  }
+  window.twMapaCarregar = carregar;
+  document.addEventListener('click',function(e){
+    var botao=e.target.closest&&e.target.closest('#hubMapaCarregar');
+    if(!botao||botao.disabled)return;
+    botao.disabled=true;botao.textContent=TW_CARGA.texto(0);
+    carregar().then(function(){
+      var destino=document.querySelector('#twMapa .tw-mapa-botao');
+      if(!destino)throw Error('mapa');
+      botao.remove();
+      if(!document.getElementById('twMapa').classList.contains('aberto'))destino.click();
+      destino.focus();
+    }).catch(function(){botao.disabled=false;botao.textContent=TW_CARGA.texto(1);});
+  });
+})();</script>
+<script src="./bloom.js?v=26"></script>
+<script src="./shop.js?v=20"></script>
+<script src="./tw-piloto-bairro.js?v=9"></script>
+<script>
+/* O jornal completo e as cenas do telão carregam ao abrir o Jornal, Calendário ou galeria do Pet. */
+function jornalFestivalTexto(i){
+  var textos = {
+    pt:['Ver placar','Cantar a música da semana','Até sábado, 23h59 (Brasília)'],
+    en:['View standings','Sing the song of the week','Until Saturday, 11:59 pm (Brasília)'],
+    es:['Ver clasificación','Cantar la canción de la semana','Hasta el sábado, 23:59 (Brasilia)'],
+    id:['Lihat peringkat','Nyanyikan lagu minggu ini','Hingga Sabtu, 23.59 (Brasília)'],
+    th:['ดูอันดับ','ร้องเพลงประจำสัปดาห์','ถึงวันเสาร์ 23:59 น. (บราซิเลีย)'],
+    ja:['順位を見る','今週の曲を歌う','土曜23:59まで（ブラジリア時間）']
+  };
+  return (textos[LANG] || textos.pt)[i];
+}
+function jornalFestivalPrazo(){ return jornalFestivalTexto(2); }
+function jornalAbrir(){
+  var args=arguments;
+  TW_CARGA.abrir('Idol⭐News!',jornalCarregar,function(){ window.jornalAbrir.apply(window,args); });
+}
+function jornalCapsCarregar(cb){
+  jornalCarregar().then(function(){window.jornalCapsCarregar(cb);},function(){if(cb)cb(false);});
+}
+function jornalFechar(){ jornalOv.hidden=true; }
+var jornalCarregar=(function(){
+  var pedido;
+  function carregar(src){
+    return new Promise(function(ok,falha){
+      var script=document.createElement('script');script.src=src;script.onload=ok;
+      script.onerror=function(){script.remove();falha();};document.head.appendChild(script);
+    });
+  }
+  return function(){
+    if(!pedido)pedido=Promise.all([
+      window.KaraokeClipUniforms || carregar('./karaoke-clip-uniforms.js?v=1'),
+      window.KaraokeNewsPhoto || carregar('./karaoke-news-photo.js?v=1')
+    ]).then(function(){return carregar('./jornal.js?v=36');})
+      .catch(function(e){pedido=null;throw e;});
+    return pedido;
+  };
+})();
+</script>
+<script>
+/* Photo⭐Studio! sob demanda (≈37 KB): baixa no primeiro toque, como o Idol⭐Battle!.
+   A capa do Studio no Idol⭐News! também puxa o arquivo quando o jornal abre. */
+(function(){var p=null;function carregar(){if(!p)p=new Promise(function(ok,er){var e=document.createElement('script');e.src='./studio.js?v=54';e.onload=ok;e.onerror=function(){p=null;er();};document.head.appendChild(e);});return p;}
+  function atalho(){var a=arguments;TW_CARGA.abrir('Photo⭐Studio!', carregar, function(){window.studioAbrir.apply(window,a);});}
+  window.TW_STUDIO_ON=true;window.TW_STUDIO_SOB_DEMANDA=true;window.studioAbrir=atalho;
+  window.studioCarregar=carregar;})();
+</script>
+<script>
+/* Idol⭐Battle! sob demanda: o CSS e o JS (≈60 KB) só baixam no primeiro toque.
+   O mapa, a agenda e o card chamam battleAbrir(); este atalho carrega o jogo e repassa a chamada. */
+(function(){var p=null,cssPronto=false;function arq(t,u){return new Promise(function(ok,er){var e=document.createElement(t);
+  if(t==='link'){e.rel='stylesheet';e.href=u;}else{e.src=u;}e.onload=ok;e.onerror=function(){e.remove();er(new Error(u));};document.head.appendChild(e);});}
+  function carregar(){if(!p)p=(cssPronto?Promise.resolve():arq('link','./battle.css?v=23').then(function(){cssPronto=true;})).then(function(){return arq('script','./battle.js?v=45');}).catch(function(e){p=null;throw e;});return p;}
+  function atalho(){var a=arguments;TW_CARGA.abrir('Idol⭐Battle!',carregar,function(){if(window.battleAbrir!==atalho)window.battleAbrir.apply(window,a);});}
+  window.TW_BATTLE_ON=true;window.TW_BATTLE_SOB_DEMANDA=true;window.battleAbrir=atalho;})();
+</script>
+<script src="./jogos-trilha.js?v=2"></script>
+<script src="./hub-novos.js?v=2"></script>
+<script src="./charmaker.js?v=20"></script>
+<script src="./banner.js?v=8"></script>
+<script src="./conta.js?v=15"></script>
+<script src="./admin-base.js?v=7"></script>
+<script defer src="./vida-cidade.js?v=7"></script>
+<script>/* Visual novo (padrão nos telefones desde 16/11/2026; em todos os aparelhos desde 17/11/2026, pedido do dono):
+   ?celular=1 liga e ?celular=0 desliga; a escolha fica em brs48cr_celular ('1' ligado, '0' clássico).
+   Sem escolha guardada, liga em qualquer aparelho (telefone, tablet e computador). Ajustes → "Voltar ao visual clássico"
+   grava '0' e é respeitado; no clássico, o ⚙️ liga de novo. */
+(function(){var k='brs48cr_celular',q=null,on=false,pref=null;try{q=new URLSearchParams(location.search).get('celular');}catch(e){}
+try{if(q==='1')localStorage.setItem(k,'1');else if(q==='0')localStorage.setItem(k,'0');pref=localStorage.getItem(k);}catch(e){pref=q;}
+on=pref!=='0';
+window.TW_CELULAR_LIGADO=on;
+if(on){document.write('<link rel="stylesheet" href="./tw-celular.css?v=79"><script src="./tw-humor.js?v=10"><'+'/script><script defer src="./tw-bichos.js?v=2"><'+'/script><script src="./tw-bairro.js?v=9"><'+'/script><script defer src="./tw-calendario.js?v=8"><'+'/script><script src="./tw-celular.js?v=86"><'+'/script><script defer src="./tw-presenca.js?v=3"><'+'/script>');}
+function carregar(){if(window.TW_CELULAR&&window.TW_CELULAR.ligar){window.TW_CELULAR.ligar();return;}
+  var l=document.createElement('link');l.rel='stylesheet';l.href='./tw-celular.css?v=79';document.head.appendChild(l);
+  var hm=document.createElement('script');hm.src='./tw-humor.js?v=10';hm.async=false;document.body.appendChild(hm);
+  var vbi=document.createElement('script');vbi.src='./tw-bichos.js?v=2';vbi.async=false;document.body.appendChild(vbi);
+  var vb=document.createElement('script');vb.src='./tw-bairro.js?v=9';vb.async=false;document.body.appendChild(vb);
+  var ca=document.createElement('script');ca.src='./tw-calendario.js?v=8';ca.async=false;document.body.appendChild(ca);
+  var s=document.createElement('script');s.src='./tw-celular.js?v=86';s.async=false;document.body.appendChild(s);
+  var p=document.createElement('script');p.src='./tw-presenca.js?v=3';document.body.appendChild(p);}
+var TX={pt:'📱 Visual de celular',en:'📱 Phone look',es:'📱 Estilo de celular',id:'📱 Tampilan ponsel',th:'📱 หน้าตาแบบมือถือ',ja:'📱 スマホ表示'};
+var f=window.hubCfgUI;if(typeof f==='function')window.hubCfgUI=function(){var r=f.apply(this,arguments);try{var c=document.getElementById('hubCfg');if(!c)return r;
+  var b=c.querySelector('[data-twcel]');if(window.TW_CELULAR_LIGADO){if(b)b.parentNode.remove();return r;}
+  if(!b){c.insertAdjacentHTML('beforeend','<span><button type="button" data-twcel="1"></button></span>');b=c.querySelector('[data-twcel]');}
+  b.textContent=TX[typeof LANG==='string'&&TX[LANG]?LANG:'pt'];}catch(e){}return r;};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-twcel]');if(!b)return;
+  try{localStorage.setItem(k,'1');}catch(x){}window.TW_CELULAR_LIGADO=true;carregar();if(typeof hubCfgUI==='function')hubCfgUI();});})();</script>
+<script src="./index-principal.js?v=5"></script>
+	<script id="tw-index2-ux-fixes">
+(function(){
+  // 1. Remove qualquer cadeado acidental do Meu Perfil e do Center Run
+  function syncLocks(){
+    var logado = !!(window.contaJ);
+    var cards = document.querySelectorAll('#hub #hubCards .hubcard');
+    cards.forEach(function(card){
+      var isFree = card.classList.contains('hubrun') || card.classList.contains('hubperf') || card.classList.contains('hubhandshake') || card.classList.contains('hubcafe') || card.id === 'hubPerf' || card.id === 'hubRun' || card.dataset.twnovo === 'battle' || card.dataset.twnovo === 'studio';   // Battle e Studio têm treino sem conta (igual ao visual do celular)
+      // 🧪 Temporário: Sora⭐Jump! e Karaoke⭐Time! ficam abertos sem login.
+      if(window.TW_JOGOS_SEM_LOGIN && (card.dataset.ir === 'sora' || card.dataset.ir === 'karaoke')) isFree = true;
+      var lockEl = card.querySelector('.tw-profile-lock');
+      var hintEl = card.querySelector('.tw-profile-hint');
+      if(isFree || logado){
+        if(lockEl) lockEl.hidden = true;
+        if(hintEl) hintEl.hidden = true;
+      } else {
+        if(!lockEl){
+          lockEl = document.createElement('span');
+          lockEl.className = 'tw-profile-lock';
+          lockEl.setAttribute('aria-hidden', 'true');
+          lockEl.textContent = '🔒';
+          card.appendChild(lockEl);
+        }
+        lockEl.hidden = false;
+      }
+    });
+  }
+
+  // Se clicar em um card com cadeado estando deslogado, abre o Meu Perfil / Login direto
+  document.addEventListener('click', function(e){
+    var card = e.target.closest && e.target.closest('#hub #hubCards .hubcard');
+    if(!card || window.contaJ) return;
+    // 🧪 Temporário: sem cadeado nos jogos especiais liberados para teste.
+    if(window.TW_JOGOS_SEM_LOGIN && (card.dataset.ir === 'sora' || card.dataset.ir === 'karaoke')) return;
+    var isFree = card.classList.contains('hubrun') || card.classList.contains('hubperf') || card.classList.contains('hubhandshake') || card.classList.contains('hubcafe') || card.id === 'hubPerf' || card.id === 'hubRun' || card.dataset.twnovo === 'battle' || card.dataset.twnovo === 'studio';   // Battle e Studio têm treino sem conta (igual ao visual do celular)
+    if(!isFree){
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      // 🔒 leva direto ao login com Google (antes passava pelo card do Perfil)
+      var btn = document.getElementById('hubLoginBtn');
+      if(btn) btn.click();
+    }
+  }, true);
+
+  // 2. Renderiza a representação animada do Top 1 Idol dentro da TsuLiPa TV
+  function updateTvTopIdol(){
+    var screen = document.querySelector('#hub .tw-rank-tv-screen');
+    if(!screen) return;
+    var stage = screen.querySelector('.tw-tv-idol-stage');
+    if(!stage){
+      stage = document.createElement('div');
+      stage.className = 'tw-tv-idol-stage';
+      stage.innerHTML = '<span class="tw-tv-idol-Sparkle">✨</span>' +
+                        '<div class="tw-tv-idol-avatar"><span class="tw-rank-avatar-fallback">👑</span></div>' +
+                        '<span class="tw-tv-idol-Sparkle">💖</span>';
+      screen.insertBefore(stage, screen.firstChild);
+    }
+    // Procura o avatar do 1º colocado no painel de Top Idols correspondente ao canal selecionado na TV
+    var activeBtn = document.querySelector('#hub .tw-rank-tv-buttons button[aria-pressed="true"]');
+    var idx = activeBtn ? [].indexOf.call(activeBtn.parentNode.children, activeBtn) : 0;
+    var cols = document.querySelectorAll('#hub .tw-rank-hall .tw-rank-game');
+    var targetCol = cols[idx] || cols[0];
+    if(!targetCol) return;
+    var firstAvatar = targetCol.querySelector('li:first-child .tw-rank-avatar-wrap canvas, li:first-child .tw-rank-avatar-wrap img');
+    var avatarBox = stage.querySelector('.tw-tv-idol-avatar');
+    if(firstAvatar && avatarBox){
+      avatarBox.innerHTML = '';
+      if(firstAvatar.tagName === 'CANVAS'){
+        var cvClone = document.createElement('canvas');
+        cvClone.width = firstAvatar.width;
+        cvClone.height = firstAvatar.height;
+        cvClone.getContext('2d').drawImage(firstAvatar, 0, 0);
+        avatarBox.appendChild(cvClone);
+      } else {
+        avatarBox.appendChild(firstAvatar.cloneNode(true));
+      }
+    }
+  }
+
+  function hubUXAtualizar(){
+    syncLocks();
+    var tvModal=document.querySelector('#hub .tw-rank-tv-modal');
+    if(tvModal&&!tvModal.hidden&&(!window.TWMotionLifecycle||window.TWMotionLifecycle.isVisible(tvModal)))updateTvTopIdol();
+  }
+  var hubOv=document.querySelector('#hub'),TWV=window.TWVisibilidade;
+  var hubUXRefreshGate=hubOv&&TWV?TWV.intervalo(hubOv,function(){return !hubOv.hidden;},hubUXAtualizar,800):setInterval(hubUXAtualizar,800);
+
+  document.addEventListener('click', function(e){
+    if(e.target.closest && (e.target.closest('.tw-rank-tv-launch') || e.target.closest('.tw-rank-tv-buttons'))){
+      var modal=document.querySelector('#hub .tw-rank-tv-modal');
+      if(modal&&TWV&&hubOv)TWV.timeout(modal,function(){return !modal.hidden&&!hubOv.hidden;},updateTvTopIdol,60);
+      else setTimeout(updateTvTopIdol,60);
+    }
+  });
+})();
+</script>
+<script>twLinkInicializar();</script>
+<script>window.TW_EMAIL_MENSAL_DISPONIVEL=false;</script>
+<script defer src="./tw-windows.js?v=3"></script><script defer src="./tw-acessibilidade.js?v=1"></script><script defer src="./tw-caca.js?v=1"></script><script defer src="./tw-volta.js?v=4"></script><script defer src="./tw-studio-concurso.js?v=4"></script><script defer src="./tw-missoes-semana.js?v=2"></script><script defer src="./tw-loja-desejos.js?v=2"></script><script defer src="./tw-loja-looks.js?v=1"></script><script defer src="./tw-semana.js?v=7"></script><script defer src="./tw-pessoal.js?v=8"></script><script defer src="./tw-comunidade.js?v=6"></script><script defer src="./tw-estreia.js?v=3"></script><script defer src="./tw-conquistas.js?v=8"></script><script defer src="./tw-passatempos.js?v=6"></script>
+<script src="./karaoke-tickets.js?v=3"></script>
+<script>/* Quem abre o site já em outro idioma: alguns textos (rank, itens do Center Run…) eram montados antes de todas as
+   traduções entrarem. Depois de tudo carregado, refaz a tela no idioma salvo — o mesmo caminho do botão de idioma. */
+window.addEventListener('load',function(){try{if(typeof LANG==='string'&&LANG!=='pt'&&typeof twSelecionarIdioma==='function')twSelecionarIdioma(LANG);}catch(e){}});</script>
+<script>/* service worker (sw.js · 21/11/2026): volta rápida e site instalável; só em https no site de verdade */
+if('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic|usercontent/i.test(location.hostname)) addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });</script>
+</body>
+</html>
+
+
+

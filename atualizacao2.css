@@ -6,20 +6,16 @@
     radial-gradient(circle at 96% 10%,rgba(123,63,240,.14) 0,rgba(123,63,240,0) 30%),
     radial-gradient(circle at 50% 100%,rgba(77,216,255,.14) 0,rgba(77,216,255,0) 40%);
 }
-/* brilhinhos e coração nos cantos do título */
-.shopp::before,.jornalp::before,.albump::before,.fap::before,.hsp::before{
-  content:"✦ ♡ ✧";position:absolute;top:16px;left:58px;font-size:14px;letter-spacing:6px;color:#ff9ccd;opacity:.85;pointer-events:none;
-  animation:tw2brilho 2.6s ease-in-out infinite;
-}
-.shopp::after,.jornalp::after,.albump::after,.fap::after,.hsp::after{
-  content:"✧ ♡";position:absolute;top:62px;right:20px;font-size:13px;letter-spacing:5px;color:#b48cff;opacity:.8;pointer-events:none;
-  animation:tw2brilho 3.2s ease-in-out infinite .8s;
-}
-@keyframes tw2brilho{0%,100%{opacity:.35;transform:translateY(0) scale(.96)}50%{opacity:1;transform:translateY(-2px) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.shopp::before,.jornalp::before,.albump::before,.fap::before,.shopp::after,.jornalp::after,.albump::after,.fap::after,.hsp::after{animation:none}}
+/* Clean UI 28/11/2026: saíram os brilhinhos "✦ ♡ ✧" e "✧ ♡" que piscavam sem parar nos cantos do título
+   (Loja, News, Álbum, Pedido de fã, Handshake). Disputavam atenção com o título e o botão de fechar;
+   o coraçãozinho depois dos títulos internos continua. */
+@keyframes tw2brilho{0%,100%{opacity:.35;transform:translateY(0) scale(.96)}50%{opacity:1;transform:translateY(-2px) scale(1.04)}}   /* ainda usada pela estrela da loja no hub clássico */
 
 /* títulos de seção com degradê do TsuLiPa e um coraçãozinho */
 #shopCorpo h3,#trocaCorpo h3,.jornalp .jnbloco h4,.jornalp .jnpodio h4,.jornalp .jntopt{color:#7b3ff0!important;text-shadow:0 1px 0 #fff,0 0 10px rgba(255,156,205,.35)}
+/* 30/11/2026: no tema escuro o roxo #7b3ff0 com contorno branco virava borrão; lilás claro e brilho suave. */
+:root[data-theme="dark"] #shopCorpo h3,:root[data-theme="dark"] #trocaCorpo h3,:root[data-theme="dark"] .jornalp .jnbloco h4,:root[data-theme="dark"] .jornalp .jnpodio h4,:root[data-theme="dark"] .jornalp .jntopt{color:#d6c2ff!important;text-shadow:0 0 10px rgba(155,48,217,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #shopCorpo h3,:root:not([data-theme="light"]) #trocaCorpo h3,:root:not([data-theme="light"]) .jornalp .jnbloco h4,:root:not([data-theme="light"]) .jornalp .jnpodio h4,:root:not([data-theme="light"]) .jornalp .jntopt{color:#d6c2ff!important;text-shadow:0 0 10px rgba(155,48,217,.45)}}
 #shopCorpo h3::after,#trocaCorpo h3::after,.jornalp .jnbloco h4::after{content:" ♡";color:#ff9ccd;font-size:.8em}
 
 /* blocos com borda pastel em degradê e sombra fofa */
@@ -89,29 +85,24 @@ button.albumslot{box-shadow:0 0 0 2px #ffe08a inset,0 4px 0 rgba(123,63,240,.10)
 
 /* 7c. Bandeirinha do Brasil (abre o site do BRS48), embaixo do troféu, no mesmo estilo dos botões voadores */
 #hub .tw-tv-float .tw-br-launch{
-  position:absolute;left:-10px;top:104px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  position:absolute;top:104px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
   border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#eafff0,#7fe3a0 45%,#1fa64a);
   box-shadow:0 4px 0 #13723a,0 8px 18px rgba(60,20,120,.3);animation:twTrofeuVoa 2.6s ease-in-out -.6s infinite;text-decoration:none
 }
-#hub .tw-tv-float .tw-br-launch svg{width:26px;height:19px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+#hub .tw-tv-float .tw-br-launch svg{filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
 #hub .tw-tv-float .tw-br-launch::after{content:"✦";position:absolute;right:-7px;top:-6px;font-size:13px;color:#ffe14d;text-shadow:0 0 6px #fff;animation:twTvSparkle 1.2s ease-in-out infinite alternate}
 #hub .tw-tv-float .tw-br-launch:hover{transform:scale(1.08)}
 #hub .tw-tv-float .tw-br-launch:focus-visible{outline:3px solid #ffe14d;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#hub .tw-tv-float .tw-br-launch,#hub .tw-tv-float .tw-br-launch::after{animation:none}}
-@media(max-width:620px){#hub .tw-tv-float .tw-br-launch{left:-4px;top:90px;width:40px;height:40px}#hub .tw-tv-float .tw-br-launch svg{width:22px;height:16px}}
-
-/* microfone > troféu > bandeira, todos no mesmo lado (esquerdo) do banner */
-#hub .tw-tv-float .tw-rank-tv-launch{right:auto;left:-10px;top:46px}
-@media(max-width:620px){#hub .tw-tv-float .tw-rank-tv-launch{right:auto;left:-4px;top:36px}}
+@media(max-width:620px){#hub .tw-tv-float .tw-br-launch{top:90px;width:40px;height:40px}}
+@media(max-width:620px){#hub .tw-tv-float .tw-rank-tv-launch{}}
 #hub .tw-tv-float .tw-rank-tv-launch::after{left:auto;right:-10px}
 /* botões voadores do banner menores: microfone > troféu > bandeira */
-#hub .tw-tv-float .tw-mic-launch,#hub .tw-tv-float .tw-rank-tv-launch,#hub .tw-tv-float .tw-br-launch{width:40px;height:40px;min-height:40px;left:-8px;border-width:2px}
-#hub .tw-tv-float .tw-mic-launch{top:-12px}#hub .tw-tv-float .tw-rank-tv-launch{top:34px}#hub .tw-tv-float .tw-br-launch{top:80px}
+#hub .tw-tv-float .tw-mic-launch,#hub .tw-tv-float .tw-rank-tv-launch,#hub .tw-tv-float .tw-br-launch{width:40px;height:40px;min-height:40px;left:-8px;border-width:2px}#hub .tw-tv-float .tw-rank-tv-launch{}#hub .tw-tv-float .tw-br-launch{top:80px}
 #hub .tw-tv-float .tw-mic-launch>span,#hub .tw-tv-float .tw-rank-tv-launch>span:first-child{font-size:20px}
 #hub .tw-tv-float .tw-br-launch svg{width:22px;height:16px}
 @media(max-width:620px){
- #hub .tw-tv-float .tw-mic-launch,#hub .tw-tv-float .tw-rank-tv-launch,#hub .tw-tv-float .tw-br-launch{width:32px;height:32px;min-height:32px;left:-4px}
- #hub .tw-tv-float .tw-mic-launch{top:-10px}#hub .tw-tv-float .tw-rank-tv-launch{top:27px}#hub .tw-tv-float .tw-br-launch{top:64px}
+ #hub .tw-tv-float .tw-mic-launch,#hub .tw-tv-float .tw-rank-tv-launch,#hub .tw-tv-float .tw-br-launch{width:32px;height:32px;min-height:32px;left:-4px}#hub .tw-tv-float .tw-rank-tv-launch{}#hub .tw-tv-float .tw-br-launch{top:64px}
  #hub .tw-tv-float .tw-mic-launch>span,#hub .tw-tv-float .tw-rank-tv-launch>span:first-child{font-size:16px}
  #hub .tw-tv-float .tw-br-launch svg{width:18px;height:13px}
 }
@@ -119,19 +110,19 @@ button.albumslot{box-shadow:0 0 0 2px #ffe08a inset,0 4px 0 rgba(123,63,240,.10)
 /* 🏅 Meus recordes: abas lado a lado que se abrem como sanfona */
 #hub .hubrec h2{margin:0 0 8px;font-size:17px;color:#7b3ff0}
 #hub .hubrec h2 small{font-size:10px;color:#ff6fb5;margin-left:4px}
-#hub .recabas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-#hub .recaba{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:2px solid #f6d7ea;border-radius:16px;background:linear-gradient(180deg,#fff,#fff4fa);color:#3c2a8f;font:inherit;cursor:pointer;box-shadow:0 3px 0 #f2c5e3;transition:transform .12s ease}
+#hub .recabas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+#hub .recaba{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:2px solid #f6d7ea;border-radius:16px;background:linear-gradient(180deg,#fff,#fff4fa);color:#3c2a8f;font:inherit;cursor:pointer;transition:transform .12s ease}
 #hub .recaba i{font-style:normal;font-size:22px}#hub .recaba b{font-size:11px;line-height:1.2}#hub .recaba small{font-weight:900;color:#d63384;font-size:12px}
 #hub .recaba:hover{transform:translateY(-2px)}
-#hub .recaba.on{background:linear-gradient(135deg,#ff6fb5,#a86bff);border-color:#fff;color:#fff;box-shadow:0 3px 0 #7b3ff0}#hub .recaba.on small{color:#fff}
-#hub .reccorpo{margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.7);border:2px solid #f6d7ea}
+#hub .recaba.on{border-color:#fff;color:#fff;}#hub .recaba.on small{color:#fff}
+#hub .reccorpo{border-radius:16px;background:rgba(255,255,255,.7);}
 @keyframes recAbre{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-#hub .recnums{display:flex;flex-wrap:wrap;gap:8px}
-#hub .recnums span{flex:1 1 90px;display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:14px;background:#fff;box-shadow:0 2px 0 #f2c5e3}
-#hub .recnums b{font-size:18px;color:#7b3ff0}#hub .recnums small{font-size:11px;color:#6b5a8f;font-weight:700}
+#hub .recnums{flex-wrap:wrap;}
+#hub .recnums span{display:flex;flex-direction:column;align-items:center;background:#fff;}
+#hub .recnums b{color:#7b3ff0}#hub .recnums small{font-size:11px;color:#6b5a8f;font-weight:700}
 #hub .recvazio,#hub .recdica{margin:6px 0 0;font-size:12px;color:#6b5a8f;font-weight:700}
 .perfrecaviso{margin:8px 0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.12);border:2px dashed #f2c5e3;font-size:13px;font-weight:700}
-@media(max-width:620px){#hub .recabas{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#hub .recaba{padding:7px 2px}#hub .recaba b{display:none}#hub .recaba i{font-size:20px}#hub .recaba small{font-size:10px;white-space:nowrap}}
+@media(max-width:620px){#hub .recabas{grid-template-columns:repeat(5,minmax(0,1fr));}#hub .recaba{padding:7px 2px}#hub .recaba b{display:none}#hub .recaba i{font-size:20px}#hub .recaba small{font-size:10px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#hub .reccorpo{animation:none}#hub .recaba{transition:none}}
 
 /* Cursor do TsuLiPa⭐World: varinha de estrela (normal) e coraçãozinho (em botões e links). Só em mouse. */
@@ -143,7 +134,7 @@ button.albumslot{box-shadow:0 0 0 2px #ffe08a inset,0 4px 0 rgba(123,63,240,.10)
 }
 #hub .reccorpo,#hub .reccorpo .perfult li,#hub .reccorpo .perfult span,#hub .reccorpo .perfult strong,#hub .reccorpo p{color:#3c2a8f}
 #hub .reccorpo .perfult small,#hub .reccorpo .perfult em{color:#7a6a9a}
-#hub .reccorpo .perfult li{background:linear-gradient(90deg,#fff3fa,#f3edff)!important;border-radius:12px}
+#hub .reccorpo .perfult li{background:linear-gradient(90deg,#fff3fa,#f3edff)!important;}
 #hub .reccorpo .perfsub{color:#7b3ff0}
 #hub .reccorpo .perfchips span{background:#fff;color:#3c2a8f;box-shadow:0 2px 0 #f2c5e3}
 :root{--tw-cursor-coracao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C6 21 3 15 3 10.5 3 6.9 5.9 4 9.5 4c2.7 0 5 1.6 6.5 3.9C17.5 5.6 19.8 4 22.5 4 26.1 4 29 6.9 29 10.5 29 15 26 21 16 28z' fill='%23ff6fb5' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cellipse cx='9.5' cy='10' rx='2.6' ry='1.8' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") 16 16,pointer}
@@ -159,7 +150,6 @@ button.albumslot{box-shadow:0 0 0 2px #ffe08a inset,0 4px 0 rgba(123,63,240,.10)
 
 /* Revisão dos novos recordes: cartões alinhados aos demais painéis do hub. */
 #hub .recaba:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-#hub .reccorpo{box-shadow:0 3px 0 rgba(123,63,240,.1)}
 
 /* PR #71 · pequenos refinamentos apenas nos painéis NOVOS, usando as cores do tema. */
 #hub .recabas{gap:10px;margin-bottom:12px}

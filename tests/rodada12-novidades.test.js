@@ -27,7 +27,7 @@ test('Idol⭐News!: história em capítulos, um por terça desde o lançamento',
   assert.strictEqual(vm.runInContext('jnCapData(1)', ctx), '2026-11-22', 'um por semana, em ordem');
   assert.strictEqual(vm.runInContext('jnCapData(5)', ctx), '2026-12-20');
   assert.match(ler('jornal.js'), /vida \+= jornalCapsHtml\(\)/);
-  assert.ok(!/<script src="\.\/jornal-capitulos\.js/.test(ler('index.html')), 'quadrinhos fora da abertura');
+  assert.ok(!/<script src="\.\/jornal-capitulos\.js/.test(require('./index-montado.js')()), 'quadrinhos fora da abertura');
   assert.match(ler('jornal.js'), /JORNAL_CAPS_ARQ = '\.\/jornal-capitulos\.js\?v=\d+'/, 'baixam quando o Idol News abre');
 });
 

@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=require('./index-montado.js')();
 const close="applyLang();\n";
 const mainEnd=html.indexOf('</script>',html.lastIndexOf(close));
 assert(mainEnd>0,'fim do script principal encontrado');

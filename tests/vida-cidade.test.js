@@ -41,7 +41,7 @@ for(const [i,patt] of [
  [4,/registrar\('battle'/],[5,/registrar\('foto'/],[6,/TWVidaCidade\.diarioHtml\(\)/]
 ])assert.match(sources[i],patt);
 for(const f of ['vida-cidade.js','vida-cidade.css']){
- const html=fs.readFileSync(path.join(raiz,'index.html'),'utf8');
+ const html=require('./index-montado.js')();
  assert.ok(html.includes('./'+f+'?v='),f+' carregado no site');
 }
 assert.ok(!/localStorage|sessionStorage|contaRpc|fetch\s*\(/.test(js),'não cria saves, RPCs ou requisições');

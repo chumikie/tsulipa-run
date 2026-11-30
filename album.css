@@ -30,8 +30,8 @@ button.albumslot{cursor:zoom-in}
 .gpo h4{margin:10px 0 6px;font-size:13px}
 .gpoexp,.gpovazio{margin:0;font-size:12px;font-weight:700;color:#7b62b8}
 .gpomsg{margin:6px 0 0;font-weight:800;font-size:13px;color:#b83a9e}
-.gporep{display:flex;flex-wrap:wrap;gap:6px}
-.gpochip{font:inherit;font-size:13px;font-weight:800;color:#3c2a8f;background:#fff;border:2px solid #e2d4ff;border-radius:999px;padding:6px 10px;min-height:38px;cursor:pointer}
+.gporep{flex-wrap:wrap;}
+.gpochip{font:inherit;font-size:13px;font-weight:800;color:#3c2a8f;background:#fff;border:2px solid #e2d4ff;border-radius:999px;cursor:pointer}
 .gpochip i{font-style:normal;color:#ff6fb5}.gpochip:disabled{opacity:.55;cursor:default}
 .gporesg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gporesg select{font:inherit;flex:1 1 140px;min-height:38px;padding:6px 8px;border-radius:10px;border:2px solid #d9c7fb;background:#fff;color:#3c2a8f}
@@ -44,7 +44,9 @@ html[data-theme="dark"] .gpochip,html[data-theme="dark"] .gpoconf,html[data-them
 .gpochip{min-height:44px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:420px){.gpochip i{display:none}.gpochip{overflow:visible;text-overflow:clip}}
 
-.album-fotos{border:1px solid currentColor;border-radius:14px;padding:.8rem 1rem;margin:.7rem 0}
+.album-fotos{border:2px solid var(--twc-borda,#eadcff);border-radius:18px;padding:.8rem 1rem;margin:.7rem 0;background:var(--card,#fff)}
+:root[data-theme="dark"] .album-fotos{border-color:#3d2a6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .album-fotos{border-color:#3d2a6b}}
 .album-fotos summary{cursor:pointer;font-weight:800;min-height:2rem}
 .album-fotos p{margin:.35em 0 .75em}
 .album-fotos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:.9rem}
@@ -54,7 +56,7 @@ html[data-theme="dark"] .gpochip,html[data-theme="dark"] .gpoconf,html[data-them
 .album-fotos-grade figcaption{font-size:.85rem;font-weight:750}
 .album-fotos-grade a,.album-fotos-grade button{color:inherit;justify-self:start}
 
-.album-fotos-pagina fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:0 0 12px;padding:10px;border:1px solid currentColor;border-radius:12px}
+.album-fotos-pagina fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:0 0 12px;padding:10px;border:2px solid var(--twc-borda,#eadcff);border-radius:14px}
 .album-fotos-pagina label{display:grid;gap:3px;font-size:.85rem}
 .album-fotos-pagina input{font:inherit;min-width:0;width:100%;box-sizing:border-box}
 .album-fotos-pagina p{grid-column:1 / -1;margin:0}

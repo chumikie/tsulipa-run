@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const ler = f => fs.readFileSync(path.join(root, f), 'utf8');
-const html = ler('index.html'), js = ler('tw-celular.js'), css = ler('tw-celular.css'), mapa = ler('tw-mapa.js');
+const html = require('./index-montado.js')(), js = ler('tw-celular.js'), css = ler('tw-celular.css'), mapa = ler('tw-mapa.js');
 
 function carregar(){
   const sandbox = { window: {}, document: { readyState: 'loading', addEventListener(){} }, setInterval(){}, requestAnimationFrame(){} };
@@ -27,7 +27,7 @@ test('padrão em todos os aparelhos: o index liga sozinho, respeita a escolha gu
   assert.match(js, /function desligar\(\)\{\n    try\{ localStorage\.setItem\(CHAVE, '0'\); \}/, 'Visual clássico fica guardado');
   assert.match(bloco, /if\(on\)\{document\.write\('<link rel="stylesheet" href="\.\/tw-celular\.css\?v=\d+"><script src="\.\/tw-humor\.js\?v=\d+"><'\+'\/script><script (?:defer )?src="\.\/tw-bichos\.js\?v=\d+"><'\+'\/script><script src="\.\/tw-bairro\.js\?v=\d+"><'\+'\/script><script (?:defer )?src="\.\/tw-calendario\.js\?v=\d+"><'\+'\/script><script src="\.\/tw-celular\.js\?v=\d+">/);
   // o tw-lado.js (perfil do trio) carrega no site todo desde 17/11 (Center⭐Run), não mais só no visual novo
-  assert.match(html, /^<script src="\.\/tw-lado\.js\?v=\d+"><\/script>$/m, 'tw-lado carregado uma vez, no site todo');
+  assert.match(html, /^<script (?:defer )?src="\.\/tw-lado\.js\?v=\d+"><\/script>$/m, 'tw-lado carregado uma vez, no site todo (defer: só desenha na corrida e no laço da dupla, que conferem window.TW_LADO)');
   assert.ok(!/^<script src="\.\/tw-celular\.js/m.test(html), 'nunca carrega direto no HTML');
   assert.ok(html.indexOf("var k='brs48cr_celular'") < html.indexOf('window.TW_JOGOS_SEM_LOGIN = false;'), 'carrega antes do script principal (embrulha o hub a tempo)');
   const tx = bloco.match(/var TX=\{([^}]*)\}/)[1];

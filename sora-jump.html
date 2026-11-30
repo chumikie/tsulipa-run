@@ -18,9 +18,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="./tw-nitidez.js?v=9"></script>
 <script src="./tw-audio.js?v=2"></script>
-<script src="./tw-motion-lifecycle.js?v=3"></script>
+<script src="./tw-motion-lifecycle.js?v=4"></script>
 <script src="./tw-avatar-items.js?v=4"></script>
-<script src="./tw-avatar-hair.js?v=15"></script><script src="./tw-avatar-roupa.js?v=12"></script><script src="./tw-avatar-rosto.js?v=6"></script>
+<script src="./tw-avatar-hair.js?v=17"></script><script src="./tw-avatar-roupa.js?v=28"></script><script src="./tw-avatar-rosto.js?v=13"></script>
 <meta name="description" content="TsuLiPa⭐World: Corra no Center⭐Run!, pule no Sora⭐Jump!, cante no Karaoke⭐Time!, cuide do seu pet, gire o Star⭐Gacha! e monte cenas no Moon⭐Duo! Um jogo do TsuLiPa (BRS48).">
 <meta name="theme-color" content="#0b1b3a">
 <meta property="og:type" content="website">
@@ -72,7 +72,7 @@
   letter-spacing: 0.5px;
 }
 
-:root{--bg1:#c9ecfc;--bg2:#8fd0f5;--card:#fff;--ink:#12365e;--sub:#5b7fa6;--b1:#7b3ff0;--b2:#4169e1;--edge:#2c1a8f;--lime:#4e9a00;--chip:#eef6fd;--pink:#ff6fb5;
+:root{--bg1:#c9ecfc;--bg2:#8fd0f5;--card:#fff;--ink:#12365e;--sub:#4a6d93;--b1:#7b3ff0;--b2:#4169e1;--edge:#2c1a8f;--lime:#4e9a00;--chip:#eef6fd;--pink:#ff6fb5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0d2340;--bg2:#10315a;--card:#14294a;--ink:#e6f3ff;--sub:#8fb2d8;--chip:#1c3a63;--b1:#a678ff;--lime:#b6ff3b}}
 :root[data-theme="dark"]{--bg1:#0d2340;--bg2:#10315a;--card:#14294a;--ink:#e6f3ff;--sub:#8fb2d8;--chip:#1c3a63;--b1:#a678ff;--lime:#b6ff3b}
@@ -443,12 +443,12 @@ html,body{min-height:100%;}
     var t=new URLSearchParams(location.search).get('theme');
     if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
     var style=document.createElement('link');
-    style.rel='stylesheet';style.href='./sora-embed.css?v=10';
+    style.rel='stylesheet';style.href='./sora-embed.css?v=11';
     document.head.appendChild(style);
   }catch(e){/* standalone fallback */ }
 })();
 </script>
-<link rel="stylesheet" href="./tw-windows.css?v=3">
+<link rel="stylesheet" href="./tw-windows.css?v=4">
 <script>if(new URLSearchParams(location.search).get('lang')==='id'||localStorage.getItem('brs48cr_lang')==='id')document.write('<script src="./translations/id/preview-data.js"><'+'/script>');</script>
 </head>
 <body class="tw-game-sora">
@@ -537,6 +537,7 @@ function soraEnsureSupabaseClient(){
     }
     var script=document.createElement('script');
     script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.js';
+    script.integrity='sha384-4gGeyPSquYHrZEJmJCQzoCNHpg6DDGf2QladEfZjglbzKQ9rnJtLT7kDFMJS3LIN';script.crossOrigin='anonymous';
     script.onload=create;
     script.onerror=function(){reject(new Error('Não foi possível carregar o SDK Supabase.'));};
     document.head.appendChild(script);
@@ -698,34 +699,68 @@ var mel=[523,659,784,659,587,698,880,698,523,659,784,1046,988,784,659,784],bass=
 var P,obs,items,sp,score,fans,dist,frame=0,toast,toastT,rankI,shake,last,pw,shield,inv,held,sash,lastCard,lastS=0,dpw,pops=[],stars=0,lastUfo=0,finalExpr=0,nextX=0;
 var cc = document.getElementById('cel').getContext('2d');
 var charPose = '';
+/* ==== drawChar do site: cópia gerada por tools/sincronizar-drawchar.cjs a partir de centerrun.js. Não edite aqui. ==== */
+var CHAR_DRAW_RAMP_CACHE=new Map(),CHAR_DRAW_STATIC_ASSETS=null;
+function charDrawVerticalRamp(key,height,gradientHeight,top,bottom){
+ var ramp=CHAR_DRAW_RAMP_CACHE.get(key);if(ramp)return ramp;
+ var canvas=document.createElement('canvas');canvas.width=1;canvas.height=height;
+ var ctx=canvas.getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,gradientHeight);
+ gradient.addColorStop(0,top);gradient.addColorStop(1,bottom);ctx.fillStyle=gradient;ctx.fillRect(0,0,1,height);
+ ramp={canvas:canvas,top:top,bottom:bottom};
+ if(CHAR_DRAW_RAMP_CACHE.size>=64)CHAR_DRAW_RAMP_CACHE.delete(CHAR_DRAW_RAMP_CACHE.keys().next().value);
+ CHAR_DRAW_RAMP_CACHE.set(key,ramp);return ramp;
+}
+function charDrawStaticAssets(){
+ if(CHAR_DRAW_STATIC_ASSETS)return CHAR_DRAW_STATIC_ASSETS;
+ var horizontal=document.createElement('canvas');horizontal.width=20;horizontal.height=1;
+ var hx=horizontal.getContext('2d'),hg=hx.createLinearGradient(0,0,20,0);
+ hg.addColorStop(0,'rgba(255,255,255,.2)');hg.addColorStop(.32,'rgba(255,255,255,0)');hg.addColorStop(.6,'rgba(40,10,70,0)');hg.addColorStop(1,'rgba(40,10,70,.24)');
+ hx.fillStyle=hg;hx.fillRect(0,0,20,1);
+ var vertical=document.createElement('canvas');vertical.width=1;vertical.height=4;
+ var vx=vertical.getContext('2d'),vg=vx.createLinearGradient(0,0,0,4);
+ vg.addColorStop(0,'rgba(40,10,70,0)');vg.addColorStop(1,'rgba(40,10,70,.16)');vx.fillStyle=vg;vx.fillRect(0,0,1,4);
+ CHAR_DRAW_STATIC_ASSETS={clothHorizontal:horizontal,clothVertical:vertical,
+  koalaEar:charDrawVerticalRamp('accessory|koala-ear',12,12,'#94a3b8','#475569'),
+  technopop:charDrawVerticalRamp('outfit|technopop',12,12,'#f1f5f9','#94a3b8')};
+ return CHAR_DRAW_STATIC_ASSETS;
+}
 function drawChar(c,x,y,run,expr,isPartner){
   var corDaRoupa = c.outcol || '#ffffff';
   var PX=state==='play'?pw:state==='over'?dpw:null,OUT=(PX&&(PX.k==='fever'||PX.k==='ima'))?(PX.k==='fever'?['#ff6fa5','#ffc2dc']:['#b392f0','#dccdfa']):['#fff','#dfe6f5'],OF=state==='menu'?0:rankI>=11?5:rankI>=10?4:rankI>=9?3:rankI>=8?2:rankI>=7?1:0,up=run>0,sw=Math.sin(frame*.5)*2,b=c.back||'',f=c.front||'bagunca',d=c.det||'',hacc=c.hat||'',H=c.hair,A=accSel;
   if (PX && PX.k === 'alien') OF = 0;   // abdução tem prioridade sobre o visual de rank
     if (isPartner) { OF = 0; A = ''; }    // parceiros usam o próprio look, não o do jogador
-  var CRX = typeof TWAvatarRoupa !== 'undefined' && TWAvatarRoupa.cr ? TWAvatarRoupa.cr(c.out) : null, ALV = !!(PX && PX.k === 'alien');   // 22/11: looks do Center⭐Run! como roupa
+  // 22/11: look do Center⭐Run! vestido como roupa (cr_*): uniforme de rank, macacão espacial, Fever, Ímã ou Mega.
+  // Na corrida, o rank alcançado e a abdução continuam valendo por cima, como em qualquer roupa.
+  var CRX = typeof TWAvatarRoupa !== 'undefined' && TWAvatarRoupa.cr ? TWAvatarRoupa.cr(c.out) : null, ALV = !!(PX && PX.k === 'alien');
   if (CRX && !OF && !ALV) { if (CRX.of) OF = CRX.of; else if (CRX.alien) ALV = true; }
-  var sl=(b==='longo'||b==='chanel'||((b===''||b==='pixie')?false:(f==='reta'||f==='arcoiris')))?14:(b==='pixie'?5:(b===''&&(f==='reta'||f==='arcoiris'))?10:6);
+  // 17/11: correndo, o trio aparece DE PERFIL (tw-lado.js). Só o visual fixo do Tsu, da Lirika e do Pati, sem roupa de rank
+  // O "Você" também, com as cores de cabelo/pele/olhos/roupa, o corte (longo, rabo, marias, cacheado), o chapéu e o acessório.
+  // 22/11: de lado também com o uniforme de rank (OF 1–5), na abdução e com os looks do Center⭐Run! vestidos
+  if (state === 'play' && window.TW_LADO && TW_LADO.corre &&
+      (c === CH[0] || c === CH[1] || c === CH[2] || c === CH[3]) && (!TW_LADO.sabe || TW_LADO.sabe(c, A))) {   // o Você também: cortes longos, chapéu e acessório de lado; o que não tem versão de lado fica de frente
+    try { TW_LADO.corre(g, c, x, y, expr, frame, run === 0 ? .8 : run, OUT, A, {of:OF, alien:ALV, px:PX && (PX.k === 'fever' || PX.k === 'ima') ? PX.k : '', faixa:!!(sash && !isPartner && !ALV)}); return; } catch (e) {}   // no ar (run 0): passada aberta
+  }
+  var sl=(b==='longo'||b==='chanel'||b==='onduladof'||((b===''||b==='pixie'||b==='onduladom'||b==='onduladom2')?false:(f==='reta'||f==='arcoiris')))?(b==='onduladof'?9:14):(b==='onduladom'||b==='onduladom2'?7:(b==='pixie'?5:((b===''&&(f==='reta'||f==='arcoiris'))?10:6)));
   function E(cx,cy,rx,ry,r){g.beginPath();g.ellipse(cx,cy,rx,ry,r||0,0,7);g.fill()}
   function T(a){g.beginPath();g.moveTo(a[0],a[1]);for(var i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill()}
   var HD='#'+H.replace(/^#/,'').replace(/../g,function(cc){return ('0'+Math.max(0,parseInt(cc,16)-60).toString(16)).substr(-2)});
   g.fillStyle=HD;
   var hb=typeof TWAvatarRoupa!=='undefined'?TWAvatarRoupa.cabelo(g,H,HD,y,b,0):null;if(hb)g.fillStyle=hb;   // V3.1: costas do chanel/longo emendadas no topo
-  if(TWAvatarHair.back(g,c,x,y,b,E,T)){}
-  else if(hb)TWAvatarRoupa.costas(g,x,y,b);
-  else if(b==='chanel'){g.beginPath();g.moveTo(x+2,y+13);g.quadraticCurveTo(x-2,y+30,x+5,y+31);g.lineTo(x+25,y+31);g.quadraticCurveTo(x+32,y+30,x+28,y+13);g.fill()}
+  if(hb)TWAvatarRoupa.costas(g,x,y,b);
+  else if(b==='chanel'){g.beginPath();g.moveTo(x+2,y+13);g.quadraticCurveTo(x-1,y+22,x+4,y+25);g.lineTo(x+26,y+25);g.quadraticCurveTo(x+31,y+22,x+28,y+13);g.fill()}
   else if(b==='longo'){g.beginPath();g.moveTo(x+2,y+13);g.quadraticCurveTo(x-4,y+34,x+3,y+41);g.lineTo(x+27,y+41);g.quadraticCurveTo(x+34,y+34,x+28,y+13);g.fill()}
-  else if(b==='marias'){E(x-3,y+25,5,13,.15+sw*.03); E(x-1,y+29,3.5,10,.2+sw*.03); E(x+33,y+25,5,13,-.15-sw*.03); E(x+31,y+29,3.5,10,-.2-sw*.03)}
-  else if(b==='rabo'){E(x+29,y+20+sw,6,14,.3); E(x+31,y+24+sw,4,10,.4)}
+  else if(b==='marias'){E(x+1,y+8,4,4);E(x+29,y+8,4,4);E(x-2,y+18,4.6,10.5,.18+sw*.03);E(x-1.5,y+26,3.2,7,.25+sw*.03);E(x+32,y+18,4.6,10.5,-.18-sw*.03);E(x+31.5,y+26,3.2,7,-.25-sw*.03);g.fillStyle='#e0457b';E(x+.5,y+9.5,2.2,1.6,.5);E(x+29.5,y+9.5,2.2,1.6,-.5)}
+  else if(b==='rabo'){var rs=sw*.5;g.beginPath();g.moveTo(x+24,y+4);g.quadraticCurveTo(x+37,y+7+rs,x+33.5,y+20+rs);g.quadraticCurveTo(x+31.5,y+28+rs,x+27,y+33+rs);g.quadraticCurveTo(x+29.5,y+21+rs,x+24.5,y+12);g.closePath();g.fill();g.fillStyle='#e0457b';E(x+27,y+6,2.4,1.8,.7)}
     else if(b===''){g.beginPath();g.arc(x+15,y+12,13.2,Math.PI,0);g.lineTo(x+28.2,y+20);g.lineTo(x+25,y+22);g.lineTo(x+5,y+22);g.lineTo(x+1.8,y+20);g.closePath();g.fill()}   // Curto: reforço ao redor do cabelo
   else if(b==='pixie'){T([x+4,y+10,x+0,y+17,x+3,y+19,x+2,y+24,x+8,y+21,x+9,y+14]);T([x+26,y+10,x+30,y+17,x+27,y+19,x+28,y+24,x+22,y+21,x+21,y+14]);T([x+9,y+22,x+15,y+28,x+21,y+22])}   // Pixie: pontas repicadas  
+  else if(TWAvatarHair.back(g,c,x,y,b,E,T)){}
   else if(b==='cacheado'){[[15,3,8],[4,8,8],[26,8,8],[1.5,16,7.5],[28.5,16,7.5],[3.5,23,5.8],[26.5,23,5.8]].forEach(function(p){E(x+p[0],y+p[1]+6,p[2],p[2])})}   // cachos menores embaixo: não viram capa sobre os braços
   if(OF===3){g.fillStyle='#b01e3a';T([x+5,y+22,x-8+sw,y+42,x+9,y+40])}
   if(OF===5){g.fillStyle='rgba(255,252,235,.95)';E(x-4,y+27,5,13,-.5+sw*.04);E(x+34,y+27,5,13,.5-sw*.04);g.fillStyle='rgba(255,226,140,.8)';E(x-2,y+30,3,9,-.5+sw*.04);E(x+32,y+30,3,9,.5-sw*.04)}
-  g.fillStyle='#1c1c30';g.fillRect(x+9,y+36+(up?0:-2),5,8+(up?0:2));g.fillRect(x+17,y+36+(up?-2:0),5,8+(up?2:0));if(typeof TWAvatarRosto!=='undefined'&&TWAvatarRosto)TWAvatarRosto.pes(g,c,x,y);
+  g.fillStyle=(typeof c.legcol==='string'&&/^#[0-9a-f]{6}$/i.test(c.legcol))?c.legcol:'#1c1c30';g.fillRect(x+9,y+36+(up?0:-2),5,8+(up?0:2));g.fillRect(x+17,y+36+(up?-2:0),5,8+(up?2:0));if(typeof TWAvatarRosto!=='undefined'&&TWAvatarRosto)TWAvatarRosto.pes(g,c,x,y);
   var TWR=typeof TWAvatarRoupa!=='undefined'?TWAvatarRoupa:null,twRoupa=(OF>0||ALV)?'-':(c.out||'');   // folha E: saia ou bermuda, ombro e luz contínua
   if(!(TWR&&TWR.baixo(g,c,x,y,twRoupa))){g.fillStyle=OUT[1];g.fillRect(x+7,y+32,16,6);}
-
+  
   var AL = ALV;
   var roupa = AL ? 'espacial' : (OF > 0 ? '' : (c.out || ''));
 
@@ -750,7 +785,7 @@ function drawChar(c,x,y,run,expr,isPartner){
 }else if(roupa==='zipper'){
     // Shortinhos brancos bufantes por baixo
     g.fillStyle='#fff'; g.fillRect(x+6, y+31, 18, 7);
-
+    
     // Saia aberta na frente (duas abas laterais) — por baixo do top (V2.1.3)
     g.fillStyle=corDaRoupa;
     if(!(typeof TWAvatarRosto!=='undefined'&&TWAvatarRosto.baixoEspecial(g,c,x,y,'zipper',corDaRoupa,T))){   // bermuda escolhida troca as abas da saia
@@ -758,20 +793,20 @@ function drawChar(c,x,y,run,expr,isPartner){
     T([x+26, y+30, x+18, y+30, x+28, y+42]); // Aba caindo para a direita
     if(typeof TWAvatarRoupa!=='undefined')TWAvatarRoupa.parte(g,x,y,'zipper-saia');
     }
-
+    
     // Top branco
     g.fillStyle='#fff'; g.fillRect(x+5, y+22, 20, 10);
-
+    
     // Mangas bufantes (com a cor escolhida pelo jogador)
     g.fillStyle=corDaRoupa; E(x+3, y+24, 3, 4); E(x+27, y+24, 3, 4);
-
+    
     // Cadarço do corset (Laces) preto no peito
     g.strokeStyle='#222'; g.lineWidth=1;
     g.beginPath(); 
     g.moveTo(x+12, y+23); g.lineTo(x+18, y+26); g.moveTo(x+18, y+23); g.lineTo(x+12, y+26); // X de cima
     g.moveTo(x+12, y+27); g.lineTo(x+18, y+30); g.moveTo(x+18, y+27); g.lineTo(x+12, y+30); // X de baixo
     g.stroke();
-
+    
     // Cintura alta / Cinto
     g.fillStyle=corDaRoupa;
     g.fillRect(x+5, y+29, 20, 3); if(typeof TWAvatarRoupa!=='undefined')TWAvatarRoupa.parte(g,x,y,'zipper-tronco');
@@ -813,13 +848,14 @@ function drawChar(c,x,y,run,expr,isPartner){
      }else if(roupa==='espacial'){
     var AC1=c.img||H;   // Tsu roxo, Lirika verde, Pati azul, Você = cor do cabelo
     var AC2='#'+AC1.replace(/^#/,'').replace(/../g,function(cc){return ('0'+Math.max(0,parseInt(cc,16)-70).toString(16)).substr(-2)});
-    g.fillStyle='#e8f0ff'; g.fillRect(x+4,y+22,22,12);                        // macacão
+    g.fillStyle='#e8f0ff'; g.fillRect(x+4,y+22,22,12);                       // macacão
     g.fillStyle=AC2; g.fillRect(x+4,y+22,3,12); g.fillRect(x+23,y+22,3,12); // laterais (tom escuro)
-    g.fillStyle=AC1; g.fillRect(x+9,y+21,12,2);                             // gola
-    g.fillRect(x+7,y+30,16,2);                                              // cinto
-    g.fillRect(x+12,y+24,6,4);                                              // painel
+    g.fillStyle=AC1; g.fillRect(x+9,y+21,12,2);                              // gola
+    g.fillRect(x+7,y+30,16,2);                                               // cinto
+    g.fillRect(x+12,y+24,6,4);                                               // painel
     g.fillStyle='#fff'; g.fillRect(x+14,y+25,2,2);
-  }else if(CRX&&CRX.fx&&TWR&&TWR.crLook(g,c,x,y,CRX.fx,E,T)){   // 22/11: Fever, Ímã e Mega do Center⭐Run!
+  }else if(CRX&&CRX.fx&&TWR&&TWR.crLook(g,c,x,y,CRX.fx,E,T)){
+    // 22/11: Fever, Ímã e Mega do Center⭐Run! (tw-avatar-roupa.js)
   }else if(perfRoupaLoja(roupa, c, x, y, corDaRoupa, E, T)){
     // V2.1.3: roupa da lojinha (desenhada no módulo do perfil)
   }else{
@@ -832,7 +868,7 @@ function drawChar(c,x,y,run,expr,isPartner){
   // Efeitos de Fever/Ímã e Pele
   if(PX&&(PX.k==='fever'||PX.k==='ima')){g.fillStyle=PX.k==='fever'?'#ffe14d':'#fff';g.fillRect(x+9,y+27,3,3);g.fillRect(x+10,y+26,1,5);g.fillRect(x+8,y+28,5,1)}
   g.fillStyle=c.skin;
-  if(!charPose){ g.fillRect(x+1,y+24,4,9);g.fillRect(x+25,y+24,4,9); }   // com pose, os braços vêm depois das roupas (V2.1.2)
+  if(!charPose){ g.fillRect(x+1,y+24,4,7);g.fillRect(x+25,y+24,4,7);E(x+3,y+31,2,2);E(x+27,y+31,2,2); }   // com pose, os braços vêm depois das roupas (V2.1.2)
   if(!charPose&&TWR){TWR.bracos(g,x,y);g.fillStyle=c.skin;}   // V3.1: luz contínua na pele
 
   // Mangas bufantes por cima dos braços
@@ -848,13 +884,14 @@ function drawChar(c,x,y,run,expr,isPartner){
   if(OF===3){g.fillStyle=PX?OUT[0]:'#1b2a5e';g.fillRect(x+4,y+22,22,12);g.fillStyle='#fff';T([x+12,y+22,x+18,y+22,x+15,y+28]);g.fillStyle='#ffd23f';g.fillRect(x+2,y+22,7,3);g.fillRect(x+21,y+22,7,3);E(x+15,y+30,1,1);E(x+11,y+31,1,1);E(x+19,y+31,1,1);g.fillStyle=PX?OUT[1]:'#1b2a5e';g.fillRect(x+7,y+32,16,6);g.fillStyle='#ffd23f';g.fillRect(x+7,y+37,16,1.4)}
   if(OF===4){g.fillStyle=PX?OUT[1]:'#1a1426';T([x+6,y+31,x+24,y+31,x+28,y+39,x+2,y+39]);g.fillStyle=PX?OUT[0]:'#1a1426';g.fillRect(x+5,y+22,20,10);g.fillStyle='#ffd23f';g.fillRect(x+2,y+38,26,1.6);g.fillRect(x+13,y+22,4,10);g.fillStyle='#fff';T([x+12,y+22,x+18,y+22,x+15,y+27]);g.fillStyle='#ff3d5e';E(x+15,y+29,1.8,1.8);g.fillStyle='#ffd23f';g.fillRect(x+4,y+22,5,2);g.fillRect(x+21,y+22,5,2)}
   if(OF===5){g.fillStyle=PX?OUT[0]:'#fffdf2';T([x+4,y+22,x+26,y+22,x+30,y+42,x,y+42]);g.fillStyle='#ffd23f';g.fillRect(x+13,y+22,4,20);g.fillRect(x,y+40,30,2);g.fillStyle='rgba(255,226,140,'+(.5+.4*Math.sin(frame*.2))+')';g.fillRect(x+7,y+29,2,2);g.fillRect(x+22,y+34,2,2);g.fillRect(x+10,y+38,2,2)}
-
+  
   if(!(TWR&&TWR.luzPropria(twRoupa))) roupaSombra(x, y);   // V2.1.3: luz e sombra nas roupas (igual ao degradê do cabelo)
   if(sash&&state!=='menu'&&!isPartner&&!(PX&&PX.k==='alien')){g.strokeStyle='#ff4f9a';g.lineWidth=4;g.beginPath();g.moveTo(x+5,y+22);g.lineTo(x+24,y+34);g.stroke()}
   if(charPose){ g.fillStyle=c.skin; petPoseArms(c, x, y); } if(TWR)TWR.ombro(g,c,x,y,twRoupa,charPose);   // pose da Foto 2.0 por cima da roupa e da faixa
   g.fillStyle=c.skin;g.fillRect(x+12,y+18,6,6);g.save();g.translate(0,-4);
-
-  if(d==='coelho'){[[9.5,-.2],[20.5,.2]].forEach(function(p){g.save();g.translate(x+p[0],y-3);g.rotate(p[1]);g.fillStyle='#fff';g.beginPath();g.ellipse(0,-5,3.4,9,0,0,7);g.fill();g.fillStyle='rgba(255,150,190,.9)';g.beginPath();g.ellipse(0,-4,1.6,6.5,0,0,7);g.fill();g.restore();});}
+  
+  // As orelhas ficam por trás do cabelo; a base é mais baixa para não cobrir a franja.
+  if(d==='coelho'){[[9.5,-.2],[20.5,.2]].forEach(function(p){g.save();g.translate(x+p[0],y+1);g.rotate(p[1]);g.fillStyle='#fff';g.beginPath();g.ellipse(0,-5,3.4,9,0,0,7);g.fill();g.fillStyle='rgba(255,150,190,.9)';g.beginPath();g.ellipse(0,-4,1.6,6.5,0,0,7);g.fill();g.restore();});}
   if(d==='gato'){g.fillStyle=H;T([x+3,y+9,x+6,y-4,x+13,y+4]);T([x+27,y+9,x+24,y-4,x+17,y+4]);g.fillStyle='rgba(255,150,190,.8)';T([x+6,y+6,x+7,y,x+10,y+4]);T([x+24,y+6,x+23,y,x+20,y+4])}
   if(d==='chifres'){g.fillStyle='#7a1f2b';T([x+4,y+8,x+1,y-6,x+10,y+3]);T([x+26,y+8,x+29,y-6,x+20,y+3])}
   if(d==='coques'){g.fillStyle=H;E(x+4,y+3,6,6);E(x+26,y+3,6,6);g.fillStyle='#2a5bd7';g.fillRect(x+1,y+6,7,3);g.fillRect(x+22,y+6,7,3)}
@@ -862,19 +899,16 @@ function drawChar(c,x,y,run,expr,isPartner){
   if(TWR){TWR.rosto(g,x,y);g.fillStyle=c.skin;}
   if(d==='elfo'){if(typeof TWAvatarRosto!=='undefined')TWAvatarRosto.elfo(g,c,x,y);else{T([x+4,y+17,x-3,y+10,x+5,y+21]);T([x+26,y+17,x+33,y+10,x+25,y+21])}}
   if(d==='olheiras'){g.fillStyle='rgba(130,70,90,0.3)'; g.beginPath(); g.ellipse(x+11.5, y+22.5, 3, 1.2, 0, 0, 7); g.ellipse(x+19.5, y+22.5, 3, 1.2, 0, 0, 7); g.fill();}
-
+  
   if(hacc==='bandaid'){g.fillStyle='#d97706'; g.fillRect(x+6, y+21, 7, 4); g.fillStyle='#fcd34d'; g.fillRect(x+6.5, y+21.5, 6, 3); g.fillStyle='#fff'; g.fillRect(x+8, y+22, 3, 2);}
 
   var hg=g.createLinearGradient(0,y+5,0,y+24);hg.addColorStop(0,H);hg.addColorStop(1,HD);g.fillStyle=hg;
   if(hb){hg=TWR.cabelo(g,H,HD,y,b,1);g.fillStyle=hg;}
-  if(TWAvatarHair.isWavy(b)){
-    TWAvatarHair.top(g,x,y,b);
-  }else{
-    g.beginPath();g.arc(x+15,y+12,12,Math.PI,0);g.fill();
-    g.fillRect(x+3,y+11.5,4,sl+0.5);g.fillRect(x+23,y+11.5,4,sl+0.5); // +0.5 elimina qualquer fresta entre o topo e as costeletas
-    if(b===''||b==='pixie'){   // pontas arredondadas nas laterais
-      g.fillStyle=hg; E(x+5,y+12+sl,2,2.2); E(x+25,y+12+sl,2,2.2);
-    }
+  if(TWAvatarHair.isWavy(b))TWAvatarHair.top(g,x,y,b);else{g.beginPath();g.arc(x+15,y+12,12,Math.PI,0);g.fill();}
+  g.fillRect(x+3,y+11.5,4,sl+0.5);g.fillRect(x+23,y+11.5,4,sl+0.5); // +0.5 elimina qualquer fresta entre o topo e as costeletas
+  
+  if(b===''||b==='pixie'){   // pontas arredondadas nas laterais
+    g.fillStyle=hg; E(x+5,y+12+sl,2,2.2); E(x+25,y+12+sl,2,2.2);
   }
 
   g.save();   // franjas ficam dentro do contorno redondo da cabeça (sem cantos quadrados); a espetada pode passar para fora
@@ -882,19 +916,18 @@ function drawChar(c,x,y,run,expr,isPartner){
 
   for(var fp=TWR&&TWR.sombraFranja(g,x,y,f,sl,TWAvatarHair.isWavy(b))?0:1;fp<2;fp++){   // V3.1: 1ª passada só gera a sombra na pele; a 2ª desenha a franja inteira, sem recorte
   g.fillStyle=hg;
-  if(!TWAvatarHair.fringe(g,x,y,b,f,T)){
-    if(f==='bagunca'){if(TWR)TWR.bagunca(g,x,y);else T([x+3,y+11,x+8,y+19,x+11,y+10,x+16,y+17,x+20,y+9,x+24,y+16,x+27,y+10,x+27,y+9,x+3,y+9]);}
-    else if(f==='reta')g.fillRect(x+3,y+8,24,6);
-    else if(f==='lateral')T([x+3,y+12,x+7,y+8,x+27,y+8,x+27,y+19,x+17,y+11]);
-    else if(f==='espetada')T([x+3,y+10,x+3,y+5,x+7,y-5,x+11,y+3,x+15,y-8,x+19,y+3,x+24,y-5,x+27,y+5,x+27,y+10]);
-    else if(f==='arcoiris'&&typeof TWAvatarRosto!=='undefined')TWAvatarRosto.arcoiris(g,x,y);
-    else if(f==='arcoiris'){
-      g.fillRect(x+3,y+6,24,8);
-      var cols = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7'];
-      for(var idx=0; idx<6; idx++){
-        g.fillStyle=cols[idx];
-        g.fillRect(x+4 + (idx*3.6), y+6, 3.8, 9 + (idx%3===1?1:0));
-      }
+  if(TWAvatarHair.fringe(g,x,y,b,f,T)){}
+  else if(f==='bagunca'){if(TWR)TWR.bagunca(g,x,y);else T([x+3,y+11,x+8,y+19,x+11,y+10,x+16,y+17,x+20,y+9,x+24,y+16,x+27,y+10,x+27,y+9,x+3,y+9]);}
+  else if(f==='reta')g.fillRect(x+3,y+8,24,6);
+  else if(f==='lateral')T([x+3,y+12,x+7,y+8,x+27,y+8,x+27,y+19,x+17,y+11]);
+  else if(f==='espetada')T([x+3,y+10,x+3,y+5,x+7,y-5,x+11,y+3,x+15,y-8,x+19,y+3,x+24,y-5,x+27,y+5,x+27,y+10]);
+  else if(f==='arcoiris'&&typeof TWAvatarRosto!=='undefined')TWAvatarRosto.arcoiris(g,x,y);
+  else if(f==='arcoiris'){
+    g.fillRect(x+3,y+6,24,8);
+    var cols = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7'];
+    for(var idx=0; idx<6; idx++){
+      g.fillStyle=cols[idx];
+      g.fillRect(x+4 + (idx*3.6), y+6, 3.8, 9 + (idx%3===1?1:0));
     }
   }
   if(fp===0)g.restore();
@@ -902,18 +935,20 @@ function drawChar(c,x,y,run,expr,isPartner){
 
   g.restore();
   TWAvatarHair.bicolor(g,c,x,y,b);
-
+  
   if(c.streak)TWAvatarHair.mecha(g,c,x,y,f);
+
   if(d==='tulipa') TWAvatarItems.tulipa(g,c,x,y);
 
  // Brilho (iluminação) do cabelo em TODOS os personagens e cortes de cabelo!
   g.fillStyle='rgba(255,255,255,.22)'; g.beginPath(); g.ellipse(x+10,y+4.2,4.2,1.3,-0.35,0,7); g.fill();
-
+  
   if(hacc==='boina'){   // boina assentada e inclinada, com sombra embaixo, brilho e o cabinho
     g.fillStyle='#b81f3a';g.beginPath();g.ellipse(x+15.6,y+5,12,2.6,-.12,0,7);g.fill();
     g.fillStyle='#e02a4a';g.beginPath();g.ellipse(x+16.2,y+3.2,12.8,4.9,-.16,0,7);g.fill();
     g.fillStyle='rgba(255,255,255,.26)';g.beginPath();g.ellipse(x+11.8,y+1.4,4.2,1.2,-.22,0,7);g.fill();
     g.fillStyle='#2a1a1a';g.beginPath();g.ellipse(x+16.2,y-1.9,1.1,1.7,.15,0,7);g.fill();}
+  if(hacc==='palha') TWAvatarItems.palha(g,x,y);
   if(hacc==='presilhas'){g.strokeStyle='#ff3d5e';g.lineWidth=1.5;g.beginPath();g.moveTo(x+7,y+7);g.lineTo(x+11,y+11);g.moveTo(x+11,y+7);g.lineTo(x+7,y+11);g.stroke();g.strokeStyle='#4dd8ff';g.beginPath();g.moveTo(x+9,y+5);g.lineTo(x+13,y+9);g.moveTo(x+13,y+5);g.lineTo(x+9,y+9);g.stroke();}
   if(hacc==='fones'){g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.arc(x+15,y+12,14,Math.PI,0);g.stroke();g.fillStyle='#e02a4a';E(x+1,y+15,3,5);E(x+29,y+15,3,5);}
 
@@ -923,17 +958,14 @@ if(hacc==='coala'){
     g.beginPath(); g.arc(x+15, y+10, 11, Math.PI, 0); g.stroke();
 
     // 2. Degradê de sombreamento das orelhas (claro em cima, escuro embaixo)
-    var earG = g.createLinearGradient(0, y-4, 0, y+8);
-    earG.addColorStop(0, '#94a3b8'); 
-    earG.addColorStop(1, '#475569');
+    var earRamp=charDrawStaticAssets().koalaEar;
 
-    // 3. Orelha Esquerda
-    g.fillStyle = earG; g.beginPath(); g.arc(x+5, y+2, 6, 0, 7); g.fill();
+    // 3. Orelhas: o degradê comum é desenhado uma vez em uma faixa reutilizável.
+    g.save();g.beginPath();g.arc(x+5,y+2,6,0,7);g.arc(x+25,y+2,6,0,7);g.clip();g.drawImage(earRamp.canvas,x-1,y-4,32,12);g.restore();
     g.fillStyle = '#fbcfe8'; g.beginPath(); g.arc(x+5, y+2, 3, 0, 7); g.fill(); // Interior rosa
     g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.arc(x+4, y+0.5, 1.5, 0, 7); g.fill(); // Brilho
 
-    // 4. Orelha Direita
-    g.fillStyle = earG; g.beginPath(); g.arc(x+25, y+2, 6, 0, 7); g.fill();
+    // 4. Interior rosa da orelha direita.
     g.fillStyle = '#fbcfe8'; g.beginPath(); g.arc(x+25, y+2, 3, 0, 7); g.fill();
     g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.arc(x+24, y+0.5, 1.5, 0, 7); g.fill();
 
@@ -945,12 +977,9 @@ if(hacc==='coala'){
     g.fill();
     g.fillStyle='#0284c7'; g.beginPath(); g.arc(x+15, y-1, 1.8, 0, 7); g.fill(); // Nó central
   }
-
-  if(hacc==='palha') TWAvatarItems.palha(g,x,y);
+	
   if(hacc==='capitao') TWAvatarItems.capitao(g,x,y);
   if(typeof TWAvatarRosto!=='undefined'&&TWAvatarRosto.enfeite)TWAvatarRosto.enfeite(g,c,x,y,hacc);   // Arco estelar
-  if(A==='estrela') TWAvatarItems.estrela(g,x,y);
-
   if(typeof TWAvatarRosto!=='undefined'&&TWAvatarRosto.rosto(g,c,x,y,expr)){   // olhos, boca e piscadinha novos (tw-avatar-rosto.js)
   } else if(expr===1){
     g.strokeStyle='#223'; g.lineWidth=1.5; g.beginPath();
@@ -981,8 +1010,9 @@ if(hacc==='coala'){
     g.fillStyle='#223'; g.fillRect(x+14,y+24,3,1);
   }
 
-  function bochechaPadrao(){g.fillStyle='rgba(255,111,181,.5)';g.fillRect(x+7,y+22,4,2);g.fillRect(x+21,y+22,4,2);}
+  function bochechaPadrao(){g.fillStyle='rgba(255,111,181,.32)';E(x+9,y+23,2.6,1.5);E(x+23,y+23,2.6,1.5);g.fillStyle='rgba(255,180,205,.22)';E(x+8.5,y+22.6,1.4,.6);E(x+22.5,y+22.6,1.4,.6);}
   if(typeof TWAvatarRosto!=='undefined'){TWAvatarRosto.sobrancelha(g,c,x,y,expr);TWAvatarRosto.bochecha(g,c,x,y,bochechaPadrao);}else bochechaPadrao();   // bochecha à escolha (tw-avatar-rosto.js)
+
   if(d==='torrada') TWAvatarItems.torrada(g,x,y);
 
 	if(c.gl){
@@ -994,8 +1024,9 @@ if(hacc==='coala'){
   }
   g.moveTo(x+14,y+19); g.lineTo(x+17,y+19); g.stroke();
 }
-
+	
   if(A==='laco'){g.fillStyle='#2a5bd7';T([x+5,y+3,x+1,y-1,x+1,y+7]);T([x+5,y+3,x+11,y-1,x+11,y+7]);g.fillStyle='#173a9a';E(x+5,y+3,2,2)}
+  if(A==='estrela') TWAvatarItems.estrela(g,x,y);
   function FL(cx,cy,r,pc,cc){g.fillStyle=pc;for(var k=0;k<5;k++){var a=k*1.2566-1.57;E(cx+Math.cos(a)*r,cy+Math.sin(a)*r,r*.8,r*.8)}g.fillStyle=cc;E(cx,cy,r*.55,r*.55)}
   if(A==='mic'){g.strokeStyle='#222';g.lineWidth=1.2;g.beginPath();g.moveTo(x+4,y+11);g.quadraticCurveTo(x+1,y+16,x+4,y+20);g.lineTo(x+6,y+25);g.lineTo(x+12,y+26);g.stroke();g.fillStyle='#ff4f9a';E(x+13,y+26,2.2,2.2)}
   if(A==='hibisco')FL(x+6,y+3,3.2,'#ff3d5e','#ffd23f');
@@ -1004,7 +1035,7 @@ if(hacc==='coala'){
     var isGold = (A === 'tiaraO');
     var cBase = isGold ? '#ffd23f' : '#e2e8f0';
     var cDark = isGold ? '#b45309' : '#94a3b8';
-
+    
     // Base da coroa mais delicada e fina
     g.fillStyle = cBase;
     g.fillRect(x+7, y+4, 16, 2);
@@ -1058,6 +1089,7 @@ if(hacc==='coala'){
   if(charPose || perfAntena) perfPoseFrente(c, x, y);   // V2.1.3: mãos, microfone e anteninhas por cima do rosto
   g.restore();
 }
+/* ==== fim da cópia do drawChar do site ==== */
 function drawPet(ctx, type, x, y, sc, tFrame, ex){   // ex (opcional): expressão do Backstage⭐Pet!
   ctx.save();
   ctx.translate(x, y + Math.sin(tFrame * 0.08) * 3.5);
@@ -1872,6 +1904,10 @@ var soraFlashAlpha = 0;
 var soraPet = null;
 var soraDir = 0;
 var soraKeyL = false, soraKeyR = false, soraTouchDir = 0;
+var soraPointers = new Map();
+function soraTouchUpdate(){ soraTouchDir = 0; soraPointers.forEach(function(dir){ soraTouchDir = dir; }); }
+function soraTouchRelease(id){ soraPointers.delete(id); soraTouchUpdate(); }
+function soraTouchReset(){ soraPointers.clear(); soraTouchDir = 0; }
 var soraTiltOn = false, soraTiltGamma = 0;
 try{
   var sLb = JSON.parse(window.__TW_TEST_STORAGE.getItem(SORA_LB_KEY) || '[]');
@@ -3731,6 +3767,12 @@ function soraDraw(){
       var by = SH - bh + bOff;
       x.fillStyle = b % 2 ? '#1e1b4b' : '#31105f';
       x.fillRect(b * 54 - 6, by, 48, bh + 120);
+        // O prédio tem cobertura, beiral e uma face lateral; a colisão não usa esta arte.
+        x.save();
+        x.fillStyle='rgba(45,35,76,.18)';x.fillRect(b*54+32,by+4,10,bh+116);
+        x.fillStyle='rgba(255,255,255,.25)';x.fillRect(b*54-8,by-3,52,4);
+        x.fillStyle='rgba(43,35,70,.22)';x.fillRect(b*54+5,by-10,17,7);
+        x.restore();
       x.fillStyle = 'rgba(255,225,130,.35)';
       for(var wy = by + 12; wy < SH; wy += 18){
         x.fillRect(b * 54 + 6, wy, 8, 8);
@@ -3856,7 +3898,9 @@ function soraDraw(){
       x.shadowColor = '#c084fc'; x.shadowBlur = 7;
       x.fillStyle = '#7e22ce';
       x.beginPath(); x.ellipse(pl.x + pl.w/2, pl.y + 9, pl.w/2 - 1, 5.5, 0, 0, Math.PI*2); x.fill();
-      x.shadowBlur = 0; x.fillStyle = '#d8b4fe';
+      x.shadowBlur = 0; // Anel de sustentação e junção do casco, sem tocar na linha de colisão.
+      x.fillStyle='#aa7ee3';x.beginPath();x.ellipse(pl.x+pl.w/2,pl.y+8,Math.max(0,pl.w/2-3),3.2,0,0,Math.PI*2);x.fill();
+      x.fillStyle = '#d8b4fe';
       x.beginPath(); x.ellipse(pl.x + pl.w/2, pl.y + 6, pl.w/4 + 3, 5, 0, Math.PI, 0); x.fill();
       x.fillStyle = '#b8f3d7';
       x.beginPath(); x.ellipse(pl.x + pl.w/2, pl.y + 6, pl.w/4, 4, 0, Math.PI, 0); x.fill();
@@ -3866,6 +3910,7 @@ function soraDraw(){
       // Caixa de som quebrável: corpo escuro, aro coral, alto-falante e rachadura evidente.
       x.save();
       x.fillStyle = '#312e46'; x.fillRect(pl.x, pl.y, pl.w, 14);
+      x.fillStyle='#493d62';x.beginPath();x.moveTo(pl.x+2,pl.y+3);x.lineTo(pl.x+6,pl.y+6);x.lineTo(pl.x+6,pl.y+12);x.lineTo(pl.x+2,pl.y+12);x.closePath();x.fill();
       x.fillStyle = '#fda4af'; x.fillRect(pl.x + 3, pl.y + 2, pl.w - 6, 2);
       x.strokeStyle = '#fb7185'; x.lineWidth = 1.5; x.strokeRect(pl.x + 1, pl.y + 1, pl.w - 2, 12);
       x.fillStyle = '#a78bfa'; x.beginPath(); x.arc(pl.x + pl.w - 15, pl.y + 7, 4.5, 0, Math.PI*2); x.fill();
@@ -3934,6 +3979,12 @@ function soraDraw(){
       x.shadowColor = '#fb7185'; x.shadowBlur = 5;
       x.strokeStyle = 'rgba(255,255,255,.65)'; x.lineWidth = 1;
       x.strokeRect(pl.x + 2, pl.y + 2, pl.w - 4, 10);
+    }
+    // Linha de apoio na coordenada real do pouso; não altera a colisão.
+    if(!pl.used){
+      x.shadowBlur=0;x.globalAlpha=1;x.lineCap='round';x.lineWidth=1.2;
+      x.strokeStyle=pl.k==='nuvem'?'rgba(137,93,162,.58)':pl.k==='caixa'?'#fecdd3':'rgba(89,61,129,.65)';
+      x.beginPath();x.moveTo(pl.x+4,pl.y);x.lineTo(pl.x+pl.w-4,pl.y);x.stroke();
     }
     x.restore();
   });
@@ -4136,7 +4187,15 @@ function soraDraw(){
       x.restore();
     }
     var expr = soraP.slipping ? 1 : (soraP.vy < -6 ? 2 : 0);
+    x.save();
+    // Impulso alonga; aproximação do topo recupera a forma; descida contrai levemente.
+    // Só o desenho é transformado, a partir do ponto dos pés.
+    var reduzSalto=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var alongamento = reduzSalto?1:1+Math.max(-.035,Math.min(.065,-soraP.vy*.004));
+    x.translate(soraP.x+15,soraP.y+44);x.scale(1/alongamento,alongamento);
+    x.translate(-soraP.x-15,-soraP.y-44);
     drawChar(soraGetActiveCharacter(), soraP.x, soraP.y, soraP.vy < 0 ? 1 : 0, expr);
+    x.restore();
     // Escudo bolha perolado: envolve a silhueta inteira sem esconder o rosto ou a roupa.
     if(soraP.shield){
       x.save();
@@ -4632,32 +4691,34 @@ function soraSetupUI(){
   soraCv.setAttribute('aria-label', 'Sora Jump: toque no lado esquerdo ou direito para mover a personagem');
   soraCv.setAttribute('role', 'img');
 
-  // Toque nas metades esquerda / direita da tela (funciona sempre!)
+  // Cada dedo mantém sua direção; soltar outro dedo não cancela o controle ativo.
+  function soraPointerDirection(e){
+    var r = soraCv.getBoundingClientRect();
+    return (e.clientX - r.left) / Math.max(1, r.width) < 0.5 ? -1 : 1;
+  }
   soraCv.addEventListener('pointerdown', function(e){
     if(!soraOpen || soraState !== 'play') return;
     e.preventDefault();
     try { soraCv.setPointerCapture(e.pointerId); } catch(_) {}
-    var r = soraCv.getBoundingClientRect();
-    var lx = (e.clientX - r.left) / Math.max(1, r.width);
-    soraTouchDir = lx < 0.5 ? -1 : 1;
+    soraPointers.set(e.pointerId, soraPointerDirection(e)); soraTouchUpdate();
   });
   soraCv.addEventListener('pointermove', function(e){
-    if(soraTouchDir === 0 || !soraOpen || soraState !== 'play') return;
+    if(!soraPointers.has(e.pointerId) || !soraOpen || soraState !== 'play') return;
     e.preventDefault();
-    var r = soraCv.getBoundingClientRect();
-    var lx = (e.clientX - r.left) / Math.max(1, r.width);
-    soraTouchDir = lx < 0.5 ? -1 : 1;
+    soraPointers.set(e.pointerId, soraPointerDirection(e)); soraTouchUpdate();
   });
-  ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(function(ev){
-    soraCv.addEventListener(ev, function(){ soraTouchDir = 0; });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){
+    soraCv.addEventListener(ev, function(e){ soraTouchRelease(e.pointerId); });
   });
-  // Se uma chamada, troca de app ou gesto do sistema interromper a partida, não deixa o controle preso.
-  window.addEventListener('pointerup', function(){ soraTouchDir = 0; });
-  window.addEventListener('pointercancel', function(){ soraTouchDir = 0; });
-  window.addEventListener('blur', function(){ soraTouchDir = 0; soraKeyL = false; soraKeyR = false; });
+  soraCv.addEventListener('pointerleave', function(e){
+    if(!soraCv.hasPointerCapture(e.pointerId)) soraTouchRelease(e.pointerId);
+  });
+  window.addEventListener('pointerup', function(e){ soraTouchRelease(e.pointerId); });
+  window.addEventListener('pointercancel', function(e){ soraTouchRelease(e.pointerId); });
+  window.addEventListener('blur', function(){ soraTouchReset(); soraKeyL = false; soraKeyR = false; });
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){
-      soraTouchDir=0;soraKeyL=false;soraKeyR=false;soraMusicStop();soraPararLoop();
+      soraTouchReset(); soraKeyL=false;soraKeyR=false;soraMusicStop();soraPararLoop();
     }else{
       soraAgendarLoop();
       if(soraOpen&&soraState==='play'&&soraSoundOn&&!muted)soraMusicStart();
@@ -4669,7 +4730,7 @@ function soraSetupUI(){
     soraHostVisible=e.data.visible===true;
     if(soraCanvasMotionGate)soraCanvasMotionGate.refresh();
     if(!soraHostVisible){
-      soraTouchDir=0;soraKeyL=false;soraKeyR=false;soraMusicStop();soraPararLoop();
+      soraTouchReset(); soraKeyL=false;soraKeyR=false;soraMusicStop();soraPararLoop();
     }else{
       soraAgendarLoop();
       if(soraOpen&&soraState==='play'&&soraSoundOn&&!muted)soraMusicStart();
@@ -4818,7 +4879,7 @@ function soraBindTestProfileTools(){
   }
 }
 soraSetupUI();
-var soraCanvasMotionGate=window.TWMotionLifecycle&&soraCv?TWMotionLifecycle.watchLoop(soraCv,function(){var ov=$('soraOv');return !!(soraOpen&&soraHostVisible&&ov&&!ov.hidden);},function(){soraCanvasVisible=true;soraAgendarLoop();if(soraState==='play'&&soraSoundOn&&!muted)soraMusicStart();},function(){soraCanvasVisible=false;soraTouchDir=0;soraKeyL=false;soraKeyR=false;soraPararLoop();soraMusicStop();}):null;
+var soraCanvasMotionGate=window.TWMotionLifecycle&&soraCv?TWMotionLifecycle.watchLoop(soraCv,function(){var ov=$('soraOv');return !!(soraOpen&&soraHostVisible&&ov&&!ov.hidden);},function(){soraCanvasVisible=true;soraAgendarLoop();if(soraState==='play'&&soraSoundOn&&!muted)soraMusicStart();},function(){soraCanvasVisible=false;soraTouchReset(); soraKeyL=false;soraKeyR=false;soraPararLoop();soraMusicStop();}):null;
 function soraReturnToMenu(){
   if(soraState === 'play' && !soraTreinoPouso) soraOnlineAbortRun();
   soraMusicStop(); soraReset(); soraState = 'menu';
@@ -4876,7 +4937,7 @@ function soraOpenUIReady(){
 }
 // A background-cached iframe must resume RAF/audio on pageshow.
 function soraSuspendForNavigation(){
- soraMusicStop();soraTouchDir=0;soraKeyL=false;soraKeyR=false;soraPararLoop();
+ soraMusicStop();soraTouchReset(); soraKeyL=false;soraKeyR=false;soraPararLoop();
 }
 window.addEventListener('pagehide',soraSuspendForNavigation);
 window.addEventListener('pageshow',function(){
@@ -4887,7 +4948,7 @@ window.addEventListener('pageshow',function(){
 function soraCloseUI(){
   if(soraState === 'play' && !soraTreinoPouso) soraOnlineAbortRun();
   if($('soraHomeBtn')) $('soraHomeBtn').hidden = true;
-  soraMusicStop(); soraOpen = false; soraState = 'menu'; soraTouchDir = 0; soraKeyL = false; soraKeyR = false;
+  soraMusicStop(); soraOpen = false; soraState = 'menu'; soraTouchReset(); soraKeyL = false; soraKeyR = false;
   soraPararLoop(); if($('soraOv')) $('soraOv').hidden = true;
   var launcher = $('openSoraBtn'); if(launcher) launcher.style.display = '';
   if(soraSavedMutedBeforeOpen !== null){ muted = soraSavedMutedBeforeOpen; soraSavedMutedBeforeOpen = null; }

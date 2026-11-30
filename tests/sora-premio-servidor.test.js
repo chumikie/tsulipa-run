@@ -1,6 +1,6 @@
 // Sora⭐Jump!: o prêmio dos 500 m (★25 por dia) é do servidor quando a pessoa está logada (17/11/2026).
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
-const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'sora-jump.html'),'utf8'),index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'sora-jump.html'),'utf8'),index=require('./index-montado.js')();
 const sql=fs.readFileSync(path.join(root,'supabase/migrations/20261117200000_sora_premio_500_registro.sql'),'utf8');
 assert.match(html,/var misServidor = !isTestScene && h >= 500 && soraOnlinePremioPendente\(\)/);
 assert.match(html,/if\(!isTestScene && h >= 500 && !misServidor && !soraDonoDaSubida\)\{/);

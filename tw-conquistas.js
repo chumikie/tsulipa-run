@@ -9,6 +9,38 @@
    API: window.TW_CONQ = {t, dados, pontos, proximos, completo, novidade, carregar, perfilMontar, abaPerfil, contaMudou}. */
 (function(){
   'use strict';
+  // 29/11/2026: nomes das insígnias novas dos jogos (Karaoke, Bloom, Battle, Studio, Handshake) nos outros idiomas.
+  // Ficam aqui, e não em tw-i18n.js, para não mexer nas contagens fixas que os testes de idioma conferem.
+  // Só preenche o que faltar: uma tradução que entre depois em tw-i18n.js tem prioridade.
+  (function(){
+    var T = {
+      'Voz de Ouro':{en:'Golden Voice',es:'Voz de Oro',id:'Suara Emas',th:'เสียงทองคำ',ja:'ゴールデンボイス'},
+      'Músicas cantadas até o fim no Karaoke⭐Time!':{en:'Songs sung to the end in Karaoke⭐Time!',es:'Canciones cantadas hasta el final en Karaoke⭐Time!',id:'Lagu yang dinyanyikan sampai selesai di Karaoke⭐Time!',th:'เพลงที่ร้องจนจบใน Karaoke⭐Time!',ja:'Karaoke⭐Time!で最後まで歌った曲'},
+      'Semana cheia':{en:'Full Week',es:'Semana completa',id:'Minggu Penuh',th:'สัปดาห์เต็ม',ja:'フルウィーク'},
+      'Semanas com as 3 missões da semana pegas':{en:'Weeks with all 3 weekly missions collected',es:'Semanas con las 3 misiones semanales recogidas',id:'Minggu dengan 3 misi mingguan diambil',th:'สัปดาห์ที่รับภารกิจประจำสัปดาห์ครบ 3 ข้อ',ja:'週ミッション3つを受け取った週'},
+      'Plano certeiro':{en:'Spot-on Plan',es:'Plan certero',id:'Rencana Jitu',th:'แผนแม่นยำ',ja:'作戦的中'},
+      'Vitórias no Idol⭐Battle! em que o Plano B trocou os cards':{en:'Idol⭐Battle! wins where Plan B swapped the cards',es:'Victorias en Idol⭐Battle! en que el Plan B cambió los cards',id:'Kemenangan Idol⭐Battle! saat Rencana B menukar kartu',th:'ชนะ Idol⭐Battle! ที่แผนสำรองสลับการ์ด',ja:'プランBでカードを入れ替えたIdol⭐Battle!の勝利'},
+      'Botânica':{en:'Botanist',es:'Botánica',id:'Ahli Botani',th:'นักพฤกษศาสตร์',ja:'植物学者'},
+      'Flores híbridas descobertas no herbário do Bloom⭐Garden!':{en:'Hybrid flowers found in the Bloom⭐Garden! herbarium',es:'Flores híbridas descubiertas en el herbario de Bloom⭐Garden!',id:'Bunga hibrida yang ditemukan di herbarium Bloom⭐Garden!',th:'ดอกไม้ลูกผสมที่ค้นพบในสมุดพรรณไม้ Bloom⭐Garden!',ja:'Bloom⭐Garden!の植物図鑑で見つけたハイブリッドの花'},
+      'semanas':{en:'weeks',es:'semanas',id:'minggu',th:'สัปดาห์',ja:'週'},
+      'híbridas':{en:'hybrids',es:'híbridas',id:'hibrida',th:'ลูกผสม',ja:'ハイブリッド'},
+      'Mão Verde':{en:'Green Thumb',es:'Mano Verde',id:'Tangan Hijau',th:'มือเขียว',ja:'グリーンサム'},
+      'Flores colhidas no Bloom⭐Garden!':{en:'Flowers picked in Bloom⭐Garden!',es:'Flores cosechadas en Bloom⭐Garden!',id:'Bunga yang dipetik di Bloom⭐Garden!',th:'ดอกไม้ที่เก็บใน Bloom⭐Garden!',ja:'Bloom⭐Garden!で摘んだお花'},
+      'Arena Invicta':{en:'Unbeaten Arena',es:'Arena Invicta',id:'Arena Tak Terkalahkan',th:'อารีนาไร้พ่าย',ja:'無敗のアリーナ'},
+      'Vitórias no Idol⭐Battle!':{en:'Wins in Idol⭐Battle!',es:'Victorias en Idol⭐Battle!',id:'Kemenangan di Idol⭐Battle!',th:'ชัยชนะใน Idol⭐Battle!',ja:'Idol⭐Battle!の勝利数'},
+      'Clique Perfeito':{en:'Perfect Shot',es:'Foto Perfecta',id:'Jepretan Sempurna',th:'ช็อตเพอร์เฟกต์',ja:'パーフェクトショット'},
+      'Fotos do dia salvas no Photo⭐Studio!':{en:'Photos of the day saved in Photo⭐Studio!',es:'Fotos del día guardadas en Photo⭐Studio!',id:'Foto hari ini yang disimpan di Photo⭐Studio!',th:'รูปประจำวันที่บันทึกใน Photo⭐Studio!',ja:'Photo⭐Studio!で保存した今日の一枚'},
+      'Aperto de Mão':{en:'Handshake Pro',es:'Apretón de Manos',id:'Jabat Tangan',th:'จับมือโปร',ja:'握手マスター'},
+      'Fãs atendidos no Handshake⭐Event!':{en:'Fans greeted in Handshake⭐Event!',es:'Fans atendidos en Handshake⭐Event!',id:'Penggemar yang disapa di Handshake⭐Event!',th:'แฟนที่ได้จับมือใน Handshake⭐Event!',ja:'Handshake⭐Event!で迎えたファン'},
+      'músicas':{en:'songs',es:'canciones',id:'lagu',th:'เพลง',ja:'曲'},
+      'flores':{en:'flowers',es:'flores',id:'bunga',th:'ดอก',ja:'本'},
+      'vitórias':{en:'wins',es:'victorias',id:'kemenangan',th:'ชนะ',ja:'勝'},
+      'fotos':{en:'photos',es:'fotos',id:'foto',th:'รูป',ja:'枚'},
+      'fãs':{en:'fans',es:'fans',id:'penggemar',th:'แฟน',ja:'人'}
+    };
+    var D = window.TW_DICT; if(!D) return;
+    Object.keys(T).forEach(function(pt){ Object.keys(T[pt]).forEach(function(l){ if(D[l] && !D[l][pt]) D[l][pt] = T[pt][l]; }); });
+  })();
   var TXT = {
     pontos:{pt:'{n} pontos de conquista',en:'{n} achievement points',es:'{n} puntos de logro',id:'{n} poin pencapaian',th:'{n} แต้มความสำเร็จ',ja:'実績ポイント {n}'},
     emblemas:{pt:'{n} insígnias',en:'{n} badges',es:'{n} insignias',id:'{n} lencana',th:'{n} เหรียญ',ja:'バッジ {n}個'},

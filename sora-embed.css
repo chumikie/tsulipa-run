@@ -133,7 +133,7 @@ html.tw-sora-embed #soraMenuBox{
 }
 html.tw-sora-embed #soraMenuBox .sora-menu-copy,
 html.tw-sora-embed #soraMenuBox .sora-controls-hint{
-  color:var(--sub,#5b7fa6)!important;text-shadow:none!important;
+  color:var(--sub,#4a6d93)!important;text-shadow:none!important;
 }
 html.tw-sora-embed #soraMenuBox .sora-eyebrow{
   color:var(--pink,#ff6fb5)!important;text-shadow:none!important;letter-spacing:1.2px!important;
@@ -145,13 +145,13 @@ html.tw-sora-embed #soraMenuBox .sora-mission-card{
 }
 html.tw-sora-embed #soraMenuBox .sora-mission-title{color:#d08700!important;text-shadow:none!important}
 html.tw-sora-embed #soraMenuBox .sora-mission-copy{color:var(--ink,#12365e)!important}
-html.tw-sora-embed #soraMenuBox .sora-mission-card div{color:var(--sub,#5b7fa6)!important}
+html.tw-sora-embed #soraMenuBox .sora-mission-card div{color:var(--sub,#4a6d93)!important}
 html.tw-sora-embed #soraMenuBox .sora-test-profile{
   background:var(--card,#fff)!important;border:2px solid rgba(155,48,217,.22)!important;
   border-radius:16px!important;box-shadow:0 3px 0 rgba(155,48,217,.12)!important;
 }
 html.tw-sora-embed #soraMenuBox .sora-test-profile b{color:var(--ink,#12365e)!important}
-html.tw-sora-embed #soraMenuBox .sora-test-profile small{color:var(--sub,#5b7fa6)!important}
+html.tw-sora-embed #soraMenuBox .sora-test-profile small{color:var(--sub,#4a6d93)!important}
 html.tw-sora-embed #soraOv .sora-mini-chip{
   background:var(--chip,#f3e8ff)!important;color:var(--ink,#12365e)!important;
   border:1.5px solid rgba(155,48,217,.28)!important;font-weight:800!important;
@@ -173,7 +173,7 @@ html.tw-sora-embed #soraOverBox .sora-over-title,
 html.tw-sora-embed #soraOverBox .sora-result-number{color:var(--ink,#12365e)!important;text-shadow:none!important}
 html.tw-sora-embed #soraOverBox .sora-over-subtitle,
 html.tw-sora-embed #soraOverBox .sora-result-unit,
-html.tw-sora-embed #soraOverBox .sora-score-label{color:var(--sub,#5b7fa6)!important;text-shadow:none!important}
+html.tw-sora-embed #soraOverBox .sora-score-label{color:var(--sub,#4a6d93)!important;text-shadow:none!important}
 html.tw-sora-embed #soraOverBox .sora-result-stat{
   background:var(--card,#fff)!important;border:2px solid rgba(155,48,217,.2)!important;border-radius:14px!important;
 }

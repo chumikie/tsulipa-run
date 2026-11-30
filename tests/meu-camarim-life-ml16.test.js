@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
-const pet = require('./pet-fonte.js')(), shop = read('shop.js'), html = read('index.html'), perfil = read('perfil.js'), cr = read('centerrun.js');
+const pet = require('./pet-fonte.js')(), shop = read('shop.js'), html = require('./index-montado.js')(), perfil = read('perfil.js'), cr = read('centerrun.js');
 const fatia = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b));
 
 test('ML1.6: luz do horário de Brasília em quatro fases, só no desenho', () => {
@@ -84,7 +84,7 @@ test('ML1.6: Look do dia muda por dia, usa a cor da roupa e guarda a polaroid no
 });
 
 test('ML1.6: cor das meias mantém os quadradinhos e o padrão escuro', () => {
-  assert.match(cr, /g\.fillStyle=\(typeof c\.legcol==='string'&&\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(c\.legcol\)\)\?c\.legcol:'#1c1c30';g\.fillRect\(x\+9,y\+36/);
+  assert.match(cr, /g\.fillStyle=\(typeof c\.legcol==='string'&&\/\^#\[0-9a-f\]\{6\}\$\/i\.test\(c\.legcol\)\)\?c\.legcol:'#1c1c30';g\.fillRect\(x\+9,y\+36/);   // 27/11/2026: perna da main de volta (Identity Restoration)
   assert.match(html, /'outcol', 'legcol', 'baixo', 'hat', 'olho', 'boca', 'bochecha', 'sobrancelha'(, 'lado2')?\]/);
   assert.match(perfil, /\(hair\|hair2\|(lado2\|)?skin\|eye\|outcol\|legcol\)/);
   assert.match(perfil, /data-m="legcol"/);

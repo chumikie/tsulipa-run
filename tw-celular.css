@@ -52,7 +52,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 .twc-av{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(140deg,#9b30d9,#7b3ff0 55%,#4169e1);border:2px solid #fff;box-shadow:0 0 0 2px var(--twc-lima)}
 .twc-eu-txt{display:flex;flex-direction:column;gap:2px;line-height:1.1;min-width:0}
 .twc-eu-txt b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.twc-lv{align-self:flex-start;max-width:100%;font-size:10.5px;font-weight:800;background:var(--twc-lima);color:var(--twc-ink);padding:1px 7px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.twc-lv{align-self:flex-start;font-size:10.5px;font-weight:800;background:var(--twc-lima);color:var(--twc-ink);padding:1px 7px;border-radius:999px;}
 .twc-st{display:flex;align-items:center;gap:5px;padding:4px 4px 4px 9px;border-radius:999px;background:#fff;border:2px solid #ffe08a;box-shadow:0 2px 0 #ffe08a;flex:none}
 .twc-st-ico{color:#c98a00}.twc-st b{font-size:15px;font-weight:800}
 .twc-st-mais,.twc-cfg{width:34px;height:34px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
@@ -98,7 +98,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 .twc-rank small{font-size:12px;font-weight:700}
 
 /* ícones de app */
-.twc-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;padding:14px 8px 12px;border-radius:26px;background:rgba(255,255,255,.78);border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 0 rgba(123,63,240,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.twc-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;padding:14px 8px 12px;border-radius:26px;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 0 rgba(123,63,240,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .twc-lado{display:flex;flex-direction:column;gap:11px;min-width:0}
 .twc-palco{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 0}
 .twc .twc-hublogo{margin:2px 0 0;font-size:clamp(32px,9.5vw,52px)}
@@ -109,8 +109,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 #twcPalcoCv{display:block;width:100%;height:auto;aspect-ratio:640/340;cursor:pointer}
 .twc-logo-abre{font-size:clamp(40px,12vw,72px)!important}
 .twc-app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--twc-ink)!important;min-width:0}
-.twc-app-ico{position:relative;width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;border:2.5px solid #fff;
-  box-shadow:0 4px 0 rgba(42,29,74,.16),inset 0 -5px 0 rgba(0,0,0,.14);transition:transform .12s}
+.twc-app-ico{position:relative;width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .12s}
 .twc-app-ico::before{content:'';position:absolute;top:4px;left:8px;right:8px;height:20px;border-radius:14px 14px 30px 30px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
 .twc-app:active .twc-app-ico,.twc-atalho:active,.twc-jogo:active,.twc-banner:active{transform:scale(.95)}
 .twc-app-nome{font-size:12px;font-weight:800;text-align:center;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
@@ -119,11 +118,11 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 
 /* menu: banners e atalhos */
 .twc-banners{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.twc-banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:78px;padding:14px 16px;border-radius:22px;border:2.5px solid #fff;color:#fff!important;text-align:left;box-shadow:0 4px 0 rgba(42,29,74,.18);transition:transform .12s}
+.twc-banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:78px;border-radius:22px;color:#fff!important;text-align:left;transition:transform .12s}
 .twc-banner-txt{position:relative;flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
 .twc-banner-txt b{font:400 19px 'Mochiy Pop One',sans-serif}.twc-banner-txt small{font-size:13px;font-weight:700}
 .twc-banner-btn{position:relative;padding:9px 15px;border-radius:999px;background:#fff;color:var(--twc-roxo-e);font-size:13px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.18);flex:none}
-.twc-fita{position:absolute;top:0;right:0;z-index:1;padding:3px 12px 4px 14px;border-radius:0 0 0 14px;background:var(--twc-lima);color:var(--twc-ink);font:800 12px 'M PLUS Rounded 1c',sans-serif;font-style:normal}
+.twc-fita{position:absolute;z-index:1;padding:3px 12px 4px 14px;background:var(--twc-lima);color:var(--twc-ink);font:800 12px 'M PLUS Rounded 1c',sans-serif;font-style:normal}
 .twc-atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:4px 0 6px}
 .twc-atalho{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:6px 2px;border-radius:18px;background:#fff;border:2px solid var(--twc-borda);box-shadow:0 3px 0 var(--twc-sombra);color:var(--twc-roxo-e)!important;transition:transform .12s}
 .twc-atalho span{font-size:11px;font-weight:800;color:var(--twc-ink);text-align:center;line-height:1.15;overflow-wrap:anywhere}
@@ -140,7 +139,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 .twc-jogo-ico{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
 .twc-jogo-txt{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .twc-jogo-txt b{font:400 16px 'Mochiy Pop One',sans-serif}.twc-jogo-txt small{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.twc-novo{font-style:normal;font-size:12px;font-weight:800;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:var(--twc-lima);color:var(--twc-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.twc-novo{font-size:12px;font-weight:800;min-width:22px;height:22px;box-sizing:border-box;background:var(--twc-lima);color:var(--twc-ink);display:flex;align-items:center;justify-content:center;flex:none}
 .twc-novo-cad{background:#fff;color:var(--twc-roxo-e)}
 
 /* ajustes */
@@ -153,6 +152,8 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 .twc-rapidos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .twc-rapidos .twc-rapido{min-height:44px;padding:5px 8px;gap:5px;font-size:.84rem;line-height:1.15;overflow-wrap:anywhere}
 .twc-rapido svg{flex:none}
+.twc-ini-portas .twc-rapidos{margin-block-end:8px}
+.twc-ini-portas .twc-rapido{box-shadow:none}
 .twc-rapidos > :only-child,.twc-estreia [data-a="karaokeEnsaio"]{grid-column:1 / -1}
 .twc-busca-atalhos{display:grid;gap:8px}
 .twc-busca-atalhos:empty{display:none}
@@ -192,6 +193,14 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 .twc-folha:has(.twc-tut){padding-bottom:calc(102px + env(safe-area-inset-bottom))}
 .twc-folha:has(.twc-tut) .twc-folha-caixa{padding-bottom:18px}
 .twc-folha-caixa{position:relative;width:100%;max-width:420px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 18px calc(18px + env(safe-area-inset-bottom));border-radius:28px;background:#fff;border:3px solid #fff;box-shadow:0 -6px 30px rgba(60,30,120,.3);text-align:center;animation:twc-entra .22s ease-out both}
+.twc-tut-pular{margin:2px 0 0;padding:6px 14px;min-height:36px;border:0;background:none;color:var(--twc-roxo-e,#5b2bb5);font:700 13px/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}
+.twc-tut-pular:focus-visible{outline:2px solid #7b3ff0;outline-offset:2px;border-radius:8px}
+.twc-tut-oshis{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap}
+.twc-tut-oshis .twc-tut-oshi{flex:1 1 0;min-width:0;margin:0;padding:10px 6px;white-space:nowrap;font-size:14px}
+.twc-tut-oshi[data-oshi-cor="tsu"]{background:linear-gradient(135deg,#9b30d9,#7b3ff0)}
+.twc-tut-oshi[data-oshi-cor="lirika"]{background:linear-gradient(135deg,#4169e1,#5aa0ff)}
+.twc-tut-oshi[data-oshi-cor="pati"]{background:linear-gradient(135deg,#ff6fb5,#ff8fc8)}
+.twc-tut-oshi[aria-pressed="true"]{outline:3px solid #b6ff3b;outline-offset:2px}
 .twc-folha-caixa h2{margin:0;font:400 20px 'Mochiy Pop One',sans-serif;color:var(--twc-roxo-e)}
 .twc-folha-caixa p{margin:0;font-size:14px;font-weight:700;color:var(--twc-sub);line-height:1.4}
 .twc-folha-nome{font-weight:800!important;color:var(--twc-ink)!important}
@@ -207,7 +216,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
   .twc-menu .twc-atalhos{--twc-at-n:var(--twc-at-col,8)}
 }
 @media (min-width:900px){
-  .twc-inicio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 22px;align-items:start}
+  .twc-inicio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 22px;}
   .twc-nav{bottom:12px;border-radius:30px;height:78px;padding-bottom:0}
   .twc-nav::before{border-radius:0 0 4px 4px}
 }
@@ -243,8 +252,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 .twc-mais{font-style:normal;flex:none;min-width:30px;height:24px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:#ffe1f0;color:#9c2460;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .twc-destaque-ok{justify-content:center;font-size:14px;font-weight:800;color:#2f5f00!important}
 /* selinho de quem passeia no mapa, no canto do palco */
-.twc-selo{position:absolute;left:8px;right:8px;bottom:10px;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px 4px 4px;box-sizing:border-box;border-radius:999px;border:2px solid #fff;
-  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:12.5px;font-weight:800;color:var(--twc-f2)!important;text-align:left;box-shadow:0 3px 10px rgba(40,20,90,.18)}
+.twc-selo{left:8px;right:8px;bottom:10px;display:flex;align-items:center;gap:8px;box-sizing:border-box;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:12.5px;font-weight:800;color:var(--twc-f2)!important;text-align:left;}
 .twc-selo span{flex:1;min-width:0;color:var(--twc-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twc-selo .twc-vivo{margin-left:8px}
 .twc-bola-mini{width:30px;height:30px;border-radius:50%;flex:none;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--twc-lima)}
@@ -254,7 +262,7 @@ body.tw-cel.tw-cel-classico .twc-tela{display:none}
 /* A "Série de fotos" (album-fotos.js) ocupa a linha inteira; antes caía na coluna de 76 px dos filtros e empurrava a grade de cards */
 .twc-album-corpo>.album-fotos{grid-column:1 / -1;margin:0}
 .twc-filtros{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px;padding:10px 4px;border-radius:22px;background:#fff;border:2px solid #f1ebff;box-shadow:0 4px 12px rgba(80,40,160,.10)}
-.twc-filtro{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;border:0;background:none;color:var(--twc-ink)!important;font-size:11px;font-weight:800}
+.twc-filtro{display:flex;flex-direction:column;align-items:center;padding:2px 0;border:0;background:none;color:var(--twc-ink)!important;font-size:11px;font-weight:800}
 .twc-filtro span:last-child{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twc-bola,.twc-bola-todos{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 3px var(--cor,#e0d3ff);transition:transform .12s}
 .twc-bola-todos{background:#f6f1ff;color:var(--twc-f2);--cor:#d9ccfb}
@@ -302,7 +310,7 @@ body.tw-cel .tw-window-overlay:not([hidden]){align-items:flex-start!important;ju
   padding:calc(82px + env(safe-area-inset-top)) 10px calc(100px + env(safe-area-inset-bottom))!important;
   background:radial-gradient(rgba(123,63,240,.07) 1.2px,transparent 1.4px) 0 0/18px 18px,linear-gradient(170deg,#fdfcff,#efe6ff)!important}
 body.tw-cel .tw-window-overlay>.panel.tw-window-surface{--tw-modal-surface:#fff;background:#fff!important;border:2px solid #f1ebff!important;
-  box-shadow:0 6px 20px rgba(80,40,160,.12),inset 0 -4px 0 #f6f1ff!important;border-radius:26px!important;max-height:calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;margin:0 auto!important}
+  box-shadow:0 6px 20px rgba(80,40,160,.12),inset 0 -4px 0 #f6f1ff!important;border-radius:26px!important;max-height:calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
 body.tw-cel .tw-window-overlay .tw-modal-title,body.tw-cel .tw-window-overlay .tw-window-title{color:#5a2bc4!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #ece4ff!important}
 body.tw-cel .tw-window-overlay .tw-window-close{background:#fff!important;color:#5a2bc4!important;border:2px solid #ece4ff!important;box-shadow:0 3px 0 #e2d7fd!important}
 @media (min-width:900px){body.tw-cel .tw-window-overlay:not([hidden]){padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
@@ -471,7 +479,7 @@ body.tw-cel .cmmini.cmprovar[aria-pressed="true"]{border-style:solid!important;b
 .twc-humor-mini details.twc-humor-dica summary{cursor:pointer;min-height:24px}
 .twc-desejo{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:18px;background:linear-gradient(120deg,#fff4fb,#f3ecff);border:2px dashed #e2ccff}
 .twc-desejo-ok{border-style:solid;border-color:#b6ff3b;background:linear-gradient(120deg,#f4ffe6,#fff4fb)}
-.twc-desejo-ico{font-size:26px;line-height:1}
+.twc-desejo-ico{line-height:1}
 .twc-desejo-txt{flex:1;min-width:0}
 .twc-desejo-txt small{display:block;font:800 11px "M PLUS Rounded 1c",sans-serif;color:var(--twc-sub)}
 .twc-desejo-txt b{display:block;font-weight:800;line-height:1.3}
@@ -487,7 +495,7 @@ body.tw-cel .cmmini.cmprovar[aria-pressed="true"]{border-style:solid!important;b
 @keyframes twcVipBrilha{50%{filter:brightness(1.12)}}
 .twc-folha-desejo{padding:10px;border-radius:14px;background:#fff4fb}
 .twc-toast{white-space:pre-line;position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:60;max-width:min(92vw,420px);padding:12px 18px;border-radius:18px;
-  background:linear-gradient(120deg,#7b3ff0,#ff6fb5);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;text-align:center;box-shadow:0 8px 24px rgba(70,30,140,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  background:linear-gradient(120deg,#7b3ff0,#ff6fb5);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;box-shadow:0 8px 24px rgba(70,30,140,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .twc-toast-on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.twc-diam,.twc .twc-vip-on{animation:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twc-humor{background:rgba(42,29,74,.8);border-color:#3d2a6b}
@@ -616,7 +624,7 @@ body.tw-cel .cmmini.cmprovar[aria-pressed="true"]{border-style:solid!important;b
 .twc-calitens li{display:flex;align-items:center;gap:9px;font:800 13.5px "M PLUS Rounded 1c",sans-serif;color:#3c2a6a}
 .twc-calitens li span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--c);color:#fff}
 .twc-calitens small{color:var(--twc-sub);font-weight:700}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twc-calfala p{background:#2f2350;color:#efe6ff}:root:not([data-theme="light"]) .twc .twc-cald:not(.twc-cald-hoje):not(.twc-cald-v){background:#2a2045;color:#efe6ff}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twc-calfala p{}:root:not([data-theme="light"]) .twc .twc-cald:not(.twc-cald-hoje):not(.twc-cald-v){background:#2a2045;color:#efe6ff}}
 /* Tour de camarins */
 .twc-tour-msg{margin:24px 8px;text-align:center;font:800 14px "M PLUS Rounded 1c",sans-serif;color:var(--twc-sub)}
 .twc-tour-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
@@ -717,7 +725,9 @@ body.tw-cel{--osh-bg:#e8edf9;--osh-paper:#f8faff;--osh-line:#c5d3ec;--osh-ink:#1
 body.tw-cel .twc{--twc-ink:var(--osh-ink);--twc-sub:var(--osh-sub);--twc-borda:var(--osh-line);--twc-sombra:var(--osh-line);--twc-roxo-e:var(--twc-f1)}
 body.tw-cel .twc-tela{background:radial-gradient(color-mix(in srgb,var(--osh-line) 35%,transparent) 1.2px,transparent 1.4px) 0 0/18px 18px,linear-gradient(170deg,var(--osh-paper),var(--osh-bg));background-attachment:local,fixed}
 body.tw-cel .twc :is(.twc-topo,.twc-card,.twc-faixa,.twc-eu,.twc-cfg,.twc-filtros,.twc-folha-caixa){background:var(--osh-paper);border-color:var(--osh-line)}
-body.tw-cel .twc :is(.twc-apps,.twc-nav){background:color-mix(in srgb,var(--osh-paper) 90%,transparent);border-color:var(--osh-line)}
+body.tw-cel .twc .twc-apps{background:color-mix(in srgb,var(--osh-paper) 90%,transparent);border-color:var(--osh-line)}
+/* Clean UI 28/11: a barra de baixo fica opaca; translúcida, o conteúdo rolado aparecia embaralhado atrás de Voltar e Início. */
+body.tw-cel .twc .twc-nav{background:var(--osh-paper);border-color:var(--osh-line)}
 body.tw-cel .twc :is(.twc-card h2,.twc-porta-txt b){color:var(--twc-f1)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) body.tw-cel .twc{--twc-ink:var(--osh-night-ink);--twc-sub:var(--osh-night-sub);--twc-borda:var(--osh-night-line);--twc-sombra:var(--osh-night)}
@@ -1320,9 +1330,9 @@ html body #hub .twc-emb-missoes #hubMisT{display:none}
 #perfCorpo .perf-secao>summary:focus-visible{outline:3px solid #ff6fb5;outline-offset:-3px}
 #perfCorpo .twp-vitrine{margin:16px 0;padding:16px;border:1px solid var(--twc-borda,#d9c7ed);background:var(--chip);border-radius:20px}
 #perfCorpo .twp-vitrine h3{margin:0 0 12px}
-#perfCorpo .twp-vit-grade{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center}
-#perfCorpo .twp-vit-card{width:140px;min-width:0;justify-self:center}
-#perfCorpo .twp-vit-card canvas{display:block;width:136px;height:auto;aspect-ratio:360/504;max-width:100%;margin:auto}
+#perfCorpo .twp-vit-grade{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center}
+#perfCorpo .twp-vit-card{min-width:0;justify-self:center}
+#perfCorpo .twp-vit-card canvas{display:block;max-width:100%;margin:auto}
 #perfCorpo .twp-vit-lado{display:grid;gap:14px;min-width:0}
 #perfCorpo .twp-vit-lado p{padding:12px;background:rgba(123,63,240,.08);border-radius:14px;overflow-wrap:anywhere}
 #perfCorpo .twp-vit-ed{display:block;min-height:44px;margin:14px 0 0 auto;padding:8px 14px;font-size:13px;box-shadow:none}
@@ -1333,3 +1343,122 @@ html body #hub .twc-emb-missoes #hubMisT{display:none}
 
 .twpa-panel .twpa-letra.dica{box-shadow:0 0 0 3px #4169e1;animation:twpaBrilha .9s ease-in-out 2}
 .twpa-panel [data-twpa-dica]{margin-top:10px}
+
+/* Override final: vitrine usa o espaço apenas quando há card e outros destaques. */
+#perfCorpo .twp-vit-grade{grid-template-columns:minmax(0,1fr);gap:12px}
+#perfCorpo .twp-vit-grade:has(.twp-vit-card):has(.twp-vit-lado:not(:empty)){grid-template-columns:minmax(90px,132px) minmax(0,1fr)}
+#perfCorpo .twp-vit-lado:empty{display:none}
+#perfCorpo .twp-vit-card{width:100%;max-width:132px}
+#perfCorpo .twp-vit-card canvas{width:100%;height:auto;aspect-ratio:5/7}
+:root[data-theme="dark"] #perfCorpo .twp-vitrine h3{color:var(--ink,#e6d6ff)}
+
+/* Polish & Personality: hierarquia leve; mantém os alvos de toque, conteúdo e paleta Oshi. */
+body.tw-cel .twc .twc-card{border-width:1px;box-shadow:0 2px 6px rgba(49,24,82,.08)}
+body.tw-cel .twc .twc-jogos .twc-jogo{border-width:1px;box-shadow:0 2px 4px rgba(49,24,82,.12);border-radius:20px}
+body.tw-cel .twc .twc-jogos .twc-jogo-txt b{line-height:1.35;overflow-wrap:anywhere}
+body.tw-cel .twc .twc-jogos .twc-jogo:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:359px){body.tw-cel .twc .twc-jogos .twc-jogo{gap:8px;padding-inline:6px 10px}
+body.tw-cel .twc .twc-pag{padding-inline:10px}}
+
+/* Identity & Soul: nomes e ações continuam inteiros mesmo com traduções longas. */
+body.tw-cel .twc .twc-jogos .twc-jogo{gap:9px;padding-inline:8px 10px}
+body.tw-cel .twc .twc-jogo-txt{min-width:0;overflow-wrap:anywhere}
+body.tw-cel .twc .twc-atalhos .twc-atalho{min-width:0;max-width:100%}
+body.tw-cel .twc .twc-atalhos .twc-atalho span{overflow-wrap:anywhere}
+@media(max-width:340px){
+  body.tw-cel .twc .twc-jogos .twc-jogo{gap:7px}
+  body.tw-cel .twc .twc-jogo-ico{width:40px;height:40px}
+}
+
+/* ---------- Clean UI (28/11/2026) ----------
+   Título de seção (Jogos, Mapa, Calendário, TsuLiPa, Ajustes…) direto sobre o fundo, alinhado à coluna, sem o
+   cartão-bandeira de 86% com sombra e três estrelinhas: era mais uma caixa disputando atenção com o conteúdo.
+   Vale também no tema escuro, que pintava a faixa com !important. */
+body.tw-cel .twc .twc-faixa,
+:root body .twc .twc-faixa,
+:root:not([data-theme="light"]) body.tw-cel .twc .twc-faixa{background:none!important;border-color:transparent!important;box-shadow:none!important;border-radius:0;width:auto;margin-top:10px;padding-top:6px;padding-bottom:2px}
+/* Títulos unificados (28/11/2026): as abas (Jogos, Mapa, Calendário, TsuLiPa, Ajustes) usam o mesmo título das janelas
+   (Loja, News, Gacha, Café…): centralizado, Mochiy 24 px, roxo #5a2bc4 (lilás claro no escuro), subtítulo embaixo. */
+body.tw-cel .twc .twc-faixa{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding-left:16px;padding-right:16px}
+body.tw-cel .twc .twc-faixa span{align-items:center}
+body.tw-cel .twc .twc-faixa h1{font-size:24px;color:#5a2bc4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.tw-cel .twc .twc-faixa h1{color:#e6d6ff!important}}
+body.tw-cel .twc .twc-faixa .twc-brilho{display:none}
+body.tw-cel .twc .twc-faixa h1{-webkit-text-stroke:0;text-shadow:none}
+/* Ajustes: a caixinha do som tinha 13 px e o controle de volume 16 px de altura (difíceis de tocar no iPhone). */
+body.tw-cel .tw-audio-controles label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+body.tw-cel .tw-audio-controles input[type="checkbox"]{width:22px;height:22px;flex:none}
+body.tw-cel .tw-audio-controles input[type="range"]{min-height:36px}
+
+/* Clean UI 28/11/2026: vitrine ainda vazia no próprio perfil vira um convite leve (texto e botão numa linha,
+   borda tracejada fina), em vez de mais um cartão grande entre os números e o inventário. */
+#perfCorpo .twp-vitrine.twp-vazia{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;text-align:left;padding:10px 12px;background:transparent;border:1px dashed var(--twc-borda,#d9c7ed)}
+#perfCorpo .twp-vitrine.twp-vazia p{margin:0;flex:1 1 180px;font-weight:700;font-size:13px}
+#perfCorpo .twp-vitrine.twp-vazia .btn{margin:0;min-height:40px}
+
+/* Passatempos novos (29/11/2026): Chamada da plateia e Quiz da semana */
+.twpa-panel canvas[data-pla]{aspect-ratio:320/170;cursor:pointer}
+.twpa-quiz-p{margin:10px 0 8px;font-size:15px;line-height:1.4}
+.twpa-quiz{display:grid;gap:8px;margin:0 0 6px}
+.twpa-quiz .twpa-quiz-o{min-height:44px;width:100%;text-align:left;font-size:15px}
+.twpa-quiz .twpa-quiz-certa{background:#e6ffd0!important;border-color:#5fb04a!important;color:#21470f!important}
+.twpa-quiz .twpa-quiz-errada{background:#ffe0ea!important;border-color:#e2557f!important;color:#6b0f2c!important}
+
+/* Tema da semana na lista de jogos (29/11/2026) */
+.twc-tema-semana{margin:0 0 10px;padding:9px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--tema,#7b3ff0) 45%,transparent);background:color-mix(in srgb,var(--tema,#7b3ff0) 12%,#fff);color:#3c2a8f;font-size:13.5px;font-weight:700;line-height:1.35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twc-tema-semana{background:color-mix(in srgb,var(--tema,#7b3ff0) 22%,#1d1438);color:#efe6ff}}
+:root[data-theme="dark"] .twc-tema-semana{background:color-mix(in srgb,var(--tema,#7b3ff0) 22%,#1d1438);color:#efe6ff}
+.twc-tema-selo{margin-left:4px}
+/* 30/11/2026: lista de desejos e missões da semana no "Esta semana" */
+.twd-linha,.twms-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;margin-top:6px}
+.twd-nome,.twms-txt{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:13px;line-height:1.35}
+.twd-nome em,.twms-txt em{font-style:normal;opacity:.75;font-weight:800}
+.twd-barra{grid-column:1/-1;display:block;height:7px;border-radius:7px;background:#efe7ff;overflow:hidden}
+.twd-barra b{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#ff6fb5,#9b30d9)}
+.twd-ok .twd-barra b,.twms-ok .twd-barra b{background:linear-gradient(90deg,#b6ff3b,#5cc72c)}
+.twd-linha small,.twms-linha small{grid-column:1/-1}
+.twms-linha .twms-pegar{grid-column:1/-1;justify-self:start;margin-top:2px}
+.twms-ok .twms-txt{opacity:.7}
+.twms-ate{font-style:normal;font-weight:700;opacity:.7}
+.twms-bonus{display:block;margin-top:6px;font-weight:800}
+.twd-mais{display:block;margin-top:4px;font-weight:800}
+#shopCorpo .perfroupa{position:relative}
+.twd-coracao{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:2px solid #f3d2ff;background:#fff;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 rgba(123,63,240,.15)}
+.twd-coracao[aria-pressed="true"]{background:#ffe3f6;border-color:#ff6fb5}
+.twd-coracao:focus-visible{outline:3px solid #7b3ff0;outline-offset:2px}
+:root[data-theme="dark"] .twd-barra{background:#3a2b63}
+:root[data-theme="dark"] .twd-coracao{background:#2a1d4d;border-color:#5b47a0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twd-barra{background:#3a2b63}:root:not([data-theme="light"]) .twd-coracao{background:#2a1d4d;border-color:#5b47a0}}
+/* 30/11/2026: no computador o calendário esticava cada dia num quadrado de ~127 px e a página ficava enorme.
+   A partir de 700 px o dia vira um retângulo de altura fixa; no celular continua quadrado. */
+@media (min-width:700px){.twc .twc-cald{aspect-ratio:auto;height:64px}}
+/* 30/11/2026: botão de ação do dia no Calendário com texto longo quebrava em 2 linhas dentro de uma pílula
+   (cantos de 999 px deixavam o texto colado na curva). Ocupa a largura toda, centralizado, com cantos de cartão. */
+.twc-cal-acoes .twc-btn{flex:1 1 100%;justify-content:center;text-align:center;border-radius:18px;padding:10px 16px;line-height:1.3}
+/* 30/11/2026: "Novembro de 2026" quebrava entre as setas a 320 px. */
+@media (max-width:360px){.twc-calcab h2{font-size:clamp(14px,4.6vw,18px);white-space:nowrap}}
+/* 30/11/2026: caça do bairro (figurinhas) no "Esta semana" */
+.twcaca-album{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.twcaca-fig{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#fff7d6;border:2px solid #ffd66b;font-style:normal;font-size:15px;line-height:1}
+.twcaca-fig.falta{background:#f3ecff;border:2px dashed #cdb8f5;color:#9b86c8;font:900 13px "M PLUS Rounded 1c",sans-serif}
+:root[data-theme="dark"] .twcaca-fig{background:#3a2b14;border-color:#8a6a1f}
+:root[data-theme="dark"] .twcaca-fig.falta{background:#2a1d4d;border-color:#5b47a0;color:#b9a7dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twcaca-fig{background:#3a2b14;border-color:#8a6a1f}:root:not([data-theme="light"]) .twcaca-fig.falta{background:#2a1d4d;border-color:#5b47a0;color:#b9a7dc}}
+
+/* Volta com presente (tw-volta.js) */
+.twv-dias{display:flex;justify-content:center;gap:10px;list-style:none;margin:4px 0 10px;padding:0}
+.twv-dias li{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;padding:8px 0 6px;border-radius:16px;background:#f3ecff;border:2px dashed #c9b3f5;opacity:.75}
+.twv-dias li b{font-size:24px;line-height:1}
+.twv-dias li small{font-weight:800;color:#7b3ff0;font-size:12px}
+.twv-dias li.on{opacity:1;border:2px solid #7b3ff0;background:#fff;box-shadow:0 4px 0 #d9c8ff}
+.twv-dias li.ok{opacity:1;border-style:solid;border-color:#b6ff3b;background:#f4ffe0}
+.twv-sub{margin:6px 0 4px;font:800 13px/1.3 system-ui,sans-serif;color:#7b3ff0;text-align:left}
+.twv-mudou{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.twv-mudou li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:#faf7ff;font-size:13px;line-height:1.35;text-align:left}
+.twv-mudou li span{font-size:16px;line-height:1.1}
+:root[data-theme="dark"] .twv-dias li{background:#2a2148;border-color:#5b4a96}
+:root[data-theme="dark"] .twv-dias li.on{background:#3a2d66;border-color:#b48cff;box-shadow:0 4px 0 #1c1533}
+:root[data-theme="dark"] .twv-dias li.ok{background:#2c3a1c;border-color:#b6ff3b}
+:root[data-theme="dark"] .twv-mudou li{background:#2a2148;color:#efe8ff}
+:root[data-theme="dark"] .twv-sub{color:#cdb4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twv-dias li{background:#2a2148;border-color:#5b4a96}:root:not([data-theme="light"]) .twv-dias li.on{background:#3a2d66;border-color:#b48cff;box-shadow:0 4px 0 #1c1533}:root:not([data-theme="light"]) .twv-dias li.ok{background:#2c3a1c;border-color:#b6ff3b}:root:not([data-theme="light"]) .twv-mudou li{background:#2a2148;color:#efe8ff}:root:not([data-theme="light"]) .twv-sub{color:#cdb4ff}}

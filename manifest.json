@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "TsuLiPa⭐World",
   "short_name": "TsuLiPa⭐World",
   "description": "Corra até o Center, cuide do seu pet, gire o Star⭐Gacha! e monte cenas no Moon⭐Duo! Um jogo de fã do BRS48.",
@@ -36,5 +37,6 @@
       "purpose": "maskable"
     }
   ],
-  "scope": "./"
+  "scope": "./",
+  "lang": "pt-BR"
 }

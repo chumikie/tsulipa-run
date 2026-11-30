@@ -102,7 +102,7 @@ function admPainel(){   // aba 🛡️ Moderação do perfil da admin
     if(!d || !d.ok){ box.innerHTML = '<p class="perfcarr">—</p>'; return; }
     var h = '<div class="admnums"><span>👥 ' + escHtml(tr('Contas')) + ': <b>' + (+d.contas || 0) + '</b></span></div>';
     if(typeof temaAvisoAdmin === 'function') h += temaAvisoAdmin();
-    h += '<div id="admResumo"></div><div id="admRecados"></div><div id="admUso"></div><div id="admCorrida"></div>';
+    h += '<div id="admResumo"></div><div id="admRecados"></div><div id="admUso"></div><div id="admCorrida"></div><div id="admAbertura"></div>';
     h += '<h3>👥 ' + escHtml(tr('Todas as contas')) + ' <span id="admContasN"></span></h3><input class="nick admbusca" id="admBusca" maxlength="24" autocomplete="off" placeholder="🔍 ' + escHtml(tr('Procurar Idol pelo nome')) + '"><div class="admcontas" id="admContas"><p class="perfcarr">…</p></div>';
     h += '<label class="perfrecon admon"><input type="checkbox" id="admRecOn"' + (d.recados_on ? ' checked' : '') + '> 💌 ' + escHtml(tr('Recados no jogo todo')) + '</label>';
     h += '<h3>💌 ' + escHtml(tr('Últimos recados')) + '</h3>' + (d.recados.length ? '<ul class="perfrecs">' + d.recados.map(function(r){
@@ -116,7 +116,7 @@ function admPainel(){   // aba 🛡️ Moderação do perfil da admin
     h += '<h3>🧪 ' + escHtml(tr('Ferramentas de teste')) + '</h3><div class="admtools">' + (typeof temaAdminHtml === 'function' ? temaAdminHtml() : '') +
          '<button type="button" class="btn alt" id="admTeste">🧪 ' + escHtml(tr('Ativar modo teste')) + '</button></div>';
     box.innerHTML = h;
-    admExtra(); admResumo(); admRecados(); admUso(); admCorrida(); admContas();
+    admExtra(); admResumo(); admRecados(); admUso(); admCorrida(); admAbertura(); admContas();
   }).catch(function(){});
 }
 function admResumo(){   // 📊 Hoje no jogo (Center Run, Star⭐Gacha!, Moon⭐Duo!, missões e aniversários)
@@ -162,6 +162,22 @@ function admUso(){
       return '<li><span translate="no">' + escHtml(ADM_JOGOS[j.k] || j.k) + '</span><i style="--w:' + w + '%"></i><b>' + j.jogadores + '</b><small>' + j.partidas + ' ' + escHtml(tr('partidas')) + '</small></li>'; }).join('') + '</ul>';
     var poucos = L.filter(function(j){ return j.jogadores <= 1; }).map(function(j){ return ADM_JOGOS[j.k] || j.k; });
     if(poucos.length) h += '<p class="perfdica">💡 ' + escHtml(tr('Pouco jogados na semana')) + ': ' + escHtml(poucos.join(', ')) + '. ' + escHtml(tr('O Jogo da semana já dá +★5 na missão do dia para um deles.')) + '</p>';
+    box.innerHTML = h;
+  }).catch(function(){});
+}
+// ⏱️ Abertura do site (auditoria 29/11/2026): quanto o site leva para abrir, de tw-medicao.js (1 em 5 visitas, sem dado pessoal).
+// Some sozinho enquanto a migração 20261129120000 não estiver aplicada (a função não existe e a chamada falha em silêncio).
+function admAbertura(){
+  contaRpc('admin_medicoes_abertura', {p_dias:7}).then(function(d){
+    var box = $('admAbertura'); if(!box || !d || !d.ok) return;
+    function s(ms){ return ms == null ? '—' : (Math.round(ms / 100) / 10).toLocaleString(typeof LANG === 'string' ? LANG : 'pt') + ' s'; }
+    var h = '<h3>⏱️ ' + escHtml(tr('Abertura do site (7 dias)')) + '</h3>';
+    if(!(d.grupos || []).length){ box.innerHTML = h + '<p class="perfcarr">' + escHtml(tr('Ainda sem medições.')) + '</p>'; return; }
+    h += '<div class="admnums">' + d.grupos.map(function(g){
+      return '<span>' + (g.celular ? '📱 ' + escHtml(tr('Celular')) : '💻 ' + escHtml(tr('Computador'))) + ': <b>' + s(g.primeira_tela_p50) + '</b> <small>(' + escHtml(tr('pior quarto')) + ' ' + s(g.primeira_tela_p75) + ' · ' + g.n + ' ' + escHtml(tr('medições')) + ')</small></span>';
+    }).join('') + '</div>';
+    var cel = d.grupos.filter(function(g){ return g.celular; })[0];
+    h += '<p class="perfdica">💡 ' + escHtml(cel && cel.primeira_tela_p75 > 2500 ? tr('No celular, 1 em 4 visitas espera mais de 2,5 s pela primeira tela: vale aliviar a abertura.') : tr('Tempo de abertura dentro do recomendado (até 2,5 s).')) + '</p>';
     box.innerHTML = h;
   }).catch(function(){});
 }

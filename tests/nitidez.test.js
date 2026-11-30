@@ -1,7 +1,7 @@
 // Nitidez automática dos canvas (17/11/2026): carregada antes de tudo, sem mudar o que os jogos enxergam.
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),js=fs.readFileSync(path.join(root,'tw-nitidez.js'),'utf8');
-const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),sora=fs.readFileSync(path.join(root,'sora-jump.html'),'utf8');
+const index=require('./index-montado.js')(),sora=fs.readFileSync(path.join(root,'sora-jump.html'),'utf8');
 for(const [nome,html] of [['index',index],['sora',sora]]){
   const i=html.indexOf('<script src="./tw-nitidez.js?v='),j=html.search(/^<script[ >]/m);
   assert.ok(i>=0&&i===j,nome+': tw-nitidez.js é o primeiro script da página');

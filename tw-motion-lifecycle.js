@@ -147,7 +147,11 @@ w.addEventListener('message',function(event){
 });
 w.addEventListener('resize',refreshAll,{passive:true});
 w.addEventListener('scroll',refreshAll,{passive:true,capture:true});
-if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',startScan,{once:true});else startScan();
+// Auditoria 29/11/2026: a varredura inicial lê o estilo de cada elemento da página (~1.300 nós × 3 estilos) e custava
+// ~100 ms no computador e ~400 ms num celular médio, bem na abertura. Agora espera o navegador folgar (no máximo 1,5 s):
+// até lá nada é pausado, e depois o resultado é o mesmo de antes (ela olha a página inteira de uma vez).
+function agendarScan(){if(w.requestIdleCallback)w.requestIdleCallback(startScan,{timeout:1500});else w.setTimeout(startScan,300);}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',agendarScan,{once:true});else agendarScan();
 function watchLoop(el,enabled,onResume,onPause){
  if(typeof el==='string')el=d.querySelector(el);
  if(!el) return {refresh:function(){},destroy:function(){},setEnabled:function(){}};

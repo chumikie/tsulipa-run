@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const raiz = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+const html = require('./index-montado.js')();
 const js = fs.readFileSync(path.join(raiz, 'charmaker.js'), 'utf8');
 const i = html.indexOf('<div class="cust" id="cust" hidden>'), f = html.indexOf('<div class="cust" id="cust_roupa">');
 assert.ok(i > 0 && f > i, 'editor do Você antes do bloco de roupa');

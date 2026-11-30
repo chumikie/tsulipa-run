@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const lado = fs.readFileSync(path.join(root, 'tw-lado.js'), 'utf8');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = require('./index-montado.js')();
 function opcoes(id){
   const i = html.indexOf('id="' + id + '"'), j = html.indexOf('</select>', i);
   return [...html.slice(i, j).matchAll(/value="([^"]*)"/g)].map(m => m[1]).filter(Boolean);

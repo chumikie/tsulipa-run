@@ -230,3 +230,10 @@ body.tw-cel #battleStage,body.tw-cel #battleOv .battle-resultado h3{scroll-margi
 :root[data-theme="dark"] .battle-previa .bp-rod{color:#d6c2ff}
 .battle-previa li.bp-v{border-color:#9fdc6f;box-shadow:inset 4px 0 0 #7cc94a}
 .battle-previa li.bp-d{border-color:#ff9cb8;box-shadow:inset 4px 0 0 #ff6f9a}
+/* 30/11/2026: Plano B (rival do dia oficial) */
+.battle-planob{margin:10px 0 2px;text-align:center}
+.battle-planob .btn[aria-pressed="true"]{background:#b6ff3b;color:#2c4a00;border-color:#7cc94a}
+.battle-planob .battle-hint{margin:6px 0 0}
+.battle-planob-ok{font-weight:800;color:#3c6a10}
+:root[data-theme="dark"] .battle-planob-ok{color:#c9ff7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .battle-planob-ok{color:#c9ff7a}}

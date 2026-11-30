@@ -856,3 +856,12 @@ html body .studiop .stgrupo>b{text-align:start;font-size:12px;font-weight:800;ma
    Colunas um pouco mais largas (3 por linha a 390 px, 2 a 320 px; 7,3em = 117 px) e quebra só entre palavras. */
 .studiop .stcategorias{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.3em),1fr))}
 .studiop .stcategorias .stabab{font-size:13px;padding-inline:4px;overflow-wrap:normal;word-break:normal;hyphens:auto}
+/* 30/11/2026: cruzar flores, herbário e enfeite do Café (Bloom⭐Garden!) */
+.bloomcruza,.bloomenfeite{margin-top:12px}
+.bloomherb .bloomherb-falta{border-style:dashed;opacity:.75}
+.bloomherb .bloomherb-falta i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f3ecff;font:900 20px "M PLUS Rounded 1c",sans-serif;font-style:normal;color:#9b86c8}
+.bloomherb small{max-width:9em;text-align:center}
+.bloomcruzamsg{font-weight:800;color:#5a2bc4}
+.bloomenfeite .btn .bloomic,.bloomcruza .btn .bloomic{width:28px;height:28px;vertical-align:middle}
+:root[data-theme="dark"] .bloomcruzamsg{color:#d6c2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bloomcruzamsg{color:#d6c2ff}}

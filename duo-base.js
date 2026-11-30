@@ -65,7 +65,10 @@ function perfLoja2UI(){
     var prev = it[4] === 'duo' ? '<i class="lojaemo" aria-hidden="true">' + it[1] + '</i>' : '<canvas width="160" height="160" data-l2="' + it[0] + '"></canvas>';
     var tipo = it[4] === 'pose' ? tr('Pose') : it[4] === 'expr' ? tr('Expressão') : it[4] === 'acc' ? tr('Acessório') : it[4] === 'item' ? tr('Item') : 'Moon⭐Duo!';
     return '<div class="perfroupa">' + prev + '<b>' + it[1] + ' ' + escHtml(tr(it[2])) + '</b><small class="perftemp" translate="no">' + escHtml(tipo) + '</small>' +
-      (dono ? '<em class="ok">✓ ' + escHtml(tr('Seu')) + '</em>' : '<button type="button" class="btn" data-comprar2="' + it[0] + '"' + (starT < it[3] ? ' disabled' : '') + '>★' + it[3] + '</button>') + '</div>';
+      (dono ? '<em class="ok">✓ ' + escHtml(tr('Seu')) + '</em>' : '<button type="button" class="btn" data-comprar2="' + it[0] + '"' + (starT < it[3] ? ' disabled' : '') + '>★' + it[3] + '</button>' +
+        // 30/11/2026: na Zipper⭐Shop!, provar junto com a roupa (prévia; só salva depois de comprar)
+        (typeof shopOv !== 'undefined' && !shopOv.hidden && typeof shopExtraProvavel === 'function' && shopExtraProvavel(it[0]) ?
+          '<button type="button" class="btn alt" data-provar2="' + it[0] + '" aria-pressed="' + (shopProvaExtra === it[0]) + '">' + escHtml(shopProvaTexto(0) + ' · ' + tr(it[2])) + '</button>' : '')) + '</div>';
   }).join('');}
   [box,boxAcc,boxItens].forEach(perfMiniaturasLiberar);
   boxAcc.innerHTML=cards(L.filter(function(it){return it[4]==='acc';}));

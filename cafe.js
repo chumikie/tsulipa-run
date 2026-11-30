@@ -983,7 +983,10 @@ function cfDecor(x, W2, H2, k, t){
   var brilho = (Math.sin(t / 14) + 1) / 2; x.globalAlpha = brilho; Est(px + 4.5 * k, pb - 12 * k, 1.2, '#ffffff'); x.globalAlpha = 1;
   // vasinho com flor
   var vx = W2 * .955; x.fillStyle = '#5fb04a'; x.fillRect(vx - .5 * k, pb - 12 * k, 1 * k, 7 * k); E(vx - 2 * k, pb - 9 * k, 2, 1); E(vx + 2 * k, pb - 8 * k, 2, 1);
-  x.fillStyle = '#ffb3d9'; [[0, -14], [-1.8, -12.6], [1.8, -12.6], [-1.1, -10.8], [1.1, -10.8]].forEach(function(p){ E(vx + p[0] * k, pb + p[1] * k, 1.4, 1.4); }); x.fillStyle = '#ffd23f'; E(vx, pb - 12.4 * k, .9, .9);
+  // 30/11/2026: o vasinho usa a flor escolhida no Bloom⭐Garden! (enfeite, não gasta a flor); sem escolha, a florzinha de sempre.
+  var enf = window.TW_BLOOM_ENFEITE ? window.TW_BLOOM_ENFEITE.atual() : '';
+  if(enf){ try{ window.TW_BLOOM_ENFEITE.desenhar(x, enf, vx, pb - 12.4 * k, 3.3 * k); }catch(e){ enf = ''; } }
+  if(!enf){ x.fillStyle = '#ffb3d9'; [[0, -14], [-1.8, -12.6], [1.8, -12.6], [-1.1, -10.8], [1.1, -10.8]].forEach(function(p){ E(vx + p[0] * k, pb + p[1] * k, 1.4, 1.4); }); x.fillStyle = '#ffd23f'; E(vx, pb - 12.4 * k, .9, .9); }
   var vaso = x.createLinearGradient(vx - 3 * k, 0, vx + 3 * k, 0);
   vaso.addColorStop(0, '#a96b43'); vaso.addColorStop(.45, '#e9ae7d'); vaso.addColorStop(1, '#ba7c4e');
   x.fillStyle = vaso; x.fillRect(vx - 3 * k, pb - 5 * k, 6 * k, 5 * k);

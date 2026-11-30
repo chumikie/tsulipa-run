@@ -48,6 +48,75 @@
   }
   var arranjo=[], stDono='', abertura=0;
   function temFlor(k){return st && stDono===donoJardim() && st.flores && ORDEM.indexOf(k)>=0 && +st.flores[k]>0;}
+  // 30/11/2026: cruzar flores, herbário e enfeite do Happy⭐Cafe!. Nada disso gasta flor nem passa pelo servidor:
+  // é coleção e decoração, guardadas neste aparelho por conta (tw_bloom_extra_v1). Precisa ter as duas flores do par.
+  // Uma descoberta nova por dia (Brasília); cada par dá sempre o mesmo híbrido, com a forma de um pai e as cores dos dois.
+  var HIB = {
+    sakura_tulipa:{forma:'tulipa', nome:{pt:'Sakulipa',en:'Sakulipa',es:'Sakulipa',id:'Sakulipa',th:'ซากุลิปา',ja:'サクリパ'}},
+    sakura_girassol:{forma:'girassol', nome:{pt:'Sakurassol',en:'Sakurasol',es:'Sakurasol',id:'Sakurasol',th:'ซากุระซอล',ja:'サクラソル'}},
+    sakura_lunar:{forma:'lunar', nome:{pt:'Sakuralua',en:'Sakuramoon',es:'Sakuraluna',id:'Sakurabulan',th:'ซากุระจันทร์',ja:'サクラルナ'}},
+    tulipa_girassol:{forma:'tulipa', nome:{pt:'Tulissol',en:'Tulisol',es:'Tulisol',id:'Tulisol',th:'ทิวลิปตะวัน',ja:'チューリソル'}},
+    tulipa_lunar:{forma:'lunar', nome:{pt:'Tulilua',en:'Tulimoon',es:'Tuliluna',id:'Tulibulan',th:'ทิวลิปจันทร์',ja:'チューリルナ'}},
+    girassol_lunar:{forma:'girassol', nome:{pt:'Girassolua',en:'Sunmoon',es:'Girasoluna',id:'Matahari-bulan',th:'ตะวันจันทร์',ja:'ヒマワリルナ'}}
+  };
+  var EXTRA_TR = {
+    pt:['🧪 Cruzar flores','Escolha 2 flores diferentes que você tem. Não gasta nenhuma.','Cruzar','Nasceu a {n}! Foi para o herbário.','Você já descobriu esse par.','Uma descoberta por dia: volte amanhã.','📖 Herbário','{n} de 6','☕ Enfeite do Happy⭐Cafe!','O vasinho do balcão do Café usa esta flor. Não gasta a flor.','Sem enfeite','Colha 2 flores diferentes para cruzar.'],
+    en:['🧪 Cross flowers','Pick 2 different flowers you own. None are used up.','Cross','A {n} bloomed! It went to the herbarium.','You already found this pair.','One discovery per day: come back tomorrow.','📖 Herbarium','{n} of 6','☕ Happy⭐Cafe! decoration','The little vase on the Café counter uses this flower. The flower is not used up.','No decoration','Pick 2 different flowers to cross them.'],
+    es:['🧪 Cruzar flores','Elige 2 flores diferentes que tengas. No se gasta ninguna.','Cruzar','¡Nació una {n}! Fue al herbario.','Ya descubriste este par.','Un descubrimiento por día: vuelve mañana.','📖 Herbario','{n} de 6','☕ Adorno del Happy⭐Cafe!','El florero del mostrador del Café usa esta flor. No se gasta la flor.','Sin adorno','Cosecha 2 flores diferentes para cruzarlas.'],
+    id:['🧪 Silangkan bunga','Pilih 2 bunga berbeda yang kamu punya. Tidak ada yang terpakai.','Silangkan','{n} mekar! Masuk ke herbarium.','Pasangan ini sudah kamu temukan.','Satu penemuan per hari: kembali besok.','📖 Herbarium','{n} dari 6','☕ Hiasan Happy⭐Cafe!','Vas kecil di meja Café memakai bunga ini. Bunganya tidak terpakai.','Tanpa hiasan','Petik 2 bunga berbeda untuk menyilangkannya.'],
+    th:['🧪 ผสมดอกไม้','เลือกดอกไม้ 2 ชนิดที่คุณมี ไม่เสียดอกไม้','ผสม','{n} บานแล้ว! เก็บเข้าสมุดพรรณไม้','คุณค้นพบคู่นี้แล้ว','ค้นพบได้วันละครั้ง พรุ่งนี้มาใหม่นะ','📖 สมุดพรรณไม้','{n} จาก 6','☕ ของแต่ง Happy⭐Cafe!','แจกันเล็กบนเคาน์เตอร์คาเฟ่ใช้ดอกนี้ ไม่เสียดอกไม้','ไม่แต่ง','เก็บดอกไม้ 2 ชนิดก่อนจึงจะผสมได้'],
+    ja:['🧪 花をかけ合わせる','持っている違う花を2つ選んでね。花は減りません。','かけ合わせる','{n}が咲いた！植物図鑑に入ったよ。','この組み合わせはもう見つけたよ。','発見は1日1回：また明日ね。','📖 植物図鑑','{n} / 6','☕ Happy⭐Cafe!の飾り','カフェのカウンターの小さな花びんにこの花を飾ります。花は減りません。','飾らない','違う花を2つ摘むとかけ合わせられます。']
+  };
+  function xt(i, n){ var L = typeof LANG === 'string' && EXTRA_TR[LANG] ? LANG : 'pt'; return String(EXTRA_TR[L][i]).replace('{n}', n); }
+  function hibChave(a, b){ var ia = ORDEM.indexOf(a), ib = ORDEM.indexOf(b); if(ia < 0 || ib < 0 || ia === ib) return ''; return ia < ib ? a + '_' + b : b + '_' + a; }
+  function hibNome(k){ var h = HIB[k]; if(!h) return t(k); var L = typeof LANG === 'string' ? LANG : 'pt'; return h.nome[L] || h.nome.pt; }
+  function nomeFlor(k){ return HIB[k] ? hibNome(k) : t(k); }
+  function hojeBR(){ return new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); }
+  var EXTRA_KEY = 'tw_bloom_extra_v1';
+  function extraTudo(){ try{ var o = JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+  function extraDe(dono){ var o = extraTudo()[dono || donoJardim()] || {}; o.herb = o.herb && typeof o.herb === 'object' ? o.herb : {}; return o; }
+  function extraGravar(ex){ var dono = donoJardim(); if(!dono) return; var o = extraTudo(); o[dono] = ex; try{ localStorage.setItem(EXTRA_KEY, JSON.stringify(o)); }catch(e){} }
+  var cruza = [], cruzaMsg = '';
+  function enfeiteValido(ex, k){ return !!k && (ORDEM.indexOf(k) >= 0 || (HIB[k] && ex.herb[k])); }
+  function cruzar(){
+    if(cruza.length !== 2 || !cruza.every(temFlor)) return;
+    var k = hibChave(cruza[0], cruza[1]), ex = extraDe(); if(!k) return;
+    if(ex.herb[k]){ cruzaMsg = xt(4); ui(); return; }
+    if(ex.cruzou === hojeBR()){ cruzaMsg = xt(5); ui(); return; }
+    ex.herb[k] = hojeBR(); ex.cruzou = hojeBR(); extraGravar(ex); cruza = []; cruzaMsg = xt(3, hibNome(k));
+    try{ if(typeof sfx !== 'undefined' && sfx.rank) sfx.rank(); }catch(e){}
+    ui();
+  }
+  function extraHtml(tem, dis){
+    var ex = extraDe(), h = '', hoje = ex.cruzou === hojeBR();
+    cruza = cruza.filter(temFlor);
+    var par = cruza.length === 2 ? hibChave(cruza[0], cruza[1]) : '';
+    h += '<fieldset class="bloomarranjo bloomcruza"><legend>' + esc(xt(0)) + '</legend>';
+    if(tem.length < 2) h += '<p class="bloomdica">' + esc(xt(11)) + '</p>';
+    else {
+      h += '<p class="bloomdica">' + esc(hoje ? xt(5) : xt(1)) + '</p><div class="btns">' + tem.map(function(k){
+        var sel = cruza.indexOf(k) >= 0;
+        return '<button type="button" class="btn alt" data-bloom="cruza-flor" data-s="' + k + '" aria-pressed="' + sel + '"' + (dis || hoje || (!sel && cruza.length >= 2) ? ' disabled' : '') + '>' + icone(k, 1) + '<span>' + esc(t(k)) + '</span></button>';
+      }).join('') + '</div><button type="button" class="btn" data-bloom="cruzar"' + (dis || hoje || !par || ex.herb[par] ? ' disabled' : '') + '>' + esc(xt(2)) + '</button>';
+      if(par && ex.herb[par] && !hoje) h += '<p class="bloomdica">' + esc(xt(4)) + '</p>';
+    }
+    if(cruzaMsg) h += '<p class="bloomdica bloomcruzamsg" role="status">' + esc(cruzaMsg) + '</p>';
+    h += '</fieldset>';
+    var achados = Object.keys(HIB).filter(function(k){ return ex.herb[k]; });
+    h += '<h3>' + esc(xt(6)) + ' <small>' + esc(xt(7, achados.length)) + '</small></h3><div class="bloomvasos bloomherb">' + Object.keys(HIB).map(function(k){
+      var p = k.split('_');
+      return ex.herb[k] ? '<span>' + icone(k, 1) + '<b>' + esc(hibNome(k)) + '</b><small>' + esc(t(p[0]) + ' × ' + t(p[1])) + '</small></span>'
+        : '<span class="bloomherb-falta" aria-label="' + esc(t(p[0]) + ' × ' + t(p[1])) + ': ?"><i aria-hidden="true">?</i><small>' + SEM[p[0]][0] + ' × ' + SEM[p[1]][0] + '</small></span>';
+    }).join('') + '</div>';
+    var opcoes = tem.concat(achados), atual = enfeiteValido(ex, ex.cafe) ? ex.cafe : '';
+    if(opcoes.length){
+      h += '<fieldset class="bloomarranjo bloomenfeite"><legend>' + esc(xt(8)) + '</legend><p class="bloomdica">' + esc(xt(9)) + '</p><div class="btns">' +
+        '<button type="button" class="btn alt" data-bloom="enfeite" data-s="" aria-pressed="' + !atual + '"' + dis + '><span>' + esc(xt(10)) + '</span></button>' +
+        opcoes.map(function(k){ return '<button type="button" class="btn alt" data-bloom="enfeite" data-s="' + k + '" aria-pressed="' + (atual === k) + '"' + dis + '>' + icone(k, 1) + '<span>' + esc(nomeFlor(k)) + '</span></button>'; }).join('') +
+        '</div></fieldset>';
+    }
+    return h;
+  }
   function trocarFlor(k){
     if(!temFlor(k))return;
     var i=arranjo.indexOf(k);
@@ -101,6 +170,9 @@
       if(stDono!==donoJardim()){ abrir(); return; }
       if(ocupado)return;
       if(a==='buque'){ if(window.TW_PET_VIDA && TW_PET_VIDA.buque()) ui(); return; }
+      if(a==='cruza-flor'){ var cf2 = b.getAttribute('data-s'), ci = cruza.indexOf(cf2); if(ci >= 0) cruza.splice(ci, 1); else if(cruza.length < 2 && temFlor(cf2)) cruza.push(cf2); cruzaMsg = ''; ui(); var foco = ov.querySelector('[data-bloom="cruza-flor"][data-s="' + cf2 + '"]'); if(foco) foco.focus({preventScroll:true}); return; }
+      if(a==='cruzar'){ cruzar(); return; }
+      if(a==='enfeite'){ var ex2 = extraDe(), ek = b.getAttribute('data-s') || ''; if(ek && !temFlor(ek) && !(HIB[ek] && ex2.herb[ek])) return; ex2.cafe = ek; extraGravar(ex2); ui(); var fe = ov.querySelector('[data-bloom="enfeite"][data-s="' + ek + '"]'); if(fe) fe.focus({preventScroll:true}); return; }
       if(a==='arranjo-flor'){trocarFlor(b.getAttribute('data-s'));return;}
       if(a==='arranjo-studio'){
         var flores=arranjo.filter(temFlor);
@@ -305,6 +377,7 @@
       }).join('')+'</div><button type="button" class="btn" data-bloom="arranjo-studio"'+(ocupado||arranjo.length<2?' disabled':'')+
         '>'+esc(texto[1])+'</button></fieldset>';
     }
+    h += extraHtml(tem, dis);
     // 29/11/2026: buquê para o pet (não gasta a flor; 1 por dia, em tw-pet-vida.js)
     var bq = tem.length && window.TW_PET_VIDA ? TW_PET_VIDA.podeBuque() : 'semPet';
     if(bq !== 'semPet'){   // sem pet adotado, o botão nem aparece
@@ -534,8 +607,12 @@
     }catch(e){}
   }
   // Cada espécie tem o seu desenho: pétalas com entalhe (sakura), taça (tulipa), coroa e miolo (girassol), estrela (flor-lunar).
+  function misturar(a, b){ var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), r = ((pa >> 16) + (pb >> 16)) >> 1, g2 = (((pa >> 8) & 255) + ((pb >> 8) & 255)) >> 1, b2 = ((pa & 255) + (pb & 255)) >> 1; return '#' + ((1 << 24) + (r << 16) + (g2 << 8) + b2).toString(16).slice(1); }
   function cabeca(x, k, cx, cy, r, tm, brilho){
+    if(HIB[k] && !COR[k]){ var pp = k.split('_'), forma = HIB[k].forma, outra = pp[0] === forma ? pp[1] : pp[0];
+      COR[k] = COR[forma].map(function(c0, j){ return j === 2 && forma === 'girassol' ? c0 : misturar(c0, COR[outra][j]); }); }
     var c = COR[k] || COR.sakura, i, a;
+    if(HIB[k]) k = HIB[k].forma;
     x.save(); x.translate(cx, cy);
     if(k === 'tulipa'){
       x.fillStyle = c[2]; x.beginPath(); x.moveTo(-r * .46, r * .5); x.quadraticCurveTo(0, -r * 1.7, r * .46, r * .5); x.quadraticCurveTo(0, r * .9, -r * .46, r * .5); x.fill();
@@ -603,6 +680,12 @@
   window.bloomResumo = function(){ return st && stDono===donoJardim() ? {regar:pendentes(false).length, colher:pendentes(true).length} : null; };
   window.bloomSondar = sondar;
   window.bloomDesenharFlor = function(ctx, flor, x, y, raio){ cabeca(ctx, flor, x, y, raio, 0, false); };
+  // Enfeite do Café (30/11): o Happy⭐Cafe! pergunta qual flor vai no vasinho do balcão desta conta.
+  window.TW_BLOOM_ENFEITE = {
+    atual:function(){ var dono = donoJardim(); if(!dono) return ''; var ex = extraDe(dono); return enfeiteValido(ex, ex.cafe) ? ex.cafe : ''; },
+    desenhar:function(ctx, k, x, y, raio){ cabeca(ctx, k, x, y, raio, 0, false); },
+    _hibChave:hibChave, _HIB:HIB
+  };
   window.BLOOM_TR = T;
   // Liga depois do login: quando o hub se redesenha, pergunta ao servidor uma única vez.
   var contaSondada = '', trocaConta = 0;

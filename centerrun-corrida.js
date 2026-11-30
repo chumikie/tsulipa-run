@@ -91,6 +91,7 @@ function crMetaConferir(){
     }else{
       crMeta.pontos = crMeta.i === 1 ? 200 : 400; score += crMeta.pontos;
       toast = (crMeta.i === 2 ? '🏅 ' + crTr('Metas da corrida completas!') : '🎯 ' + crTr('Meta cumprida!')) + ' +' + crMeta.pontos; toastT = 140;
+      if(crMeta.i === 2){ crFestaComecar(); try{ document.dispatchEvent(new CustomEvent('tw-corrida-metas')); }catch(_){} }
     }
     crMeta.proxima = frame + 150;   // a próxima aparece depois do brilho
     try{ if(sfx && sfx.rank) sfx.rank(); }catch(e){}
@@ -648,6 +649,41 @@ function crOndaQuadro(){
   var t = (frame - CR_ONDA.inicio) % CR_ONDA.ciclo, r0 = CR_ONDA.ciclo - CR_ONDA.respiro;
   if(t >= r0 && t < r0 + 30 && crOndaAviso !== 1){ crOndaAviso = 1; crPop('🌬️ ' + crTr('Respiro'), '#9fe7ff'); }
   else if(t >= CR_ONDA.ciclo - 50 && crOndaAviso !== 2){ crOndaAviso = 2; crPop('⚡ ' + crTr('Acelera!'), '#ffd166'); }
+}
+// 30/11/2026: o clima acompanha a onda. No respiro o palco esfria (véu azul-lavanda que sobe junto com a desaceleração);
+// quando volta a acelerar, faixas de velocidade passam pelo céu por ~1,5 s. Fica atrás dos obstáculos e do Idol,
+// some no "reduzir movimento" (só o véu, sem as faixas) e não mexe em nada da corrida.
+var crOndaAcelT = 0;
+function crOndaClima(){
+  if(frame < CR_ONDA.inicio) crOndaAcelT = 0;
+  if(state !== 'play' || isTestGame || crPratica || frame < CR_ONDA.inicio) return;
+  var o = crOnda(frame), fundo = 1 - CR_ONDA.fundo, a = fundo > 0 ? (1 - o) / fundo : 0;
+  if(a > .01){ g.save(); var v = g.createLinearGradient(0, 0, 0, GY); v.addColorStop(0, 'rgba(126,170,255,' + (.26 * a).toFixed(3) + ')'); v.addColorStop(1, 'rgba(190,160,255,' + (.14 * a).toFixed(3) + ')'); g.fillStyle = v; g.fillRect(0, 0, W, GY); g.restore(); }
+  var t = (frame - CR_ONDA.inicio) % CR_ONDA.ciclo;
+  if(t < 1 && frame > CR_ONDA.inicio + 1) crOndaAcelT = 90;
+  if(crOndaAcelT > 0){
+    crOndaAcelT--;
+    if(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var f = crOndaAcelT / 90; g.save(); g.globalAlpha = Math.min(1, f * 1.6) * .5; g.strokeStyle = '#ffe27a'; g.lineCap = 'round';
+    for(var i = 0; i < 9; i++){ var y = 26 + ((i * 53) % Math.max(60, GY - 50)), comp = 60 + (i % 3) * 40, x = W - ((frame * (14 + i % 4 * 3) + i * 137) % (W + comp));
+      g.lineWidth = 1.5 + i % 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + comp, y); g.stroke(); }
+    g.restore();
+  }
+}
+// Celebração da 3ª meta: confete nas cores do trio caindo sobre o palco por ~2 s (só na corrida, só uma vez).
+var crFesta = null;
+function crFestaComecar(){
+  var cores = ['#9b30d9', '#b6ff3b', '#4169e1', '#ff6fb5', '#ffe14d'], ps = [];
+  for(var i = 0; i < 46; i++) ps.push({x:(i * 97) % W, y:-10 - (i * 37) % 120, vx:((i * 13) % 7 - 3) * .35, vy:1.6 + (i % 5) * .45, r:(i * 29) % 360, c:cores[i % 5], w:4 + i % 3});
+  crFesta = {t:130, ps:ps};
+}
+function crFestaDesenhar(){
+  if(!crFesta) return;
+  if(crFesta.t-- <= 0 || state !== 'play'){ crFesta = null; return; }
+  var reduz = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  g.save(); g.globalAlpha = Math.min(1, crFesta.t / 30);
+  crFesta.ps.forEach(function(p){ if(!reduz){ p.x += p.vx; p.y += p.vy; p.r += 7; } g.save(); g.translate(p.x, p.y); g.rotate(p.r * Math.PI / 180); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); g.restore(); });
+  g.restore();
 }
 // Avisos curtos acima do Idol (não ocupam o toast, que é das metas e das cartas)
 function crPop(txt, cor){ var n = pops.filter(function(p){ return p.cor && p.t < 24; }).length; pops.push({x:P.x + 15, y:P.y - 18 - n * 19, t:0, s:txt, cor:cor}); }   // empilha se vierem juntos
@@ -1249,6 +1285,7 @@ function draw(){
   g.fillStyle=P2[7];g.shadowColor=P2[7];g.shadowBlur=14;g.fillRect(0,GY,W,3);g.shadowBlur=0;
   g.fillStyle='rgba(255,255,255,.12)';for(var x=-(dist%60);x<W;x+=60)g.fillRect(x,GY+22,30,3);
   }
+  crOndaClima();   // 30/11: véu do respiro e faixas da aceleração, atrás de obstáculos e Idol
   obs.forEach(function(o){
     if(typeof obsDesenhar==='function'){obsDesenhar(o);return;}
     if(o.k==='cable'){g.fillStyle='#222';g.fillRect(o.x,o.y+4,o.w,6);g.fillStyle='#ffd23f';g.fillRect(o.x+6,o.y+2,10,10);g.fillRect(o.x+o.w-16,o.y+2,10,10)}
@@ -1433,6 +1470,7 @@ g.save();
     g.font='700 12px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#ff9ccd';g.fillText(tr(RANKS[rankI||rankOf(score)][1]),14,46);g.fillStyle='#ffe14d';g.fillText('★ '+stars,14,64);
   }
   if(pw&&state==='play'){g.textAlign='right';g.fillStyle='#ffe14d';g.fillText((pw.k==='fever'?tr('Fever '):pw.k==='alien'?tr('Abdução '):pw.k==='gigante'?tr('Mega '):pw.k==='unit'?tr('Unit ✨ '):tr('Ímã '))+Math.ceil(pw.t/60)+'s',W-16,72)}
+  crFestaDesenhar();
   crMetaDesenhar();
   if(!crPratica&&toastT>0){g.globalAlpha=Math.min(1,toastT/30);g.textAlign='center';g.font='800 '+(W<500?16:26)+'px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#fff';g.shadowColor='#ff6fb5';g.shadowBlur=16;g.fillText(toast,W/2,W<500?122:86,W-24);g.shadowBlur=0;g.globalAlpha=1}
 }

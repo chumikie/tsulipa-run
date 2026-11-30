@@ -1401,3 +1401,23 @@ body.tw-cel .tw-audio-controles input[type="range"]{min-height:36px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twc-tema-semana{background:color-mix(in srgb,var(--tema,#7b3ff0) 22%,#1d1438);color:#efe6ff}}
 :root[data-theme="dark"] .twc-tema-semana{background:color-mix(in srgb,var(--tema,#7b3ff0) 22%,#1d1438);color:#efe6ff}
 .twc-tema-selo{margin-left:4px}
+/* 30/11/2026: lista de desejos e missões da semana no "Esta semana" */
+.twd-linha,.twms-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;margin-top:6px}
+.twd-nome,.twms-txt{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:13px;line-height:1.35}
+.twd-nome em,.twms-txt em{font-style:normal;opacity:.75;font-weight:800}
+.twd-barra{grid-column:1/-1;display:block;height:7px;border-radius:7px;background:#efe7ff;overflow:hidden}
+.twd-barra b{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#ff6fb5,#9b30d9)}
+.twd-ok .twd-barra b,.twms-ok .twd-barra b{background:linear-gradient(90deg,#b6ff3b,#5cc72c)}
+.twd-linha small,.twms-linha small{grid-column:1/-1}
+.twms-linha .twms-pegar{grid-column:1/-1;justify-self:start;margin-top:2px}
+.twms-ok .twms-txt{opacity:.7}
+.twms-ate{font-style:normal;font-weight:700;opacity:.7}
+.twms-bonus{display:block;margin-top:6px;font-weight:800}
+.twd-mais{display:block;margin-top:4px;font-weight:800}
+#shopCorpo .perfroupa{position:relative}
+.twd-coracao{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:2px solid #f3d2ff;background:#fff;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 0 rgba(123,63,240,.15)}
+.twd-coracao[aria-pressed="true"]{background:#ffe3f6;border-color:#ff6fb5}
+.twd-coracao:focus-visible{outline:3px solid #7b3ff0;outline-offset:2px}
+:root[data-theme="dark"] .twd-barra{background:#3a2b63}
+:root[data-theme="dark"] .twd-coracao{background:#2a1d4d;border-color:#5b47a0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twd-barra{background:#3a2b63}:root:not([data-theme="light"]) .twd-coracao{background:#2a1d4d;border-color:#5b47a0}}

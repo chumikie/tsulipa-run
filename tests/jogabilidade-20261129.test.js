@@ -47,7 +47,7 @@ function carregarPet(pet){
   const ouvintes={},avisos=[];let salvo=0;
   const ctx={LANG:'pt',Math,Date,JSON,petData:pet?{ativo:'tsu',pets:{tsu:pet}}:null,
     petLoad(){},petAtivo(){return ctx.petData&&ctx.petData.pets.tsu;},petSave(){salvo++;},petTick(){},
-    contaAviso:t=>avisos.push(t),document:{addEventListener:(n,f)=>{ouvintes[n]=f;},getElementById:()=>null}};
+    contaAviso:t=>avisos.push(t),setTimeout:()=>0,TW_HUMOR:{ouvir:f=>{ouvintes.humor=f;}},document:{addEventListener:(n,f)=>{ouvintes[n]=f;},getElementById:()=>null}};
   ctx.window=ctx;vm.createContext(ctx);vm.runInContext(ler('tw-pet-vida.js'),ctx);
   return {ctx,ouvintes,avisos,salvo:()=>salvo};
 }
@@ -59,6 +59,9 @@ assert.equal(pet.humor,58,'corrida de teste ou sem pontos não conta');
 for(let i=0;i<8;i++)P.ouvintes['tw-corrida-fim']({detail:{pontos:500}});
 assert.equal(P.ctx.petData.vida.corrida,5,'no máximo 5 corridas por dia');
 P.ouvintes['tw-foto-salva']({});assert.equal(pet.humor,Math.min(100,58+4*8+5),'foto: +5 humor');
+const humor0=pet.humor,energia0=pet.energia;P.ouvintes.humor('humor','karaoke',false);
+assert.deepEqual([pet.humor,pet.energia],[Math.min(100,humor0+6),Math.max(0,energia0-3)],'karaoke confirmado: +6 humor, −3 energia');
+P.ouvintes.humor('humor','karaoke',true);P.ouvintes.humor('humor','run',false);assert.equal(P.ctx.petData.vida.karaoke,1,'só karaoke confirmado (não fraco) conta');
 assert.equal(P.ctx.TW_PET_VIDA.podeBuque(),'');assert(P.ctx.TW_PET_VIDA.buque());
 assert.equal(P.ctx.TW_PET_VIDA.podeBuque(),'buqueJa','buquê: 1 por dia');assert.equal(P.ctx.TW_PET_VIDA.buque(),false);
 assert(P.avisos.some(t=>/Chu ganhou um buquê/.test(t)),'avisa com o nome do pet');

@@ -14,10 +14,46 @@ var SHOP_PROVADOR_TR={
   ja:['試着','現在のコーデ','試着したコーデ','試着をやめる']
 };
 function shopProvaTexto(i){return (SHOP_PROVADOR_TR[LANG]||SHOP_PROVADOR_TR.pt)[i];}
+// 30/11/2026: provador completo. Além da roupa, dá para provar junto um acessório, um item, uma pose ou uma
+// expressão da lojinha (um de cada vez, somado à roupa). É só prévia: salvar continua exigindo a compra.
+var shopProvaExtra='';
+var SHOP_FALA_TR={
+  pt:['Ficou a sua cara!','Combina tanto com você!','Esse look brilha no palco!','Guardei na sua lista 💜','{i} está com 30% off esta semana!','Já dá para levar {i}! 💜','Compre a peça para salvar com ela.'],
+  en:['That is so you!','It suits you so well!','This look shines on stage!','Saved to your wishlist 💜','{i} is 30% off this week!','You can already take {i}! 💜','Buy the piece to save with it.'],
+  es:['¡Te queda perfecto!','¡Te combina muchísimo!','¡Este look brilla en el escenario!','Lo guardé en tu lista 💜','¡{i} tiene 30% de descuento esta semana!','¡Ya puedes llevarte {i}! 💜','Compra la prenda para guardar con ella.'],
+  id:['Cocok banget buatmu!','Serasi sekali denganmu!','Penampilan ini bersinar di panggung!','Sudah kusimpan di daftarmu 💜','{i} diskon 30% minggu ini!','Kamu sudah bisa membawa {i}! 💜','Beli barangnya untuk menyimpan dengan itu.'],
+  th:['เข้ากับคุณสุด ๆ!','เหมาะกับคุณมาก!','ลุคนี้เปล่งประกายบนเวที!','เก็บไว้ในรายการของคุณแล้ว 💜','{i} ลด 30% สัปดาห์นี้!','ซื้อ {i} ได้แล้วนะ! 💜','ซื้อชิ้นนี้ก่อนจึงจะบันทึกได้'],
+  ja:['すごく似合ってる！','ぴったりだね！','このコーデ、ステージで映える！','ほしいものリストに入れたよ 💜','{i}は今週30%オフ！','もう{i}を買えるよ！💜','保存するにはアイテムを買ってね。']
+};
+function shopFalaTxt(i,item){return String((SHOP_FALA_TR[LANG]||SHOP_FALA_TR.pt)[i]).replace('{i}',item||'');}
+function shopFalar(txt){ shopFala={txt:txt,t0:shopT+(shopT<40?40-shopT:0)}; }
+function shopExtraInfo(k){ if(!k||typeof LOJA_EXTRA==='undefined')return null; for(var i=0;i<LOJA_EXTRA.length;i++)if(LOJA_EXTRA[i][0]===k)return LOJA_EXTRA[i];
+  if(/^pose_/.test(k)&&typeof PERF_POSES!=='undefined')for(var j=0;j<PERF_POSES.length;j++)if('pose_'+PERF_POSES[j][0]===k)return [k,PERF_POSES[j][1],PERF_POSES[j][2],PERF_POSES[j][3],'pose'];
+  return null; }
+function shopExtraProvavel(k){ return /^(pose_|expr_|det_(coelho|tulipa|torrada)$|hat_palha$)/.test(k||''); }
+function shopExtraAplicar(av,k){
+  if(!k||!av)return av;
+  if(/^pose_/.test(k))av.pose=k.slice(5);
+  else if(/^expr_/.test(k))av.expr=+k.slice(5);
+  else if(/^det_/.test(k)){av.c.det=k.slice(4);}
+  else if(k==='hat_palha')av.c.hat='palha';
+  return av;
+}
+function shopProvarExtra(k){
+  if(!shopExtraProvavel(k))return;
+  shopProvaExtra=shopProvaExtra===k?'':k;
+  document.querySelectorAll('#shopCorpo [data-provar2]').forEach(function(b){
+    var ativo=b.dataset.provar2===shopProvaExtra;b.setAttribute('aria-pressed',String(ativo));
+    var card=b.closest('.perfroupa');if(card)card.classList.toggle('on',ativo);
+  });
+  if(shopProvaExtra)shopFalar(shopFalaTxt((shopT>>4)%3));
+  shopProvador();
+}
 function shopProvar(codigo){
   var item=perfLojaInfo(codigo);
   if(!item)return;
   perfProva=perfProva===codigo?'':codigo;
+  if(perfProva)shopFalar(shopFalaTxt((shopT>>4)%3));
   var lista=$('perfLoja');
   lista.querySelectorAll('button[data-provar]').forEach(function(b){
     var ativo=b.dataset.provar===perfProva;
@@ -99,8 +135,10 @@ function shopUI(){
   if(typeof perfLoja2UI === 'function') perfLoja2UI();
   shopProvador();shopExibirAba(shopAba);
 }
-function shopAvAtual(comProva){   // o seu Idol (com a roupa que está provando)
-  var av = perfAvAtual({ fundo:'basico', pose:'v', expr:3 }); if(perfProva && comProva!==false) av.c.out = perfProva; return av;
+function shopAvAtual(comProva){   // o seu Idol (com a roupa e o extra que está provando)
+  var av = perfAvAtual({ fundo:'basico', pose:'v', expr:3 }); if(perfProva && comProva!==false) av.c.out = perfProva;
+  if(shopProvaExtra && comProva!==false) shopExtraAplicar(av, shopProvaExtra);
+  return av;
 }
 // Look do dia (dress-up da Barbie): um tema de cor por dia (0h de Brasília), igual para todo mundo.
 // Combina quando a cor da roupa entra no tema; com as meias no mesmo tom, vira "Look completo".
@@ -202,13 +240,14 @@ function shopLookFoto(){
 }
 function shopProvador(){
   var cv = $('shopProvCv'), x = cv && cv.getContext('2d'); if(!x) return;
-  var info=perfLojaInfo(perfProva), antes=$('shopAntes'), botao=$('shopLimparProva'), status=$('shopProvStatus');
-  antes.hidden=botao.hidden=!info;
-  status.textContent=info?shopProvaTexto(2)+' · '+tr(info[2]):shopProvaTexto(1);
+  var info=perfLojaInfo(perfProva), extra=shopExtraInfo(shopProvaExtra), antes=$('shopAntes'), botao=$('shopLimparProva'), status=$('shopProvStatus');
+  antes.hidden=botao.hidden=!info&&!extra;
+  var nomes=[info?tr(info[2]):'',extra?tr(extra[2]):''].filter(Boolean).join(' + ');
+  status.textContent=nomes?shopProvaTexto(2)+' · '+nomes:shopProvaTexto(1);
   x.clearRect(0,0,cv.width,cv.height);
   try{
     perfDesenharIdol(x,cv.width,cv.height,shopAvAtual(),true);
-    if(info){
+    if(info||extra){
       var base=$('shopAntesCv'), b=base.getContext('2d');
       b.clearRect(0,0,base.width,base.height);
       perfDesenharIdol(b,base.width,base.height,shopAvAtual(false),true);
@@ -226,6 +265,11 @@ function shopPng(a){   // PNG 1024×1024 com assinatura, como o do perfil
 function shopSalvar(){
   var m = $('shopProvMsg');
   if(perfProva && !perfLojaTem(perfProva)){ if(m){ m.textContent = tr('Compre a roupa para salvar com ela.'); m.hidden = false; } return; }
+  if(shopProvaExtra){   // o extra só é prévia: se ainda não é seu, avisa; se já é, ele se veste no Montar Idol
+    if(m){ m.textContent = shopFalaTxt(6); m.hidden = false; }
+    if(typeof lojaTem === 'function' && !lojaTem(shopProvaExtra)) return;
+    shopProvaExtra = '';
+  }
   if(perfProva){ perfMontMudou('out', perfProva); perfProva = ''; }
   if(typeof lookSalvar === 'function') lookSalvar(true, m);
   if(contaJ && (!perfMeuAv || perfMeuAv.auto)) contaRpc('salvar_avatar', { p_avatar: perfAvAtual({ auto:true }) }).catch(function(){});
@@ -237,11 +281,15 @@ function shopAbrir(){
   if(!perfOv.hidden) petLifeCancelar('trofeus'); // troca de rota a partir do Perfil
   if(perfOv.hidden){ var pc = $('perfAbaCorpo'); if(pc) pc.innerHTML = ''; }   // os ids da lojinha passam a ser os da Zipper⭐Shop!
   else perfFechar();
-  perfProva = '';shopAba='loja';
+  perfProva = '';shopProvaExtra='';shopAba='loja';
   $('shopCorpo').innerHTML = shopCorpoHtml();
   shopOv.hidden = false; shopOv.scrollTop = 0; shopT = 0;
   var shopFoco = shopOv.querySelector('.tw-window-close') || $('shopTit'); if(shopFoco) try{ shopFoco.focus({preventScroll:true}); }catch(e){}   // foco dentro da janela (22/11)
   shopFala = { txt:SHOP_OI[Math.floor(Math.random() * SHOP_OI.length)], t0:40 };
+  var pr = window.TW_PROMO, prInfo = pr && pr.k && typeof perfLojaInfo === 'function' ? perfLojaInfo(pr.k) : null;
+  var podeDesejo = window.TW_DESEJOS ? TW_DESEJOS.podeLevar() : null;
+  if(podeDesejo) shopFala = { txt:shopFalaTxt(5, podeDesejo.nome), t0:40 };
+  else if(prInfo && !perfLojaTem(pr.k)) shopFala = { txt:shopFalaTxt(4, prInfo[1] + ' ' + tr(prInfo[2])), t0:40 };
   shopUI();
   var dono=petPhoneContaChave(), corpo=$('shopProvCv');
   contaRpc('meu_perfil').then(function(d){   // compras atualizadas (podem ter sido feitas em outro aparelho)
@@ -258,7 +306,7 @@ function shopAbrir(){
     if(shopCenaGate)shopCenaGate.refresh();
   };
 }
-function shopFechar(){ if(shopCenaGate){shopCenaGate.destroy();shopCenaGate=null;} shopOv.hidden = true; perfProva = ''; perfMiniaturasLiberar($('shopCorpo')); $('shopCorpo').innerHTML = ''; if(!petLifeRetornar('espelho')) hubMostrar(); }
+function shopFechar(){ if(shopCenaGate){shopCenaGate.destroy();shopCenaGate=null;} shopOv.hidden = true; perfProva = ''; shopProvaExtra = ''; perfMiniaturasLiberar($('shopCorpo')); $('shopCorpo').innerHTML = ''; if(!petLifeRetornar('espelho')) hubMostrar(); }
 function shopLoop(ms){
   shopAnim = 0; if(!twAnimacaoVisivel(shopOv)||!$('shopCv').closest('details').open) return;
   var d = window.TWMotionLifecycle ? TWMotionLifecycle.frameDelta($('shopCv'), ms) : 1, ant = shopT; shopT += d;
@@ -318,6 +366,7 @@ function shopDesenhar(){
     x.font = '22px sans-serif'; x.fillText('🛍️', bx + 50, chao - 84); x.fillText('🎀', bx + 128, chao - 82);
     // o seu Idol entra pela esquerda (com a roupa que estiver provando)
     var c = Object.assign({}, CU); if(perfProva) c.out = perfProva;   // na loja é sempre o seu Idol (o que você monta aqui)
+    if(/^det_/.test(shopProvaExtra)) c.det = shopProvaExtra.slice(4); else if(shopProvaExtra === 'hat_palha') c.hat = 'palha';
     var psc = 3, alvo = bx - 230, px = reduz?alvo:Math.min(alvo, -30 + t * 3), anda = px < alvo;
     accSel = typeof perfAvAtual === 'function' ? (perfAvAtual().a || '') : '';
     x.fillStyle = 'rgba(30,10,60,.25)'; x.beginPath(); x.ellipse(px, chao, 14 * psc, 2.4 * psc, 0, 0, 7); x.fill();

@@ -78,6 +78,25 @@ var ov=null,estado=null,unit=[],rodadas=null,ocupado=false,msg='',servidor=false
 var revanche=null;
 var fase='escalar',showT0=0,showRaf=0,rodadaCalma=0;
 var trocaTreino=false,trocaFeita=false,trocaResumo='';
+// 30/11/2026: Plano B no rival do dia oficial. A troca do treino acontece no meio do show, com o resultado já
+// conhecido; no oficial o servidor decide tudo de uma vez, então o Plano B é combinado ANTES do show: se a
+// 1ª rodada for perdida, o 2º e o 3º card trocam de lugar, e o servidor calcula as rodadas 2 e 3 já com a troca
+// (proposta supabase/sql/proposta/20261130_battle_plano_b.sql). Enquanto ela não estiver no banco, o botão some.
+var planoB=false,planoBIndisp=false,planoOrdem=null;
+var PLANO_B_TR={
+ pt:['🔁 Plano B','Se perder a 1ª rodada, {b} e {c} trocam de lugar.','Plano B!','{b} e {c} trocaram de lugar depois da 1ª rodada.','Ligado','Desligado'],
+ en:['🔁 Plan B','If you lose round 1, {b} and {c} swap places.','Plan B!','{b} and {c} swapped places after round 1.','On','Off'],
+ es:['🔁 Plan B','Si pierdes la 1.ª ronda, {b} y {c} cambian de lugar.','¡Plan B!','{b} y {c} cambiaron de lugar después de la 1.ª ronda.','Activado','Desactivado'],
+ id:['🔁 Rencana B','Kalau kalah di ronde 1, {b} dan {c} bertukar posisi.','Rencana B!','{b} dan {c} bertukar posisi setelah ronde 1.','Aktif','Mati'],
+ th:['🔁 แผนสำรอง','ถ้าแพ้รอบแรก {b} กับ {c} จะสลับตำแหน่งกัน','แผนสำรอง!','{b} กับ {c} สลับตำแหน่งหลังรอบแรก','เปิด','ปิด'],
+ ja:['🔁 プランB','1ラウンド目に負けたら、{b}と{c}の順番を入れ替えます。','プランB！','1ラウンド目のあと、{b}と{c}が入れ替わりました。','オン','オフ']
+};
+function planoTxt(i,b,c){return String((PLANO_B_TR[lang()]||PLANO_B_TR.pt)[i]).replace('{b}',b||'').replace('{c}',c||'');}
+function planoBHtml(){
+ if(planoBIndisp||unit.length!==3)return '';
+ return '<div class="battle-planob"><button type="button" class="btn alt" data-battle="plano-b" aria-pressed="'+planoB+'">'+esc(planoTxt(0))+' · '+esc(planoTxt(planoB?4:5))+'</button>'+
+   '<p class="battle-hint">'+esc(planoTxt(1,unit[1],unit[2]))+'</p></div>';
+}
 var TROCA_TR={
  pt:['Cada posição usa o atributo da sua rodada.','Só no treino e na revanche','Troca feita'],
  en:['Each position uses its round’s stat.','In practice and rematches','Positions swapped'],
@@ -301,6 +320,7 @@ function montar(){
    var a=b.getAttribute('data-battle');
    if(a==='fechar'){fechar();return;}
    if(a==='trocar-restantes'){ trocarRestantes(); return; }
+   if(a==='plano-b'){ planoB=!planoB; render(); var pb=ov.querySelector('[data-battle="plano-b"]'); if(pb)pb.focus(); return; }
    if(a==='proxima-rodada' && fase==='show-troca'){
      fase='show';rodadaCalma=1;showT0=agora()-DUR;render();quadroShow();
      var agita=ov.querySelector('[data-battle="agitar"]');if(agita)agita.focus();
@@ -669,6 +689,7 @@ function render(){
    area.innerHTML = '<div class="battle-showhud" role="status"><b>' + esc(nomeRound(i)) + ' · ' +
      (i + 1) + '/' + rodadas.length + '</b><span>' + esc(textoCalmo[2].replace('{n}', r.ganhou ? meu : rival)) + '</span></div>' +
      '<p class="battle-ritmo">' + esc(meu) + ' ' + Number(r.eu || 0) + ' × ' + Number(r.eles || 0) + ' ' + esc(rival) + '</p>' +
+     (planoOrdem&&i===1 ? '<p class="battle-hint battle-planob-ok">🔁 ' + esc(planoTxt(2)+' '+planoTxt(3,planoOrdem[1],planoOrdem[2])) + '</p>' : '') +
      (trocaTreino&&i===0 ? '<p class="battle-hint" role="status" id="battlePreviaTroca" data-battle-troca>' +
        esc(trocaResumo || (previaTxt[0]+' · '+previa.efeito)) + '</p>' : '') +
      '<div class="btns">' + (previa ? '<button type="button" class="btn alt" data-battle="trocar-restantes" aria-describedby="battlePreviaTroca">' +
@@ -695,6 +716,7 @@ function render(){
    var wins=rodadas.filter(function(c){return c.ganhou===true;}).length,losses=3-wins;
    var cab=wins>losses?trB('win'):trB('lose');
    texto+='<section class="battle-resultado"><h3>'+esc(cab)+' <span class="battle-placar">'+wins+' × '+losses+'</span></h3>';
+   if(planoOrdem)texto+='<p class="battle-hint battle-planob-ok">🔁 '+esc(planoTxt(2)+' '+planoTxt(3,planoOrdem[1],planoOrdem[2]))+'</p>';
    texto+='<div class="battle-result-grid">'+rodadas.map(function(r,i){return '<div class="battle-round'+(r.ganhou?' win':'')+'"><b>'+ico(i)+esc(nomeRound(i))+'</b>'+
       '<span>'+esc(r.meu||unit[i])+(Number(r.bonus)>0&&torcida&&FLOR[torcida.hoje]?' <em class="battle-bonus">'+florDot(torcida.hoje)+'+1</em>':'')+' <strong>'+Number(r.eu||0)+'</strong> : <strong>'+Number(r.eles||0)+'</strong> '+esc(r.rival||'?')+'</span>'+
       (revanche ? '<small>'+esc(textoRevanche[2])+' · '+esc(revanche[i].meu)+' '+Number(revanche[i].eu||0)+' : '+Number(revanche[i].eles||0)+'</small>' + viradaRevanche(r,i) : '')+'</div>';}).join('')+'</div>';
@@ -721,7 +743,7 @@ function render(){
    '</div><p class="battle-hint">'+esc(trocaTxt(0))+' · '+esc(trocaTxt(1))+'</p>'+
    '<p class="battle-hint">'+esc(estado.starter?trB('none'):trB('tapSlot'))+'</p>'+
    (estado.starter?'<div class="btns battle-semcards"><button type="button" class="btn alt" data-battle="ir-gacha">'+esc(trB('toGacha'))+'</button></div>':'');
- texto+=slotsHtml()+'</section>'+(revanche?'':previaHtml(emArena?alvo.idols:estado.rival,emArena))+torcidaHtml();
+ texto+=slotsHtml()+'</section>'+(revanche?'':previaHtml(emArena?alvo.idols:estado.rival,emArena))+(servidor&&!revanche&&!emArena?planoBHtml():'')+torcidaHtml();
  if(revanche)texto+='<p class="battle-hint">'+esc(textoRevanche[1])+'</p>';
  if(msg)texto+='<p class="battle-error">'+esc(msg)+'</p>';
  texto+='<div class="btns"><button type="button" class="btn battle-start" data-battle="jogar"'+(limite||ocupado?' disabled':'')+'>'+
@@ -748,7 +770,7 @@ function jogar(){
  if(unit.length!==3||new Set(unit).size!==3||unit.some(function(x){return !cardDe(x);})){
    msg=trB('choose');render();return;
  }
- ocupado=true;msg='';trocaTreino=!servidor||!!revanche;trocaFeita=false;trocaResumo='';render();
+ ocupado=true;msg='';trocaTreino=!servidor||!!revanche;trocaFeita=false;trocaResumo='';planoOrdem=null;render();
  if(!servidor||revanche){
    rodadas=treinoShow();ocupado=false;comecarShow();return;
  }
@@ -776,8 +798,15 @@ function jogar(){
    }).catch(function(){if(!mesmaVisita(sessao))return;msg=trB('error');ocupado=false;render();});
    return;
  }
- contaRpc('battle_jogar',{p_unit:unit.slice(),p_requisicao:requisicao}).then(function(r){
+ var comPlano=planoB&&!planoBIndisp,args={p_unit:unit.slice(),p_requisicao:requisicao};
+ if(comPlano)args.p_plano_b=true;
+ // Sem a função nova no banco (PGRST202), nada foi jogado: repete a MESMA requisição sem o Plano B e esconde o botão.
+ contaRpc('battle_jogar',args).catch(function(e){
+   if(comPlano&&e&&e.code==='PGRST202'){planoBIndisp=true;planoB=false;return contaRpc('battle_jogar',{p_unit:unit.slice(),p_requisicao:requisicao});}
+   throw e;
+ }).then(function(r){
    if(!mesmaVisita(sessao))return;
+   planoOrdem=r&&r.trocou===true?[unit[0],unit[2],unit[1]]:null;
    if(!r||!r.ok||!Array.isArray(r.rodadas)||r.rodadas.length!==3)throw Error('invalid result');
    rodadas=r.rodadas;estado.tentativas=Number(r.tentativas);estado.ultimo_premio=Number(r.premio)||0;
    if(estado.ultimo_premio===5)estado.premiado=true;
@@ -903,7 +932,7 @@ function quadroShow(){
    if(ri>showSom&&t-ri*DUR>1.3){showSom=ri;som(rodadas[ri].ganhou?'star':'hit');
      // quem usa leitor de tela acompanha o placar de cada rodada (a área é aria-live)
      var nr=ov.querySelector('#battleNarra'),rr=rodadas[ri];
-     if(nr)nr.textContent=nomeRound(ri)+': '+(rr.meu||unit[ri])+' '+Number(rr.eu||0)+' × '+Number(rr.eles||0)+' '+(rr.rival||'');
+     if(nr)nr.textContent=(planoOrdem&&ri===1?planoTxt(2)+' '+planoTxt(3,planoOrdem[1],planoOrdem[2])+' ':'')+nomeRound(ri)+': '+(rr.meu||unit[ri])+' '+Number(rr.eu||0)+' × '+Number(rr.eles||0)+' '+(rr.rival||'');
    }
    desenharPalco(t);showRaf=requestAnimationFrame(quadroShow);
 }
@@ -1045,7 +1074,7 @@ function medidor(x,cx,cy,r,frac,cor,txt,rot){
 }
 function maoDeCards(x,ativo,feitas,tt){   // a "mão" com os 3 cards da unit; o da vez sobe e brilha
  x.save();var fy=SH-6;rrect(x,-10,SH-82,SW+20,90,22);x.fillStyle='rgba(43,29,74,.82)';x.fill();x.restore();
- unit.forEach(function(n,i){
+ (planoOrdem&&(ativo>=1||ativo<0)?planoOrdem:unit).forEach(function(n,i){   // Plano B: depois da 1ª rodada a mão já mostra a ordem nova
    var sel=i===ativo,cx=SW/2+(i-1)*96,cy=SH-44-(sel?14:0)+(sel?Math.sin(tt*4)*2:0);
    cartaMini(x,n,i,cx,cy,64,90,{ang:(i-1)*.08,brilho:sel?'#b6ff3b':null,apagado:i<feitas&&!rodadas[i].ganhou,t:tt});
  });
@@ -1083,7 +1112,7 @@ function desenharPalco(t){
  placarBrilho(x,brilhoAte(tt));
  x.font=fonte(15);rotulo(x,i,nomeRound(i)+'  '+(i+1)+'/3',SW/2,168,15,'#fff');
  // o resto da unit dança atrás, e a dupla da rodada fica na frente
- unit.forEach(function(n,k){if(k===i)return;var bx=k===(i+1)%3?62:268;
+ (planoOrdem&&i>=1?planoOrdem:unit).forEach(function(n,k){if(k===i)return;var bx=k===(i+1)%3?62:268;
    desenharIdol(x,n,true,bx,322,1.7,tt+k,{bob:-Math.abs(Math.sin(tt*6+k))*3});});
  var entra=Math.min(1,u/.35),e=1-Math.pow(1-entra,3);
  var conta=Math.max(0,Math.min(1,(u-.4)/.8)),veredito=u>1.3;
@@ -1124,6 +1153,11 @@ function desenharPalco(t){
  // o card de quem se apresenta entra deslizando pela direita (o "corte" das cartas)
  if(u<1.15){var ent=u<.3?u/.3:u>.85?Math.max(0,1-(u-.85)/.3):1,ez=1-Math.pow(1-ent,3);
    cartaMini(x,r.meu||unit[i],i,SW+60-ez*130,250,92,128,{brilho:'#ff6fb5',t:tt});}
+ if(planoOrdem&&i===1&&u<1.4){
+   var pa=u<.15?u/.15:u>1.1?Math.max(0,1-(u-1.1)/.3):1;
+   x.save();x.globalAlpha=pa;x.font=fonte(26);contorno(x,'🔁 '+planoTxt(2),SW/2,118,'#b6ff3b');
+   x.font=fonte(13);contorno(x,planoTxt(3,nomeCurto(planoOrdem[1],10),nomeCurto(planoOrdem[2],10)),SW/2,140,'#fff');x.restore();
+ }
  if(fase==='show')ritmoDesenhar(x,tt);
 }
 function desenharPolaroid(){

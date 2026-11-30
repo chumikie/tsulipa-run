@@ -32,6 +32,28 @@
     return cv.toDataURL(tipo || 'image/png');
   };
   window.TW_SITE = SITE;
+  // 30/11/2026: moldura do tema da semana (evento.js) nas polaroids do Photo⭐Studio! e do Center⭐Run!:
+  // uma fita adesiva na cor do tema no alto, com o emoji e o nome, e o emoji do tema no canto de baixo.
+  // Muda sozinha toda segunda junto com o tema; fora da foto não mexe em nada. twMolduraTema(ctx, W, H).
+  window.twMolduraTema = function(x, W, H){
+    try{
+      if(typeof eventoAtual !== 'function' || !x) return false;
+      var ev = eventoAtual(), nome = (typeof tr === 'function' ? tr(ev.nome) : ev.nome), fs = Math.max(11, Math.round(W * .034));
+      x.save();
+      x.font = '900 ' + fs + 'px "M PLUS Rounded 1c","Mochiy Pop One",sans-serif';
+      var txt = ev.emo + ' ' + nome, tw = x.measureText(txt).width + fs * 2.2, th = fs * 2.1;
+      x.translate(W / 2, th * .55); x.rotate(-.035);
+      x.globalAlpha = .9; x.fillStyle = ev.cor; x.fillRect(-tw / 2, -th / 2, tw, th);
+      x.globalAlpha = .35; x.fillStyle = '#fff'; for(var i = -tw / 2; i < tw / 2; i += fs * .9) x.fillRect(i, -th / 2, fs * .35, th);   // listrinhas da fita
+      x.globalAlpha = 1; x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.strokeStyle = 'rgba(40,10,80,.35)'; x.lineWidth = Math.max(2, fs * .18); x.lineJoin = 'round';
+      x.strokeText(txt, 0, 1); x.fillText(txt, 0, 1);
+      x.restore();
+      x.save(); x.font = Math.round(fs * 2) + 'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif'; x.textAlign = 'right'; x.textBaseline = 'bottom';
+      x.translate(W - fs * .5, H - fs * .3); x.rotate(.18); x.fillText(ev.emo, 0, 0); x.restore();
+      return true;
+    }catch(e){ return false; }
+  };
 })();
 
 /* Compartilhar (21/11/2026 · PR das melhorias, item 1).

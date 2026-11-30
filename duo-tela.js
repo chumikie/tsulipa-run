@@ -80,6 +80,7 @@ duoOv.addEventListener('click', function(e){
   if((b = t.closest('[data-dtrava]'))){ duoTravaUI(b.dataset.dtrava); return; }
   if((b = t.closest('[data-dcomprar]'))){ duoComprar(b.dataset.dcomprar, b); return; }
   if(t.id === 'duoEntrar'){ contaEntrar(); return; }
+  if(t.closest('#duoSintPose')){ duoSintPose = !duoSintPose; duoBalao = duoPulo = null; duoPalcoUI(); beep(1318, .06, 'triangle', .04); return; }
   if(t.id === 'duoTrocar'){ duoBuscaCancelar();duoLoadSeq++;duoGu = null;duoBalao=duoPulo=null;duoEscolhaUI();var busca=$('duoBusca');if(busca)busca.focus({preventScroll:true});return; }
   if((b = t.closest('[data-dnick]'))){ duoCarregar(b.dataset.dnick); return; }
   if((b = t.closest('[data-dcena]'))){ duoCena = b.dataset.dcena; duoBalao = duoPulo = null; duoT = 0; duoPalcoUI(); duoRegistrar(); beep(1175, .05, 'triangle', .04); return; }

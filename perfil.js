@@ -73,7 +73,11 @@ var PERF_INS = [   // insígnias: [chave (calculada no servidor), emoji, nome, c
   ['jardim_flores', '🌷', 'Mão Verde',       'Flores colhidas no Bloom⭐Garden!'],
   ['battle_arena',  '⚔️', 'Arena Invicta',   'Vitórias no Idol⭐Battle!'],
   ['studio_clique', '📸', 'Clique Perfeito', 'Fotos do dia salvas no Photo⭐Studio!'],
-  ['hs_aperto',     '🤝', 'Aperto de Mão',   'Fãs atendidos no Handshake⭐Event!']
+  ['hs_aperto',     '🤝', 'Aperto de Mão',   'Fãs atendidos no Handshake⭐Event!'],
+  // 30/11/2026: missões da semana, Plano B do Idol⭐Battle! e herbário (proposta 20261130_semana_herbario_insignias.sql)
+  ['semana_cheia',  '🍡', 'Semana cheia',    'Semanas com as 3 missões da semana pegas'],
+  ['plano_certeiro','🔁', 'Plano certeiro',  'Vitórias no Idol⭐Battle! em que o Plano B trocou os cards'],
+  ['botanica',      '🧪', 'Botânica',        'Flores híbridas descobertas no herbário do Bloom⭐Garden!']
 ];
 // Oshi: membros atuais do BRS48, com a cor e o emoji de cada um (lista do Blog de Membros do BRS48, out/2026).
 // Para atualizar, é só mexer nesta lista: [apelido, emoji, cor].
@@ -811,7 +815,7 @@ function perfUltimas(L, adm){
   }).join('');
 }
 // Insígnias que evoluem: [nível 1, nível 2, nível 3, o que conta]. A chave do servidor vira "presenca:2" no nível 2.
-var PERF_TIERS = { karaoke_voz:[10, 50, 200, 'músicas'], jardim_flores:[20, 100, 500, 'flores'], battle_arena:[5, 25, 100, 'vitórias'], studio_clique:[5, 25, 100, 'fotos'], hs_aperto:[50, 250, 1000, 'fãs'], duo:[5, 25, 100, 'cenas'], presenca:[7, 30, 100, 'dias diferentes'], maratona:[100, 500, 1000, 'corridas'], amada:[10, 50, 200, 'corações recebidos'], carteiro:[10, 50, 200, 'recados'], amizade:[10, 50, 200, 'corações dados'], fashion:[5, 15, 30, 'compras'] };
+var PERF_TIERS = { semana_cheia:[1, 4, 12, 'semanas'], plano_certeiro:[1, 5, 20, 'vitórias'], botanica:[2, 4, 6, 'híbridas'], karaoke_voz:[10, 50, 200, 'músicas'], jardim_flores:[20, 100, 500, 'flores'], battle_arena:[5, 25, 100, 'vitórias'], studio_clique:[5, 25, 100, 'fotos'], hs_aperto:[50, 250, 1000, 'fãs'], duo:[5, 25, 100, 'cenas'], presenca:[7, 30, 100, 'dias diferentes'], maratona:[100, 500, 1000, 'corridas'], amada:[10, 50, 200, 'corações recebidos'], carteiro:[10, 50, 200, 'recados'], amizade:[10, 50, 200, 'corações dados'], fashion:[5, 15, 30, 'compras'] };
 var perfInsTem = [];
 //→perfInsNv
 //→perfInsHtml
@@ -1199,7 +1203,7 @@ function perfPresente(){
 // As abas do Perfil (perfil, diário, recados, insígnias, estúdio de foto) baixam ao abrir um Perfil, junto com os dados.
 // Cada "//→nome" acima marca o lugar de uma função que mora em perfil-tela.js; tests/fonte-dividida.js remonta a ordem.
 // Se mudar perfil-tela.js, suba a versão em PERF_TELA_ARQ.
-var PERF_TELA_ARQ='./perfil-tela.js?v=9',PERF_TELA_PRONTA=false,perfTelaP=null;
+var PERF_TELA_ARQ='./perfil-tela.js?v=10',PERF_TELA_PRONTA=false,perfTelaP=null;
 function perfTelaCarregar(){
   if(PERF_TELA_PRONTA)return Promise.resolve();
   if(!perfTelaP)perfTelaP=new Promise(function(ok,er){var e=document.createElement('script');e.src=PERF_TELA_ARQ;e.async=false;

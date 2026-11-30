@@ -20,7 +20,7 @@
 <style id="twSemEsperaDecorativa">.twc-carrega{display:none!important;pointer-events:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fsggtvgbyhchblyazgmt.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script src="./tw-nitidez.js?v=9"></script><script src="./tw-medicao.js?v=2"></script><script src="./tw-marca.js?v=4"></script><script defer src="./tw-camera.js?v=3"></script>
+<script src="./tw-nitidez.js?v=9"></script><script src="./tw-medicao.js?v=2"></script><script src="./tw-marca.js?v=5"></script><script defer src="./tw-camera.js?v=3"></script>
 <script src="./tw-audio.js?v=2"></script>
 <script src="./tw-motion-lifecycle.js?v=4"></script>
 <script src="./tw-avatar-items.js?v=4"></script>
@@ -73,7 +73,7 @@
 .perfdica{text-align:center;font-size:13px}
 </style>
 <link rel="stylesheet" href="./hub.css?v=16">
-<link rel="stylesheet" href="./shop.css?v=10">
+<link rel="stylesheet" href="./shop.css?v=11">
 <link rel="stylesheet" href="./jornal.css?v=16">
 <style>
 
@@ -101,7 +101,7 @@ body{background:radial-gradient(circle at 0 0,rgba(255,111,181,.22),transparent 
 /* Títulos com mais personalidade (Mochiy Pop One, estilo adesivo) */
 .hublogo,.logo b,.hubcard b,#gachaTit,.duotit{font-family:"Mochiy Pop One","Kosugi Maru","M PLUS Rounded 1c",sans-serif!important;font-weight:400;letter-spacing:.01em}
 </style>
-<link rel="stylesheet" href="./duo.css?v=9">
+<link rel="stylesheet" href="./duo.css?v=10">
 <style>
 .perfduo{margin-top:10px}.duobtn{background:linear-gradient(90deg,#4169e1,#7b3ff0,#ff6fb5)!important;color:#fff!important}
 /* Últimos cards */
@@ -423,10 +423,10 @@ body.modo-teste .stage{outline:3px dashed var(--pink);outline-offset:4px}
 if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script src="./i18n/'+l+'.js?v=3"><'+'/script>');})();</script>
 <script>if(document.documentElement.getAttribute('data-idioma-url')==='id'||!document.documentElement.getAttribute('data-idioma-url')&&(new URLSearchParams(location.search).get('lang')==='id'||localStorage.getItem('brs48cr_lang')==='id'))document.write('<script src="./translations/id/preview-data.js?v=8"><'+'/script>');</script>
 <script defer src="./karaoke-room-views.js?v=1"></script>
-<script src="./centerrun.js?v=60"></script><script src="./tw-avatar-camadas.js?v=1"></script>
+<script src="./centerrun.js?v=61"></script><script src="./tw-avatar-camadas.js?v=1"></script>
 <script defer src="./center-recovery.js?v=1"></script>
-<script src="./pet.js?v=171"></script><script src="./tw-pet-vida.js?v=2"></script>
-<script src="./perfil.js?v=56"></script>
+<script src="./pet.js?v=172"></script><script src="./tw-pet-vida.js?v=2"></script>
+<script src="./perfil.js?v=57"></script>
 <script src="./gacha.js?v=9"></script>
 <script src="./album-fotos.js?v=9"></script>
 <script src="./album.js?v=10"></script>
@@ -498,7 +498,7 @@ if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script s
   function carregar(){
     if(!pedido){
       var textos=window.TW_MAPA_TEXTOS?Promise.resolve():carregarArquivo('./mapa-textos.js?v=3');
-      pedido=textos.then(function(){return carregarArquivo('./tw-mapa.js?v=92');})
+      pedido=textos.then(function(){return carregarArquivo('./tw-mapa.js?v=93');})
         .catch(function(e){pedido=null;throw e;});
     }
     return pedido;
@@ -517,8 +517,8 @@ if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script s
     }).catch(function(){botao.disabled=false;botao.textContent=TW_CARGA.texto(1);});
   });
 })();</script>
-<script src="./bloom.js?v=25"></script>
-<script src="./shop.js?v=19"></script>
+<script src="./bloom.js?v=26"></script>
+<script src="./shop.js?v=20"></script>
 <script src="./tw-piloto-bairro.js?v=9"></script>
 <script>
 /* O jornal completo e as cenas do telão carregam ao abrir o Jornal, Calendário ou galeria do Pet. */
@@ -563,7 +563,7 @@ var jornalCarregar=(function(){
 <script>
 /* Photo⭐Studio! sob demanda (≈37 KB): baixa no primeiro toque, como o Idol⭐Battle!.
    A capa do Studio no Idol⭐News! também puxa o arquivo quando o jornal abre. */
-(function(){var p=null;function carregar(){if(!p)p=new Promise(function(ok,er){var e=document.createElement('script');e.src='./studio.js?v=51';e.onload=ok;e.onerror=function(){p=null;er();};document.head.appendChild(e);});return p;}
+(function(){var p=null;function carregar(){if(!p)p=new Promise(function(ok,er){var e=document.createElement('script');e.src='./studio.js?v=52';e.onload=ok;e.onerror=function(){p=null;er();};document.head.appendChild(e);});return p;}
   function atalho(){var a=arguments;TW_CARGA.abrir('Photo⭐Studio!', carregar, function(){window.studioAbrir.apply(window,a);});}
   window.TW_STUDIO_ON=true;window.TW_STUDIO_SOB_DEMANDA=true;window.studioAbrir=atalho;
   window.studioCarregar=carregar;})();
@@ -573,7 +573,7 @@ var jornalCarregar=(function(){
    O mapa, a agenda e o card chamam battleAbrir(); este atalho carrega o jogo e repassa a chamada. */
 (function(){var p=null,cssPronto=false;function arq(t,u){return new Promise(function(ok,er){var e=document.createElement(t);
   if(t==='link'){e.rel='stylesheet';e.href=u;}else{e.src=u;}e.onload=ok;e.onerror=function(){e.remove();er(new Error(u));};document.head.appendChild(e);});}
-  function carregar(){if(!p)p=(cssPronto?Promise.resolve():arq('link','./battle.css?v=23').then(function(){cssPronto=true;})).then(function(){return arq('script','./battle.js?v=41');}).catch(function(e){p=null;throw e;});return p;}
+  function carregar(){if(!p)p=(cssPronto?Promise.resolve():arq('link','./battle.css?v=23').then(function(){cssPronto=true;})).then(function(){return arq('script','./battle.js?v=45');}).catch(function(e){p=null;throw e;});return p;}
   function atalho(){var a=arguments;TW_CARGA.abrir('Idol⭐Battle!',carregar,function(){if(window.battleAbrir!==atalho)window.battleAbrir.apply(window,a);});}
   window.TW_BATTLE_ON=true;window.TW_BATTLE_SOB_DEMANDA=true;window.battleAbrir=atalho;})();
 </script>
@@ -592,9 +592,9 @@ var jornalCarregar=(function(){
 try{if(q==='1')localStorage.setItem(k,'1');else if(q==='0')localStorage.setItem(k,'0');pref=localStorage.getItem(k);}catch(e){pref=q;}
 on=pref!=='0';
 window.TW_CELULAR_LIGADO=on;
-if(on){document.write('<link rel="stylesheet" href="./tw-celular.css?v=74"><script src="./tw-humor.js?v=10"><'+'/script><script defer src="./tw-bichos.js?v=2"><'+'/script><script src="./tw-bairro.js?v=9"><'+'/script><script defer src="./tw-calendario.js?v=8"><'+'/script><script src="./tw-celular.js?v=82"><'+'/script><script defer src="./tw-presenca.js?v=3"><'+'/script>');}
+if(on){document.write('<link rel="stylesheet" href="./tw-celular.css?v=75"><script src="./tw-humor.js?v=10"><'+'/script><script defer src="./tw-bichos.js?v=2"><'+'/script><script src="./tw-bairro.js?v=9"><'+'/script><script defer src="./tw-calendario.js?v=8"><'+'/script><script src="./tw-celular.js?v=82"><'+'/script><script defer src="./tw-presenca.js?v=3"><'+'/script>');}
 function carregar(){if(window.TW_CELULAR&&window.TW_CELULAR.ligar){window.TW_CELULAR.ligar();return;}
-  var l=document.createElement('link');l.rel='stylesheet';l.href='./tw-celular.css?v=74';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='./tw-celular.css?v=75';document.head.appendChild(l);
   var hm=document.createElement('script');hm.src='./tw-humor.js?v=10';hm.async=false;document.body.appendChild(hm);
   var vbi=document.createElement('script');vbi.src='./tw-bichos.js?v=2';vbi.async=false;document.body.appendChild(vbi);
   var vb=document.createElement('script');vb.src='./tw-bairro.js?v=9';vb.async=false;document.body.appendChild(vb);
@@ -608,7 +608,7 @@ var f=window.hubCfgUI;if(typeof f==='function')window.hubCfgUI=function(){var r=
   b.textContent=TX[typeof LANG==='string'&&TX[LANG]?LANG:'pt'];}catch(e){}return r;};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-twcel]');if(!b)return;
   try{localStorage.setItem(k,'1');}catch(x){}window.TW_CELULAR_LIGADO=true;carregar();if(typeof hubCfgUI==='function')hubCfgUI();});})();</script>
-<script src="./index-principal.js?v=4"></script>
+<script src="./index-principal.js?v=5"></script>
 	<script id="tw-index2-ux-fixes">
 (function(){
   // 1. Remove qualquer cadeado acidental do Meu Perfil e do Center Run
@@ -707,7 +707,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 </script>
 <script>twLinkInicializar();</script>
 <script>window.TW_EMAIL_MENSAL_DISPONIVEL=false;</script>
-<script defer src="./tw-windows.js?v=3"></script><script defer src="./tw-acessibilidade.js?v=1"></script><script defer src="./tw-missoes-semana.js?v=1"></script><script defer src="./tw-loja-desejos.js?v=1"></script><script defer src="./tw-semana.js?v=6"></script><script defer src="./tw-pessoal.js?v=8"></script><script defer src="./tw-comunidade.js?v=6"></script><script defer src="./tw-estreia.js?v=2"></script><script defer src="./tw-conquistas.js?v=7"></script><script defer src="./tw-passatempos.js?v=6"></script>
+<script defer src="./tw-windows.js?v=3"></script><script defer src="./tw-acessibilidade.js?v=1"></script><script defer src="./tw-caca.js?v=1"></script><script defer src="./tw-missoes-semana.js?v=2"></script><script defer src="./tw-loja-desejos.js?v=2"></script><script defer src="./tw-loja-looks.js?v=1"></script><script defer src="./tw-semana.js?v=7"></script><script defer src="./tw-pessoal.js?v=8"></script><script defer src="./tw-comunidade.js?v=6"></script><script defer src="./tw-estreia.js?v=2"></script><script defer src="./tw-conquistas.js?v=8"></script><script defer src="./tw-passatempos.js?v=6"></script>
 <script src="./karaoke-tickets.js?v=3"></script>
 <script>/* Quem abre o site já em outro idioma: alguns textos (rank, itens do Center Run…) eram montados antes de todas as
    traduções entrarem. Depois de tudo carregado, refaz a tela no idioma salvo — o mesmo caminho do botão de idioma. */

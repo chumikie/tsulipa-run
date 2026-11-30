@@ -91,3 +91,11 @@
 
 /* Clean UI 28/11/2026: sugestões de dupla com 31 px de altura; agora no mínimo 40 px para o toque no iPhone. */
 .duochip{min-height:40px}
+/* 30/11/2026: sintonia da dupla */
+.duosint{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 10px;border-radius:999px;background:#ffe3f6;color:#a0246a;font-weight:800;font-size:12.5px;white-space:nowrap}
+.duosint i{font-style:normal;color:#ff4fa3;letter-spacing:1px}
+.duosint s{text-decoration:none;color:#f3b6d8}
+.duosint small{font-size:11px;opacity:.85}
+.duosintpose{margin:6px 0 0 6px}
+:root[data-theme="dark"] .duosint{background:#4a1f3d;color:#ffc6e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .duosint{background:#4a1f3d;color:#ffc6e6}}

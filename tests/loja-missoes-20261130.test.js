@@ -25,7 +25,10 @@ function carregarMissoes(comPet){
   assert.equal(JSON.stringify(e.lista.map(k=>M[k][0])),'["A","B","C"]','uma missão de cada tipo');
   assert.equal(JSON.stringify(A.API._sorteio(e.semana,'conta-1')),JSON.stringify(e.lista),'a mesma conta tem as mesmas missões a semana toda');
   assert(Object.values(M).every(m=>['dango','redvelvet','gyoza'].includes(m[3][0])),'prêmio é sempre comidinha, nunca estrela');
-  assert(!/starT|stars|contaRpc/.test(ler('tw-missoes-semana.js').replace(/\/\*[\s\S]*?\*\//,'')),'não mexe em estrelas nem no servidor');
+  {const src=ler('tw-missoes-semana.js').replace(/\/\*[\s\S]*?\*\//,'');
+   assert(!/starT|stars/.test(src),'não mexe em estrelas');
+   const rpcs=[...src.matchAll(/contaRpc\('([a-z_]+)'/g)].map(m=>m[1]);
+   assert.deepEqual([...new Set(rpcs)].sort(),['missoes_semana','missoes_semana_pegar'],'no servidor, só as duas funções das missões (30/11)');}
   // fraco não conta; jogo confirmado conta
   A.ouvintes.humor('humor','run',true);
   assert.equal(JSON.stringify(A.API.estado().prog),'{}','evento fraco não conta');
@@ -73,7 +76,7 @@ function carregarMissoes(comPet){
     assert(new RegExp('\\b'+k+':\\{[^\\n]*\\b'+l+":'").test(src),'texto '+k+' em '+l);
 }
 const idx=ler('index.html');
-assert(/tw-missoes-semana\.js\?v=\d+"><\/script><script defer src="\.\/tw-loja-desejos\.js\?v=\d+"><\/script><script defer src="\.\/tw-semana\.js/.test(idx),'carregam antes do "Esta semana"');
+assert(/tw-missoes-semana\.js\?v=\d+"><\/script><script defer src="\.\/tw-loja-desejos\.js\?v=\d+"><\/script>(<script defer src="\.\/tw-loja-looks\.js\?v=\d+"><\/script>)?<script defer src="\.\/tw-semana\.js/.test(idx),'carregam antes do "Esta semana"');
 const semana=ler('tw-semana.js');assert(semana.includes('TW_MISSOES_SEMANA.itemHtml()')&&semana.includes('TW_DESEJOS.itemHtml()'));
 
 // ── Provador completo ──
@@ -106,7 +109,7 @@ assert.equal(Object.keys(ctxF.HIB).length,6,'6 híbridos, um por par');
 assert.equal(ctxF.hk('tulipa','sakura'),'sakura_tulipa');assert.equal(ctxF.hk('lunar','girassol'),'girassol_lunar');assert.equal(ctxF.hk('sakura','sakura'),'');
 for(const k of Object.keys(ctxF.HIB)){const p=k.split('_');assert(ctxF.HIB[k].forma===p[0]||ctxF.HIB[k].forma===p[1],'forma de um dos pais: '+k);for(const l of LANGS)assert(ctxF.HIB[k].nome[l],'nome de '+k+' em '+l);}
 for(const l of LANGS)assert(ctxF.X[l].length===12&&ctxF.X[l].every(Boolean),'textos do cruzamento em '+l);
-assert(!/jardim_|rpc\(/.test(trecho(bloom,'  function cruzar(){','  function extraHtml')),'cruzar não chama o servidor nem gasta flor');
+{const cz=trecho(bloom,'  function cruzar(){','  function extraHtml');assert(!/jardim_/.test(cz)&&[...cz.matchAll(/rpc\('([a-z_]+)'/g)].every(m=>m[1]==='herbario_cruzar'),'cruzar só chama herbario_cruzar (não gasta flor)');}
 assert(bloom.includes("if(ex.cruzou === hojeBR()){ cruzaMsg = xt(5); ui(); return; }"),'uma descoberta por dia');
 assert(ler('cafe.js').includes('window.TW_BLOOM_ENFEITE.desenhar(x, enf, vx, pb - 12.4 * k, 3.3 * k)'),'o vasinho do Café usa o enfeite');
 

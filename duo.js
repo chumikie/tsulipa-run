@@ -83,10 +83,18 @@ function duoRender(x, W2, H2, comFundo, comUI){
   var poseE = inf[3], poseG = inf[4], exE = duoExEu === '' ? inf[6] : +duoExEu, exG = duoExGu === '' ? inf[6] : +duoExGu;
   if(inf[0] === 'danca'){ poseE = poseG = DUO_DANCA[Math.floor(t / 46) % DUO_DANCA.length]; }
   if(inf[0] === 'guarda') poseG = '';
+  var sintPose = duoSintPoseAtiva(), sintN = contaJ && duoGu ? duoSintNivel(duoGu.nick) : 0;
+  if(sintPose){ poseE = poseG = 'coracao'; exE = exG = 3; }
   x.clearRect(0, 0, W2, H2);
   if(comFundo) duoFundoDesenhar(x, W2, H2, duoFundo, t, perfChar(eu).hair);
   x.save();x.translate(W2/2,q.pivo);x.scale(q.zoom,q.zoom);x.translate(-W2/2,-q.pivo);
   // efeitos de fundo da cena
+  if(sintPose){   // arco de corações da pose da sintonia
+    var cxS = (sxE + sxG) / 2, rS = Math.abs(sxG - sxE) * .5 + 16 * U, cyS = chao - 20 * U;   // U = tamanho de 1 unidade do personagem
+    for(i = 0; i < 13; i++){ var aS = Math.PI + i / 12 * Math.PI, fS = reduzDuo ? 0 : Math.sin(t * .06 + i) * U * .6;
+      x.globalAlpha = .85; duoCoracao(x, cxS + Math.cos(aS) * rS, cyS + Math.sin(aS) * rS * .8 + fS, 2.4 * U, ['#ff6fb5', '#ff9ccd', '#c58cff'][i % 3]); }
+    x.globalAlpha = 1;
+  }
   if(inf[0] === 'dueto'){ [sxE, sxG].forEach(function(sx){ var lg = x.createLinearGradient(sx, 0, sx, chao); lg.addColorStop(0, 'rgba(255,248,200,.55)'); lg.addColorStop(1, 'rgba(255,248,200,0)'); x.fillStyle = lg; x.beginPath(); x.moveTo(sx - 18, 0); x.lineTo(sx + 18, 0); x.lineTo(sx + 95, chao); x.lineTo(sx - 95, chao); x.closePath(); x.fill(); }); }
   if(inf[0] === 'luzes' || inf[0] === 'neon'){ for(i = 0; i < 26; i++){ var cc = ['#ff6fb5', '#4dd8ff', '#b6ff3b', '#9b30d9', '#ffe14d'][i % 5]; x.globalAlpha = .35 + .3 * Math.sin(t * .08 + i); x.fillStyle = cc; x.beginPath(); x.arc((cenaHash(i) * W2), H2 * .55 + cenaHash(i + 40) * H2 * .3, 5 + (i % 3) * 2, 0, 7); x.fill(); } x.globalAlpha = 1; }
   if(inf[0] === 'neon'){ x.save(); x.lineWidth = 6; x.shadowBlur = 18; ['#ff6fb5', '#4dd8ff', '#b6ff3b'].forEach(function(cc, j){ x.strokeStyle = cc; x.shadowColor = cc; x.globalAlpha = .55 + .35 * Math.sin(t * .1 + j * 2); x.beginPath(); x.moveTo(0, H2 * (.18 + j * .09)); x.lineTo(W2, H2 * (.3 + j * .09) + Math.sin(t * .05 + j) * 20); x.stroke(); }); x.restore(); }
@@ -124,6 +132,12 @@ function duoRender(x, W2, H2, comFundo, comUI){
     if(pg) perfDesenharPetEm(x, { k:pg.k, acc:pg.acc || '' }, W2 / 2 + 78, chao - 40 - Math.abs(Math.sin(t * .1 + 2.4)) * 12, 3.4, t + 50);
   }
   // plaquinhas com os nomes
+  if(sintN > 0 && !(comUI && duoBalao && t - duoBalao.t0 < 260)){   // corações da sintonia acima das cabeças (somem enquanto o convidado fala)
+    var hs = '♥♥♥♥♥'.slice(0, sintN) + '♡♡♡♡♡'.slice(0, 5 - sintN), ySint = chao - 46 * U - 14;
+    x.save(); x.font = '900 ' + Math.round(3.6 * U) + 'px "M PLUS Rounded 1c",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+    x.fillStyle = '#ff4fa3'; x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 5;
+    x.strokeText(hs, (sxE + sxG) / 2, ySint); x.fillText(hs, (sxE + sxG) / 2, ySint); x.restore();
+  }
   x.font = '800 20px "M PLUS Rounded 1c",sans-serif'; x.textAlign = 'center';
   [[sxE, contaJ ? contaJ.nick : tr('Você'), '#9b30d9'], [sxG, duoGu.nick, '#4169e1']].forEach(function(n){
     var w = Math.min(220, x.measureText(n[1]).width + 30), yy = chao + 26;
@@ -232,7 +246,7 @@ function duoGuardarRascunho(){
 }
 function duoPalcoUI(){
   $('duoEscolha').hidden = true; $('duoPalco').hidden = false; duoTexto();
-  $('duoNomes').innerHTML = '🌙 <b>' + escHtml(contaJ ? contaJ.nick : tr('Você')) + '</b> × <b>' + escHtml(duoGu.nick) + '</b>';
+  $('duoNomes').innerHTML = '🌙 <b>' + escHtml(contaJ ? contaJ.nick : tr('Você')) + '</b> × <b>' + escHtml(duoGu.nick) + '</b>' + duoSintHtml();
   $('duoDica').textContent = '👆 ' + tr('Toque em {nick} para ouvir uma mensagem!').replace('{nick}', duoGu.nick);
   duoTabUI();
   duoGuardarRascunho();
@@ -298,8 +312,46 @@ function duoCarregar(nick,recriar){
     beep(1047, .08, 'triangle', .04); beep(1568, .1, 'triangle', .04, .08);
   }).catch(function(){ if(seq===duoLoadSeq&&!duoOv.hidden&&dono===petPhoneContaChave())duoEscolhaUI(tr('Não deu para falar com o servidor. Tente de novo.')); });
 }
+// 30/11/2026: sintonia da dupla. Cada dia diferente em que você faz cena com o mesmo Idol conta 1; com 1, 3, 6, 10
+// e 15 dias a sintonia sobe do nível 1 ao 5. O nível aparece em corações entre as plaquinhas (também na foto), e no
+// nível 5 libera a "Pose da sintonia" (os dois fazem coração sob um arco de corações). Só visual, neste aparelho,
+// por conta (tw_duo_sintonia_v1); não mexe em missão, insígnia, estrelas nem no servidor.
+var DUO_SINT_DIAS = [1, 3, 6, 10, 15], DUO_SINT_KEY = 'tw_duo_sintonia_v1', duoSintPose = false;
+var DUO_SINT_TR = {
+  pt:['Sintonia','Nível {n}','💞 Pose da sintonia','Sintonia nível {n} com {nick}!','Mais {d} dia(s) de cena juntos para o próximo nível.','Sintonia máxima!'],
+  en:['Bond','Level {n}','💞 Bond pose','Bond level {n} with {nick}!','{d} more day(s) of scenes together for the next level.','Max bond!'],
+  es:['Sintonía','Nivel {n}','💞 Pose de sintonía','¡Sintonía nivel {n} con {nick}!','{d} día(s) más de escenas juntos para el próximo nivel.','¡Sintonía máxima!'],
+  id:['Keakraban','Level {n}','💞 Pose keakraban','Keakraban level {n} dengan {nick}!','{d} hari lagi adegan bersama untuk level berikutnya.','Keakraban maksimal!'],
+  th:['ความเข้าขา','เลเวล {n}','💞 ท่าเข้าขา','ความเข้าขาเลเวล {n} กับ {nick}!','อีก {d} วันของฉากคู่เพื่อไปเลเวลถัดไป','เข้าขาสุด ๆ!'],
+  ja:['きずな','レベル{n}','💞 きずなポーズ','{nick}とのきずながレベル{n}に！','次のレベルまで一緒のシーンをあと{d}日。','きずなMAX！']
+};
+function duoSintTxt(i, v){ var s = (DUO_SINT_TR[LANG] || DUO_SINT_TR.pt)[i]; return String(s).replace(/\{(\w+)\}/g, function(_, c){ return v && v[c] != null ? v[c] : ''; }); }
+function duoSintDono(){ return typeof contaJ !== 'undefined' && contaJ ? String((typeof petPhoneContaChave === 'function' && petPhoneContaChave()) || contaJ.id || contaJ.nick || '') : ''; }
+function duoSintTudo(){ try{ var o = JSON.parse(localStorage.getItem(DUO_SINT_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
+function duoSintDias(nick){ var d = duoSintDono(); if(!d || !nick) return 0; var o = duoSintTudo()[d] || {}, l = o[String(nick).toLowerCase()]; return Array.isArray(l) ? l.length : 0; }
+function duoSintNivel(nick){ var n = duoSintDias(nick), lv = 0; DUO_SINT_DIAS.forEach(function(m, i){ if(n >= m) lv = i + 1; }); return lv; }
+function duoSintMarcar(nick){
+  var d = duoSintDono(); if(!d || !nick) return;
+  var hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), o = duoSintTudo(), eu = o[d] || {}, k = String(nick).toLowerCase(), l = Array.isArray(eu[k]) ? eu[k] : [];
+  if(l.indexOf(hoje) >= 0) return;
+  var antes = duoSintNivel(nick);
+  l.push(hoje); eu[k] = l.slice(-40); o[d] = eu;
+  try{ localStorage.setItem(DUO_SINT_KEY, JSON.stringify(o)); }catch(e){ return; }
+  var depois = duoSintNivel(nick);
+  if(depois > antes && typeof duoMsg === 'function') setTimeout(function(){ duoMsg('💞 ' + duoSintTxt(3, {n:depois, nick:nick})); }, 600);
+}
+function duoSintPoseAtiva(){ return duoSintPose && duoGu && duoSintNivel(duoGu.nick) >= 5; }
+function duoSintHtml(){
+  if(!duoGu || !contaJ) return '';
+  var n = duoSintNivel(duoGu.nick), dias = duoSintDias(duoGu.nick), prox = DUO_SINT_DIAS[n];
+  var h = ' <span class="duosint" title="' + escHtml(n >= 5 ? duoSintTxt(5) : duoSintTxt(4, {d:prox - dias})) + '">💞 ' + escHtml(duoSintTxt(0)) + ' ' +
+    '<i aria-hidden="true">' + '♥♥♥♥♥'.slice(0, n) + '<s>' + '♡♡♡♡♡'.slice(0, 5 - n) + '</s></i> <small>' + escHtml(duoSintTxt(1, {n:n})) + '</small></span>';
+  if(n >= 5) h += '<button type="button" class="duochip duosintpose" id="duoSintPose" aria-pressed="' + !!duoSintPose + '">' + escHtml(duoSintTxt(2)) + '</button>';
+  return h;
+}
 function duoRegistrar(){   // conta a cena para a missão do dia e a insígnia (o servidor não deixa contar repetido no mesmo dia)
   if(!duoGu || !contaJ) return;
+  duoSintMarcar(duoGu.nick);
   var ch = duoGu.nick.toLowerCase() + '|' + duoCena; if(duoRegistrados[ch]) return; duoRegistrados[ch] = 1;
   contaRpc('duo_registrar', { p_nick: duoGu.nick, p_cena: duoCena }).then(function(r){
     if(r && r.contou){ if(typeof hubMisCarregar === 'function') hubMisCarregar(); if(typeof insConferir === 'function') setTimeout(insConferir, 400); }

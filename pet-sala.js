@@ -2103,6 +2103,10 @@ function petDrawRoom(){
     x.rotate(inclinacao);
     x.translate(-PET_X,-(PET_FLOOR - 12 * PET_SC));
   }
+  // de vez em quando (a cada ~25 s, metade das vezes) ele mostra um truque sozinho
+  if(!petAnim && !petGame && !sleepy && podeReagir && !petLifePose && Math.floor(petT / 1500) > Math.floor((petT - petDrawDelta) / 1500) && Math.random() < .5) petTruque(true);
+  var truq = petTruqueMov(petAnim);
+  if(truq){ x.translate(PET_X, PET_FLOOR - 12 * PET_SC - truq.y); x.rotate(truq.rot); x.scale(Math.abs(truq.sx) < .12 ? (truq.sx < 0 ? -.12 : .12) : truq.sx, 1); x.translate(-PET_X, -(PET_FLOOR - 12 * PET_SC)); }
   drawPet(x, petType(petData.ativo), PET_X, PET_FLOOR - 12 * PET_SC - hop, PET_SC,
     sleepy ? petT * .35 : petT,
     cena ? (cena.tipo==='cochilo'?'sono':'feliz') : toqueIdol ? toqueIdol.ex : (petEx(p) || (companhia ? companhia.ex :
@@ -2302,6 +2306,59 @@ function petToggleSleep(){
   else { petSay(tr('Bom dia!') + ' ☀️'); beep(784, .1, 'triangle', .05); beep(1046, .15, 'triangle', .05, .1); }
   petSave(true); petUI();
 }
+//←PET_TRUQUES
+// 30/11/2026: truques. A cada fase de cuidado (os mesmos estágios de PET_STAGES) o pet aprende um truque novo, que
+// ele mostra quando você pede (🎩 Truque) e de vez em quando sozinho. É só apresentação: não mexe em fome, humor,
+// energia nem estrelas. Com "reduzir movimento", o truque vira um brilho parado no lugar do giro/pulo.
+var PET_TRUQUES = [   // [chave, estágio mínimo, emoji]
+  ['aceno', 1, '👋'], ['pulinho', 2, '🦘'], ['giro', 3, '🌀'], ['reverencia', 4, '🎀'], ['estrelinha', 5, '🌟']
+];
+//←PET_TRUQUE_TR
+var PET_TRUQUE_TR = {
+  aceno:{pt:'Aceno',en:'Wave',es:'Saludo',id:'Lambaian',th:'โบกมือ',ja:'バイバイ'},
+  pulinho:{pt:'Pulinho duplo',en:'Double hop',es:'Doble saltito',id:'Lompat ganda',th:'กระโดดสองที',ja:'ダブルジャンプ'},
+  giro:{pt:'Giro',en:'Spin',es:'Giro',id:'Putar',th:'หมุนตัว',ja:'くるりん'},
+  reverencia:{pt:'Reverência',en:'Bow',es:'Reverencia',id:'Membungkuk',th:'โค้งคำนับ',ja:'おじぎ'},
+  estrelinha:{pt:'Chuva de estrelas',en:'Star shower',es:'Lluvia de estrellas',id:'Hujan bintang',th:'ฝนดาว',ja:'星のシャワー'},
+  bt:{pt:'Truque',en:'Trick',es:'Truco',id:'Trik',th:'ทริก',ja:'芸'},
+  novo:{pt:'{n} aprendeu um truque: {t}!',en:'{n} learned a trick: {t}!',es:'¡{n} aprendió un truco: {t}!',id:'{n} belajar trik: {t}!',th:'{n} ได้ทริกใหม่: {t}!',ja:'{n}が新しい芸を覚えた：{t}！'},
+  falta:{pt:'Cuide mais para ele aprender o 1º truque.',en:'Keep caring to unlock the 1st trick.',es:'Cuida más para que aprenda el 1.er truco.',id:'Rawat lagi agar ia belajar trik pertama.',th:'ดูแลต่ออีกนิดเพื่อปลดล็อกทริกแรก',ja:'もっとお世話すると最初の芸を覚えるよ。'},
+  sabe:{pt:'{n} truques',en:'{n} tricks',es:'{n} trucos',id:'{n} trik',th:'{n} ทริก',ja:'芸{n}つ'}
+};
+//←petTruqueTxt
+function petTruqueTxt(k, v){ var l = typeof LANG === 'string' && PET_TRUQUE_TR.bt[LANG] ? LANG : 'pt', s = PET_TRUQUE_TR[k][l] || PET_TRUQUE_TR[k].pt; return s.replace(/\{(\w+)\}/g, function(_, c){ return v && v[c] != null ? v[c] : ''; }); }
+//←petTruquesSabe
+function petTruquesSabe(p){ var s = p ? petStage(p) : 0; return PET_TRUQUES.filter(function(t){ return s >= t[1]; }); }
+//←petTruque
+function petTruque(auto){
+  var p = petAtivo(); if(!p || p.dorme || petAnim || petGame) return false;
+  var sabe = petTruquesSabe(p);
+  if(!sabe.length){ if(!auto) petSay(petTruqueTxt('falta')); return false; }
+  // pedido: o mais novo primeiro, depois revezando; sozinho: um qualquer
+  petData.truqueI = ((+petData.truqueI || 0) + 1) % sabe.length;
+  var t = auto ? sabe[Math.floor(Math.random() * sabe.length)] : sabe[(sabe.length - 1 + petData.truqueI) % sabe.length];
+  petAnim = { k:'truque', t:0, tipo:t[0], emo:t[2] }; petMenuK = '';
+  if(!auto){ petSay(t[2] + ' ' + petTruqueTxt(t[0])); [660, 880, 1046].forEach(function(f, i){ beep(f, .06, 'triangle', .035, i * .09); }); }
+  return true;
+}
+//←petTruqueMov
+// Movimento do truque aplicado no desenho do pet: {rot, y, sx}
+function petTruqueMov(a){
+  if(!a || a.k !== 'truque' || petLifeMovimentoReduzido()) return null;
+  var u = Math.min(1, a.t / 110), s = Math.sin(u * Math.PI);
+  if(a.tipo === 'aceno') return { rot:Math.sin(a.t * .25) * .12 * s, y:0, sx:1 };
+  if(a.tipo === 'pulinho') return { rot:0, y:Math.abs(Math.sin(u * Math.PI * 2)) * 22, sx:1 };
+  if(a.tipo === 'giro') return { rot:0, y:s * 6, sx:Math.cos(u * Math.PI * 2) };
+  if(a.tipo === 'reverencia') return { rot:s * .32, y:0, sx:1 };
+  return { rot:0, y:s * 10, sx:Math.cos(u * Math.PI * 4) };
+}
+//←petTruqueConferir
+// Aprendeu truque novo ao subir de fase? (chamado depois de petXP)
+function petTruqueConferir(p){
+  if(!p || !petData) return;
+  var n = petTruquesSabe(p).length, antes = +p.truques || 0;
+  if(n > antes){ p.truques = n; var t = petTruquesSabe(p)[n - 1]; setTimeout(function(){ if(typeof petSay === 'function') petSay(t[2] + ' ' + petTruqueTxt('novo', {n:p.nome || 'Pet', t:petTruqueTxt(t[0])})); }, 6200); }
+}
 //←petPlay
 function petPlay(){
   var p = petAtivo(); if(!p || p.dorme || petAnim) return;
@@ -2320,11 +2377,12 @@ function petPlay(){
 function petActUI(){
   var p = petAtivo(); if(!p) return;
   var playLeft = petRecLeft('brincar', PET_PLAY_CD), singLeft = petRecLeft('cantar', PET_SING_CD);
-  var acts = [['comer','🍙','Comer'], ['banho','🫧','Banho'], p.dorme ? ['dormir','☀️','Acordar'] : ['dormir','🌙','Dormir'], ['brincar','⭐','Brincar'], ['cantar','🎤','Cantar'], ['falar','💬','Conversar'], ['visual','🎀','Acessório'], ['decorar','🖼️','Decorar']];
+  var acts = [['comer','🍙','Comer'], ['banho','🫧','Banho'], p.dorme ? ['dormir','☀️','Acordar'] : ['dormir','🌙','Dormir'], ['brincar','⭐','Brincar'], ['truque','🎩',petTruqueTxt('bt')], ['cantar','🎤','Cantar'], ['falar','💬','Conversar'], ['visual','🎀','Acessório'], ['decorar','🖼️','Decorar']];
   $('petActs').innerHTML = acts.map(function(a){
     var cdL = a[0] === 'cantar' ? singLeft : 0;
-    var off = !!petGame || (p.dorme && a[0] !== 'dormir' && a[0] !== 'decorar' && a[0] !== 'visual' && a[0] !== 'falar') || cdL > 0;
+    var off = !!petGame || (p.dorme && a[0] !== 'dormir' && a[0] !== 'decorar' && a[0] !== 'visual' && a[0] !== 'falar') || cdL > 0 || (a[0] === 'truque' && !petTruquesSabe(p).length);
     var cd = (cdL > 0 && !p.dorme) ? '<small>⏳ ' + Math.ceil(cdL / 6e4) + ' min</small>' : '';
+    if(a[0] === 'truque' && petTruquesSabe(p).length) cd = '<small>' + escHtml(petTruqueTxt('sabe', {n:petTruquesSabe(p).length})) + '</small>';
     return '<button type="button" data-a="' + a[0] + '"' + (off ? ' disabled' : '') + ' aria-pressed="' + (petMenuK === a[0]) + '">' + a[1] + ' ' + escHtml(tr(a[2])) + cd + '</button>';
   }).join('');
   petMenuUI();
@@ -2544,6 +2602,15 @@ function petDrawExtras(x, p){
       if(u > .9 && petHop === 0) petHop = 20;
       petSmile = 40;
       if(a.t >= 210){ petAnim = null; petLembrarCuidado('brincar'); petFx.push({ x:PET_X, y:PET_FLOOR - 70, t:0, s:'🎵' }); petPreferenciaCelebrar('brincar'); petVontadeAtender('brincar'); }
+    } else if(a.k === 'truque'){
+      petSmile = 40;
+      if(a.tipo === 'estrelinha' || petLifeMovimentoReduzido()){
+        for(var e2 = 0; e2 < 7; e2++){ var ang = e2 / 7 * Math.PI * 2 + a.t * .04, rr2 = 34 + Math.sin(a.t * .08 + e2) * 6;
+          x.fillStyle = ['#ffe14d', '#ff6fb5', '#b6ff3b', '#9b6bff'][e2 % 4]; x.globalAlpha = Math.max(0, Math.min(1, (110 - a.t) / 30));
+          x.font = '14px sans-serif'; x.textAlign = 'center'; x.fillText('✦', PET_X + Math.cos(ang) * rr2, PET_FLOOR - 40 + Math.sin(ang) * rr2 * .55); }
+        x.globalAlpha = 1;
+      }
+      if(a.t >= 110){ petAnim = null; petFx.push({ x:PET_X, y:PET_FLOOR - 74, t:0, s:a.emo }); }
     } else if(a.k === 'cantar'){
       petSingFrame(x, a);   // show do 🎤 Cantar (sons do camarim)
     }
@@ -2649,6 +2716,8 @@ function petMakePhoto(){
   x.font = '22px sans-serif';
   x.textAlign = 'left'; x.fillText(stick[4], 26, 392); x.fillText('🐾', 26, 300);
   x.textAlign = 'right'; x.fillText('🫰', 374, 392); x.fillText('🐾', 374, 300);
+  var nTruq = petTruquesSabe(p).length;   // 30/11: quantos truques ele sabe, no canto da polaroid
+  if(nTruq){ x.font = '800 11px "M PLUS Rounded 1c",sans-serif'; x.fillStyle = '#7b3ff0'; x.textAlign = 'right'; x.fillText('🎩 ' + petTruqueTxt('sabe', {n:nTruq}), 374, 368); }
 
   // Marca d'água
   x.textAlign = 'center'; x.fillStyle = '#94a3b8'; x.font = '500 11px "M PLUS Rounded 1c",sans-serif';
@@ -3182,6 +3251,7 @@ function petXP(p, n, tipo){
     if(st[3]) petData.roupas[st[3]] = 1;
     petPromo = { t:0, s:s1 };
     if(sfx.rank) sfx.rank();
+    petTruqueConferir(p);
   }
   petSave(true);
 }

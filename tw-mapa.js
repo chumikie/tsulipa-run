@@ -455,7 +455,7 @@
     if(cena==='mundo')marcosDoMundo();else marcosDaRua(reduzMov ? 0 : tm,cena);
     textosCena(); // depois do céu: à noite as placas ficam acesas, como letreiros
     if(cena==='mundo'){mundoVivo(tm);mundoGente(tm);idols(tm);alertasMundo(tm);guiaVeus();}
-    else{detalhes(tm);if(BICHOS[cena]==='gato')desenharBichos(tm);desenharChao(tm);desenharBichoSemana(tm);andar(tm);nomesDasPortas();desenharEtiquetasVisita(tm);desenharDiamantes(tm);desenharFalas();if(BICHOS[cena]!=='gato')desenharBichos(tm);desenharToques(tm);alertasRua(tm);}
+    else{detalhes(tm);if(BICHOS[cena]==='gato')desenharBichos(tm);desenharChao(tm);if(window.TW_CACA)try{TW_CACA.desenhar(ctx,cena,reduzMov?0:tm,reduzMov,1.6,OX,OY);}catch(e){}desenharBichoSemana(tm);andar(tm);nomesDasPortas();desenharEtiquetasVisita(tm);desenharDiamantes(tm);desenharFalas();if(BICHOS[cena]!=='gato')desenharBichos(tm);desenharToques(tm);alertasRua(tm);}
     if(mergulho&&cena==='mundo'){
       var bm=BAIRROS[mergulho.id].box,cx=(bm[0]+bm[2])/2,cy=(bm[1]+bm[3])/2,
           u=Math.min(1,(performance.now()-mergulho.t0)/420),e=u*u*(3-2*u),z=1+e*1.6;
@@ -1124,6 +1124,8 @@
   }
   function tocarRua(x,y){
     var tm=performance.now()/1000;
+    // Caça do bairro (tw-caca.js, 30/11): a coisinha escondida tem prioridade sobre bichos e passeantes
+    if(window.TW_CACA){var achou=false;try{achou=TW_CACA.tocar(cena,x,y,1.6);}catch(e){}if(achou){somMapa('ponto');desenhar();return;}}
     if(semanaPos&&Math.abs(x-semanaPos.x)<30*ESCALA_RUA&&y<=semanaPos.y+10&&y>=semanaPos.y-semanaPos.h-30){   // o bicho da Bagunça da semana: abre a Vida no bairro
       somMapa('toque');try{if(window.TW_BAIRRO&&TW_BAIRRO.abrir)TW_BAIRRO.abrir();}catch(e){}return;}
     // 1) passeante tocado: pula e responde (o seu Idol responde com coração)

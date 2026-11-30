@@ -747,6 +747,7 @@ $('petActs').addEventListener('click', function(e){
   else if(a === 'dormir') petToggleSleep();
   else if(a === 'cantar') petSing();
   else if(a === 'falar') petTalk();
+  else if(a === 'truque') petTruque(false);
 });
 $('petLifeNav').addEventListener('click', function(e){
   var b = e.target.closest('button[data-life]');

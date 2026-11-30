@@ -77,7 +77,7 @@ async function conferirLote(respostas, esperado){
   ctx.contaJ=null;
   assert.equal(ctx.bloomResumo(),null,'ao sair, o Hub deixa de exibir o jardim da conta');
   const rpcs=[...src.matchAll(/rpc\('([a-z_]+)'/g)].map(m=>m[1]),acoes=[...src.matchAll(/acao\('([a-z_]+)'/g)].map(m=>m[1]);
-  assert.deepEqual([...new Set([...rpcs,...acoes])].sort(),['jardim_colher','jardim_estado','jardim_plantar','jardim_regar']);
+  assert.deepEqual([...new Set([...rpcs,...acoes])].sort(),['herbario_cruzar','herbario_meu','jardim_colher','jardim_estado','jardim_plantar','jardim_regar']);   // 30/11: herbário no servidor (proposta)
   assert.ok(!/brs48cr_(?!st)/.test(src),'não cria chaves brs48cr_ novas');
   const sql=fs.readFileSync(path.join(raiz,'supabase/sql/aplicado/20261113_bloom_garden.sql'),'utf8');
   assert.ok(!/stars\s*=\s*stars\s*\+/.test(sql),'o jardim nunca dá ★ no servidor');

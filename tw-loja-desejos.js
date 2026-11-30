@@ -96,6 +96,7 @@
       b.setAttribute('aria-label', on ? t('rem') : t('add')); b.title = b.getAttribute('aria-label'); b.textContent = on ? '💜' : '🤍';
       if(!velho) card.appendChild(b);
     });
+    if(w.TW_LOOKS) try{ TW_LOOKS.ui(); }catch(e){}   // looks e recomendação acompanham as compras
   }
   function embrulhar(nome){
     var f = w[nome]; if(typeof f !== 'function' || f.twDesejos) return false;

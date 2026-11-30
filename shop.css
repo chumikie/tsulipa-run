@@ -57,3 +57,24 @@ body.tw-cel .shopp .shopprov{top:calc(76px + env(safe-area-inset-top))}
 :root[data-theme="dark"] .shopsaldo{background:#3a2b14;border-color:#8a6a1f;color:#ffe08a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shopsaldo{background:#3a2b14;border-color:#8a6a1f;color:#ffe08a}}
 @media (prefers-reduced-motion:reduce){.shop-saudacao summary::before{transition:none}}
+/* 30/11/2026: recomendação da semana e looks completos */
+.shoprecom{margin:4px 0 14px;padding:12px 14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--oshi,#7b3ff0) 35%,transparent);background:color-mix(in srgb,var(--oshi,#7b3ff0) 7%,var(--card,#fff))}
+.shoprecom h3{margin:0 0 6px;color:var(--oshi,#7b3ff0)}
+.shoprecom h3 small{font-size:12px;opacity:.75}
+.shoprecom q{display:block;margin:6px 0 8px;font-weight:700;line-height:1.45;quotes:"“" "”"}
+.shoprecom .btns{display:flex;align-items:center;gap:8px;justify-content:flex-start}
+.twd-coracao.twd-inline{position:static}
+.shoplooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:8px;margin-bottom:14px}
+.shoplook-card{display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:16px;border:2px solid var(--twc-borda,#eadcff);background:var(--card,#fff)}
+.shoplook-card.uso{border-color:#b6ff3b;box-shadow:0 0 0 3px rgba(182,255,59,.35)}
+.shoplook-card b{font-size:14px;line-height:1.3}
+.shoplook-peca{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:700;line-height:1.3}
+.shoplook-peca em{font-style:normal;white-space:nowrap;color:#a0246a}
+.shoplook-peca.tem em{color:#3c6a10}
+.shoplook-ok{font-weight:800;color:#3c6a10}
+.shoplook-card .btn{margin-top:auto;min-height:40px}
+.perflook{display:inline-block;margin:2px 0;padding:2px 10px;border-radius:999px;background:linear-gradient(90deg,#fff7d6,#ffe3f6);border:1.5px solid #ffd66b;color:#7a4a00;font-size:12px;font-weight:800}
+:root[data-theme="dark"] .shoplook-peca em{color:#ffb3dc}:root[data-theme="dark"] .shoplook-peca.tem em,:root[data-theme="dark"] .shoplook-ok{color:#c9ff7a}
+:root[data-theme="dark"] .shoplook-card{border-color:#3d2a6b}
+:root[data-theme="dark"] .perflook{background:#3a2b14;border-color:#8a6a1f;color:#ffe08a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shoplook-peca em{color:#ffb3dc}:root:not([data-theme="light"]) .shoplook-peca.tem em,:root:not([data-theme="light"]) .shoplook-ok{color:#c9ff7a}:root:not([data-theme="light"]) .shoplook-card{border-color:#3d2a6b}:root:not([data-theme="light"]) .perflook{background:#3a2b14;border-color:#8a6a1f;color:#ffe08a}}

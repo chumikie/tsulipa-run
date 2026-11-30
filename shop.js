@@ -93,7 +93,7 @@ function shopCorpoHtml(){   // os mesmos blocos (e ids) da lojinha do perfil: as
     '<p class="perfmsg" id="shopProvMsg" hidden></p></section>' +
     '<div id="shopVestindo">'+shopLookHtml()+'<h3>✏️ ' + escHtml(tr('Montar Idol')) + '</h3><div class="cust perfmont" id="perfMont"></div>' +
     '<div class="btns shopmontbtns"><button type="button" class="btn alt" id="shopFotoPerfil">📸 ' + escHtml(tr('Foto do perfil')) + '</button></div></div>' +
-    '<div id="shopPecas"><p id="shopSemPecas" role="status" hidden>'+escHtml(shopAbasTexto()[3])+'</p><h3>👗 ' + escHtml(tr('Roupas')) + '</h3><p class="perfdica">' + escHtml(tr('Toque em Provar para ver no seu Idol antes de comprar.')) + '</p>' +
+    '<div id="shopPecas"><p id="shopSemPecas" role="status" hidden>'+escHtml(shopAbasTexto()[3])+'</p><div id="shopRecom"></div><div id="shopLooks"></div><h3>👗 ' + escHtml(tr('Roupas')) + '</h3><p class="perfdica">' + escHtml(tr('Toque em Provar para ver no seu Idol antes de comprar.')) + '</p>' +
     '<div class="perfloja" id="perfLoja"></div><p class="perfmsg" id="perfLojaMsg" hidden></p>' +
     '<h3>🎀 ' + escHtml(tr('Acessórios')) + '</h3><div class="perfloja" id="perfLojaAcessorios"></div>' +
     '<h3>🍞 ' + escHtml(tr('Itens')) + '</h3><div class="perfloja" id="perfLojaItens"></div>' +
@@ -125,6 +125,7 @@ function shopExibirAba(aba){
     if(visiveis)tem=true;
   });
   $('shopSemPecas').hidden=tem||aba!=='minhas';
+  ['shopRecom','shopLooks'].forEach(function(id){var el=$(id);if(el)el.hidden=aba!=='loja';});   // 30/11: recomendação e looks só na aba Loja
   if(aba==='vestindo'&&typeof perfMontUI==='function')perfMontUI();
 }
 function shopUI(){
@@ -133,6 +134,7 @@ function shopUI(){
   $('shopSaldo').textContent = '★ ' + (starT || 0);
   if(typeof perfLojaUI === 'function') perfLojaUI();
   if(typeof perfLoja2UI === 'function') perfLoja2UI();
+  if(window.TW_LOOKS) try{ TW_LOOKS.ui(); }catch(e){}
   shopProvador();shopExibirAba(shopAba);
 }
 function shopAvAtual(comProva){   // o seu Idol (com a roupa e o extra que está provando)

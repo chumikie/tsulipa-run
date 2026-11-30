@@ -670,6 +670,58 @@ function crOndaClima(){
     g.restore();
   }
 }
+// 30/11/2026: cartas de poder com cara de carta. Quando um poder começa (Fever, Ímã, Abdução, Mega, Unit), uma
+// carta vira no alto do palco por ~1 s e voa para o canto; lá fica um chip com o ícone, o nome e uma barrinha do
+// tempo que falta (no lugar do texto solto "Fever 8s"). Só desenho: tempo, efeito e pontos dos poderes não mudam.
+var CR_PODER = {
+  fever:['🔥', 'Fever', ['#ff6fb5', '#ff9f43']], ima:['🧲', 'Ímã', ['#4169e1', '#7b3ff0']], alien:['🛸', 'Abdução', ['#2bd4a7', '#4169e1']],
+  gigante:['🍓', 'Mega', ['#ff4f6e', '#ff9ccd']], unit:['🎤', 'Unit ✨', ['#9b30d9', '#b6ff3b']]
+};
+var crPoder = null;   // {ref, t, max}
+function crPoderInfo(k){ return CR_PODER[k] || CR_PODER.ima; }
+function crPoderNome(k){ var n = crPoderInfo(k)[1]; return k === 'unit' ? tr('Unit ✨ ').trim() : tr(n + ' ').trim(); }
+function crPoderCarta(x0, y0, w, h, k, alfa, giro){
+  var info = crPoderInfo(k), gr = g.createLinearGradient(x0, y0, x0 + w, y0 + h);
+  gr.addColorStop(0, info[2][0]); gr.addColorStop(1, info[2][1]);
+  g.save(); g.globalAlpha = alfa; g.translate(x0 + w / 2, y0 + h / 2); g.scale(Math.max(.04, Math.abs(giro)), 1); g.translate(-(x0 + w / 2), -(y0 + h / 2));
+  g.shadowColor = 'rgba(40,10,80,.35)'; g.shadowBlur = 14; g.fillStyle = gr;
+  g.beginPath(); if(g.roundRect) g.roundRect(x0, y0, w, h, w * .14); else g.rect(x0, y0, w, h); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = Math.max(2, w * .035); g.stroke();
+  if(giro > 0){
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = Math.round(w * .42) + 'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';
+    g.fillText(info[0], x0 + w / 2, y0 + h * .42);
+    g.font = '900 ' + Math.round(w * .16) + 'px "M PLUS Rounded 1c",sans-serif'; g.fillStyle = '#fff'; g.strokeStyle = 'rgba(40,10,80,.55)'; g.lineWidth = 3;
+    var nm = crPoderNome(k); g.strokeText(nm, x0 + w / 2, y0 + h * .8, w * .9); g.fillText(nm, x0 + w / 2, y0 + h * .8, w * .9);
+  } else { g.fillStyle = 'rgba(255,255,255,.35)'; g.font = '900 ' + Math.round(w * .4) + 'px "M PLUS Rounded 1c",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('★', x0 + w / 2, y0 + h / 2); }
+  g.restore();
+}
+function crPoderDesenhar(){
+  if(!pw || state !== 'play'){ crPoder = null; return; }
+  if(!crPoder || crPoder.ref !== pw){ crPoder = {ref:pw, t:0, max:Math.max(1, pw.t)}; }
+  crPoder.max = Math.max(crPoder.max, pw.t);
+  var reduz = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cel = W < 500, cw = cel ? 64 : 92, ch = cw * 1.36, alvoX = W - (cel ? 150 : 196), alvoY = cel ? 54 : 58;
+  crPoder.t++;
+  var u = crPoder.t / 70;
+  if(u < 1){
+    // entra virando no meio do alto do palco e depois voa para o canto, encolhendo
+    var vira = reduz ? 1 : Math.min(1, u / .3) * 2 - 1, voo = reduz ? 0 : Math.max(0, (u - .62) / .38), e = voo * voo * (3 - 2 * voo);
+    var cx = W / 2 - cw / 2 + (alvoX - (W / 2 - cw / 2)) * e, cy = (cel ? 150 : 110) + (alvoY - (cel ? 150 : 110)) * e, s = 1 - e * .6;
+    crPoderCarta(cx, cy, cw * s, ch * s, pw.k, 1 - e * .2, vira);
+  }
+  // chip no canto com o tempo que falta
+  var info = crPoderInfo(pw.k), seg = Math.ceil(pw.t / 60), fr = Math.max(0, Math.min(1, pw.t / crPoder.max));
+  var cwid = cel ? 134 : 180, chh = cel ? 30 : 36, x0 = W - cwid - 12, y0 = cel ? 56 : 52;
+  g.save(); g.globalAlpha = u < 1 ? Math.max(0, (u - .7) / .3) : 1;
+  var gr = g.createLinearGradient(x0, y0, x0 + cwid, y0); gr.addColorStop(0, info[2][0]); gr.addColorStop(1, info[2][1]);
+  g.fillStyle = 'rgba(255,255,255,.92)'; g.beginPath(); if(g.roundRect) g.roundRect(x0, y0, cwid, chh, chh / 2); else g.rect(x0, y0, cwid, chh); g.fill();
+  g.strokeStyle = gr; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = gr; g.beginPath(); if(g.roundRect) g.roundRect(x0 + chh * .9, y0 + chh - 8, (cwid - chh * 1.25) * fr, 4, 2); else g.rect(x0 + chh * .9, y0 + chh - 8, (cwid - chh * 1.25) * fr, 4); g.fill();
+  g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = Math.round(chh * .55) + 'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.fillText(info[0], x0 + 7, y0 + chh / 2);
+  g.font = '800 ' + (cel ? 11 : 13) + 'px "M PLUS Rounded 1c",sans-serif'; g.fillStyle = '#3c2a8f';
+  g.fillText(crPoderNome(pw.k) + ' · ' + seg + 's', x0 + chh * .9, y0 + chh / 2 - 3, cwid - chh * 1.2);
+  g.restore();
+}
 // Celebração da 3ª meta: confete nas cores do trio caindo sobre o palco por ~2 s (só na corrida, só uma vez).
 var crFesta = null;
 function crFestaComecar(){
@@ -1469,7 +1521,7 @@ g.save();
     g.fillText(String(Math.floor(score)).padStart(5,'0'),14,28);
     g.font='700 12px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#ff9ccd';g.fillText(tr(RANKS[rankI||rankOf(score)][1]),14,46);g.fillStyle='#ffe14d';g.fillText('★ '+stars,14,64);
   }
-  if(pw&&state==='play'){g.textAlign='right';g.fillStyle='#ffe14d';g.fillText((pw.k==='fever'?tr('Fever '):pw.k==='alien'?tr('Abdução '):pw.k==='gigante'?tr('Mega '):pw.k==='unit'?tr('Unit ✨ '):tr('Ímã '))+Math.ceil(pw.t/60)+'s',W-16,72)}
+  crPoderDesenhar();   // 30/11: carta do poder e chip com o tempo (antes: texto "Fever 8s" no canto)
   crFestaDesenhar();
   crMetaDesenhar();
   if(!crPratica&&toastT>0){g.globalAlpha=Math.min(1,toastT/30);g.textAlign='center';g.font='800 '+(W<500?16:26)+'px "M PLUS Rounded 1c",sans-serif';g.fillStyle='#fff';g.shadowColor='#ff6fb5';g.shadowBlur=16;g.fillText(toast,W/2,W<500?122:86,W-24);g.shadowBlur=0;g.globalAlpha=1}
@@ -1672,6 +1724,7 @@ function makeCard(){
   x2.fillText(new Date().toLocaleDateString(loc, { day:'2-digit', month:'2-digit', year:'numeric' }), 200, 498);
   x2.font='500 11px "M PLUS Rounded 1c",sans-serif';
   x2.fillText('🌷 TsuLiPa⭐World · Center⭐Run! · BRS48 Official Photocard', 200, 524);
+  if(window.twMolduraTema) window.twMolduraTema(x2, W2, H2);   // 30/11: fita do tema da semana
 	
   return (window.twMarcaPng?window.twMarcaPng(c2):c2.toDataURL('image/png'));
 }

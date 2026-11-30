@@ -274,6 +274,7 @@ function desenharIdol(x,nick,meu,cx,chao,sc,t,o){
  o=o||{};var v=visual(nick,meu),bob=o.bob||0,feito=false,salvo=null;
  x.save();
  if(o.apagado)x.globalAlpha=.45;
+ if(o.reverencia){x.translate(cx,chao);x.rotate(o.reverencia);x.translate(-cx,-chao);}   // 30/11: o rival se curva no fim
  x.fillStyle='rgba(20,6,50,.3)';x.beginPath();x.ellipse(cx,chao,10*sc,2*sc,0,0,Math.PI*2);x.fill();
  if(o.vira){x.translate(cx*2,0);x.scale(-1,1);}
  if(v&&typeof drawChar==='function'&&typeof perfCharContorno==='function'){
@@ -1086,6 +1087,32 @@ function contorno(x,txt,px,py,cor){
 function brilhoAte(tt){   // placar de Brilho: soma dos seus pontos já mostrados (o mesmo número que veio do servidor)
  var s=0;for(var k=0;k<3;k++){var u=tt-k*DUR;if(u<=.4)break;s+=Number(rodadas[k].eu||0)*Math.min(1,(u-.4)/.8);}return s*1000;
 }
+// 30/11/2026: entrada e saída do rival. No começo do show o trio rival entra com uma faixa "VS" (≈1 s, por cima da
+// 1ª rodada, sem atrasar nada); no fim, se você venceu, o trio rival se curva ao fundo; se perdeu, ele comemora.
+var RIVAL_PALCO_TR={pt:['VS','Obrigado pelo show!','Foi por pouco!'],en:['VS','Thanks for the show!','So close!'],es:['VS','¡Gracias por el show!','¡Faltó poco!'],id:['VS','Terima kasih atas pertunjukannya!','Hampir saja!'],th:['VS','ขอบคุณสำหรับโชว์!','เกือบแล้ว!'],ja:['VS','すてきなステージをありがとう！','おしかった！']};
+function rivalPalcoTxt(i){return (RIVAL_PALCO_TR[lang()]||RIVAL_PALCO_TR.pt)[i];}
+function rivaisDoShow(){return (rodadas||[]).map(function(r){return r&&r.rival;}).filter(Boolean);}
+function entradaRival(x,tt,reduz){
+ if(tt>1.05)return;
+ var nomes=rivaisDoShow();if(!nomes.length)return;
+ var a=tt<.15?tt/.15:tt>.8?Math.max(0,1-(tt-.8)/.25):1,desl=reduz?0:(1-Math.min(1,tt/.3))*SW*.6;
+ x.save();x.globalAlpha=a;
+ var g=x.createLinearGradient(0,40,SW,40);g.addColorStop(0,'rgba(123,63,240,.0)');g.addColorStop(.2,'rgba(123,63,240,.88)');g.addColorStop(.8,'rgba(65,105,225,.88)');g.addColorStop(1,'rgba(65,105,225,0)');
+ x.fillStyle=g;x.fillRect(desl,226,SW,62);
+ x.font=fonte(30);contorno(x,rivalPalcoTxt(0),SW/2+desl,262,'#ffe14d');
+ x.font=fonte(13);contorno(x,nomes.map(function(n){return nomeCurto(n,9);}).join(' · '),SW/2+desl,281,'#fff');
+ x.restore();
+}
+function saidaRival(x,venceu,tt,reduz){
+ var nomes=rivaisDoShow().slice(0,3);if(!nomes.length)return;
+ var curva=venceu?.32:0;   // a tela final é desenhada parada: a reverência já aparece inteira
+ // o trio rival fica no canto esquerdo do palco, menor, ao lado da sua unit (que ocupa o centro)
+ nomes.forEach(function(n,k){
+   var cx=30+k*31,bob=venceu||reduz?0:-Math.abs(Math.sin((tt||0)*6+k))*5;
+   desenharIdol(x,n,false,cx,372-(k===1?4:0),1.05,(tt||0)+k,{vira:true,reverencia:venceu?-curva:0,bob:bob,expr:venceu?2:3,apagado:false});
+ });
+ x.save();x.font=fonte(9);x.textAlign='left';contorno(x,venceu?rivalPalcoTxt(1):rivalPalcoTxt(2),8,394,'#fff');x.restore();
+}
 function desenharPalco(t){
  var cv=ov&&ov.querySelector('#battleStage'),x=cv&&cv.getContext&&cv.getContext('2d');if(!x||!rodadas)return;
  var fim=t<0,tt=fim?agora():t;
@@ -1097,6 +1124,7 @@ function desenharPalco(t){
    if(venceu)for(var k=0;k<34;k++){x.fillStyle=['#ff6fb5','#b6ff3b','#4dd8ff','#ffe14d','#7b3ff0'][k%5];
      x.save();x.translate((k*89+40)%SW,120+(k*47)%170);x.rotate(k);x.fillRect(-3,-1.5,6,3);x.restore();}
    coracoes(x,1.2,venceu?9:3);
+   saidaRival(x,venceu,agora(),typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
    unit.forEach(function(n,i){desenharIdol(x,n,true,SW/2+(i-1)*130,372-(i===1?0:6),3,0,{expr:venceu?3:null});
      x.font=fonte(15);contorno(x,nomeCurto(n,10),SW/2+(i-1)*130,400);});
    arcoProgresso(x,1,3);
@@ -1158,6 +1186,7 @@ function desenharPalco(t){
    x.save();x.globalAlpha=pa;x.font=fonte(26);contorno(x,'🔁 '+planoTxt(2),SW/2,118,'#b6ff3b');
    x.font=fonte(13);contorno(x,planoTxt(3,nomeCurto(planoOrdem[1],10),nomeCurto(planoOrdem[2],10)),SW/2,140,'#fff');x.restore();
  }
+ if(i===0)entradaRival(x,tt,reduzPalco);
  if(fase==='show')ritmoDesenhar(x,tt);
 }
 function desenharPolaroid(){

@@ -137,6 +137,7 @@
     // 30/11/2026: missões da semana (comidinhas para o pet) e lista de desejos da Zipper⭐Shop!
     if(window.TW_MISSOES_SEMANA){ var ms = window.TW_MISSOES_SEMANA.itemHtml(); if(ms) h.push(ms); }
     if(window.TW_DESEJOS){ var dz = window.TW_DESEJOS.itemHtml(); if(dz) h.push(dz); }
+    if(window.TW_CACA){ var cz = window.TW_CACA.itemHtml(); if(cz) h.push(cz); }
     if(!logado()) h.push(item('uva', '☁️', esc(t('visit')), esc(t('visitTxt')), bt('data-semana="entrar"', t('entrar')), '', 'tws-visit'));
     if(!h.length) return '';
     return '<section class="twc-hj tws" aria-labelledby="twsT"><div class="twc-hj-cab"><h2 id="twsT">' + esc(t('tit')) + '</h2></div>' + h.join('') + '</section>';

@@ -418,6 +418,7 @@
     x.fillText('⭐'.repeat(f.estrelas) + '☆'.repeat(3 - f.estrelas), W / 2, H - 76);
     x.font = '16px "Mochiy Pop One",sans-serif'; x.fillStyle = '#b83a9e';
     x.fillText('Photo⭐Studio! · ' + f.legenda + ' · ' + f.dia.split('-').reverse().slice(0, 2).join('/'), W / 2, H - 40);
+    if(window.twMolduraTema) window.twMolduraTema(x, W, H);   // 30/11: fita do tema da semana
     f.polaroid = cv; return cv;
   }
   function fotoUrl(f){

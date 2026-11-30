@@ -77,10 +77,33 @@
   function extraDe(dono){ var o = extraTudo()[dono || donoJardim()] || {}; o.herb = o.herb && typeof o.herb === 'object' ? o.herb : {}; return o; }
   function extraGravar(ex){ var dono = donoJardim(); if(!dono) return; var o = extraTudo(); o[dono] = ex; try{ localStorage.setItem(EXTRA_KEY, JSON.stringify(o)); }catch(e){} }
   var cruza = [], cruzaMsg = '';
-  function enfeiteValido(ex, k){ return !!k && (ORDEM.indexOf(k) >= 0 || (HIB[k] && ex.herb[k])); }
+  // Servidor (proposta 20261130_semana_herbario_insignias.sql): com herbario_meu/herbario_cruzar no banco o herbário
+  // vale em qualquer aparelho e conta para a insígnia Botânica; sem a função (PGRST202), segue no aparelho como antes.
+  var herbSrv = null, herbSrvDono = '', herbSrvIndisp = false, herbPedindo = false;
+  function herbCarregar(){
+    var dono = donoJardim(); if(!dono || herbSrvIndisp || herbPedindo || (herbSrv && herbSrvDono === dono)) return;
+    herbPedindo = true;
+    rpc('herbario_meu').then(function(r){ herbPedindo = false; if(r && r.ok){ herbSrv = {herb:r.herb || {}, cruzou:!!r.cruzou_hoje}; herbSrvDono = dono; if(ov && !ov.hidden) ui(); } })
+      .catch(function(e){ herbPedindo = false; if(e && e.code === 'PGRST202') herbSrvIndisp = true; });
+  }
+  function herbDe(ex){   // {herb, cruzou}: do servidor quando ele tem, senão do aparelho
+    if(herbSrv && herbSrvDono === donoJardim()) return {herb:herbSrv.herb, cruzou:herbSrv.cruzou};
+    return {herb:ex.herb, cruzou:ex.cruzou === hojeBR()};
+  }
+  function enfeiteValido(ex, k){ return !!k && (ORDEM.indexOf(k) >= 0 || (HIB[k] && herbDe(ex).herb[k])); }
   function cruzar(){
     if(cruza.length !== 2 || !cruza.every(temFlor)) return;
     var k = hibChave(cruza[0], cruza[1]), ex = extraDe(); if(!k) return;
+    if(herbSrv && herbSrvDono === donoJardim()){
+      if(ocupado) return; ocupado = true;
+      rpc('herbario_cruzar', {p_a:cruza[0], p_b:cruza[1]}).then(function(r){
+        ocupado = false;
+        if(r && r.ok){ herbSrv.herb[r.hibrido] = hojeBR(); herbSrv.cruzou = true; cruza = []; cruzaMsg = xt(3, hibNome(r.hibrido)); try{ if(typeof sfx !== 'undefined' && sfx.rank) sfx.rank(); }catch(e){} }
+        else cruzaMsg = r && r.erro === 'ja' ? xt(4) : r && r.erro === 'hoje' ? (herbSrv.cruzou = true, xt(5)) : xt(11);
+        ui();
+      }).catch(function(){ ocupado = false; ui(); });
+      return;
+    }
     if(ex.herb[k]){ cruzaMsg = xt(4); ui(); return; }
     if(ex.cruzou === hojeBR()){ cruzaMsg = xt(5); ui(); return; }
     ex.herb[k] = hojeBR(); ex.cruzou = hojeBR(); extraGravar(ex); cruza = []; cruzaMsg = xt(3, hibNome(k));
@@ -88,7 +111,8 @@
     ui();
   }
   function extraHtml(tem, dis){
-    var ex = extraDe(), h = '', hoje = ex.cruzou === hojeBR();
+    herbCarregar();
+    var ex = extraDe(), hb = herbDe(ex), h = '', hoje = hb.cruzou;
     cruza = cruza.filter(temFlor);
     var par = cruza.length === 2 ? hibChave(cruza[0], cruza[1]) : '';
     h += '<fieldset class="bloomarranjo bloomcruza"><legend>' + esc(xt(0)) + '</legend>';
@@ -97,15 +121,15 @@
       h += '<p class="bloomdica">' + esc(hoje ? xt(5) : xt(1)) + '</p><div class="btns">' + tem.map(function(k){
         var sel = cruza.indexOf(k) >= 0;
         return '<button type="button" class="btn alt" data-bloom="cruza-flor" data-s="' + k + '" aria-pressed="' + sel + '"' + (dis || hoje || (!sel && cruza.length >= 2) ? ' disabled' : '') + '>' + icone(k, 1) + '<span>' + esc(t(k)) + '</span></button>';
-      }).join('') + '</div><button type="button" class="btn" data-bloom="cruzar"' + (dis || hoje || !par || ex.herb[par] ? ' disabled' : '') + '>' + esc(xt(2)) + '</button>';
-      if(par && ex.herb[par] && !hoje) h += '<p class="bloomdica">' + esc(xt(4)) + '</p>';
+      }).join('') + '</div><button type="button" class="btn" data-bloom="cruzar"' + (dis || hoje || !par || hb.herb[par] ? ' disabled' : '') + '>' + esc(xt(2)) + '</button>';
+      if(par && hb.herb[par] && !hoje) h += '<p class="bloomdica">' + esc(xt(4)) + '</p>';
     }
     if(cruzaMsg) h += '<p class="bloomdica bloomcruzamsg" role="status">' + esc(cruzaMsg) + '</p>';
     h += '</fieldset>';
-    var achados = Object.keys(HIB).filter(function(k){ return ex.herb[k]; });
+    var achados = Object.keys(HIB).filter(function(k){ return hb.herb[k]; });
     h += '<h3>' + esc(xt(6)) + ' <small>' + esc(xt(7, achados.length)) + '</small></h3><div class="bloomvasos bloomherb">' + Object.keys(HIB).map(function(k){
       var p = k.split('_');
-      return ex.herb[k] ? '<span>' + icone(k, 1) + '<b>' + esc(hibNome(k)) + '</b><small>' + esc(t(p[0]) + ' × ' + t(p[1])) + '</small></span>'
+      return hb.herb[k] ? '<span>' + icone(k, 1) + '<b>' + esc(hibNome(k)) + '</b><small>' + esc(t(p[0]) + ' × ' + t(p[1])) + '</small></span>'
         : '<span class="bloomherb-falta" aria-label="' + esc(t(p[0]) + ' × ' + t(p[1])) + ': ?"><i aria-hidden="true">?</i><small>' + SEM[p[0]][0] + ' × ' + SEM[p[1]][0] + '</small></span>';
     }).join('') + '</div>';
     var opcoes = tem.concat(achados), atual = enfeiteValido(ex, ex.cafe) ? ex.cafe : '';
@@ -172,7 +196,7 @@
       if(a==='buque'){ if(window.TW_PET_VIDA && TW_PET_VIDA.buque()) ui(); return; }
       if(a==='cruza-flor'){ var cf2 = b.getAttribute('data-s'), ci = cruza.indexOf(cf2); if(ci >= 0) cruza.splice(ci, 1); else if(cruza.length < 2 && temFlor(cf2)) cruza.push(cf2); cruzaMsg = ''; ui(); var foco = ov.querySelector('[data-bloom="cruza-flor"][data-s="' + cf2 + '"]'); if(foco) foco.focus({preventScroll:true}); return; }
       if(a==='cruzar'){ cruzar(); return; }
-      if(a==='enfeite'){ var ex2 = extraDe(), ek = b.getAttribute('data-s') || ''; if(ek && !temFlor(ek) && !(HIB[ek] && ex2.herb[ek])) return; ex2.cafe = ek; extraGravar(ex2); ui(); var fe = ov.querySelector('[data-bloom="enfeite"][data-s="' + ek + '"]'); if(fe) fe.focus({preventScroll:true}); return; }
+      if(a==='enfeite'){ var ex2 = extraDe(), ek = b.getAttribute('data-s') || ''; if(ek && !temFlor(ek) && !(HIB[ek] && herbDe(ex2).herb[ek])) return; ex2.cafe = ek; extraGravar(ex2); ui(); var fe = ov.querySelector('[data-bloom="enfeite"][data-s="' + ek + '"]'); if(fe) fe.focus({preventScroll:true}); return; }
       if(a==='arranjo-flor'){trocarFlor(b.getAttribute('data-s'));return;}
       if(a==='arranjo-studio'){
         var flores=arranjo.filter(temFlor);

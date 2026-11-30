@@ -64,6 +64,8 @@ jobs:
         run: bash supabase/tests/auditoria_20261129_pg.sh "${{ job.services.postgres.id }}"
       - name: Propostas de 29/11 (passatempos e insígnias dos jogos) no PostgreSQL
         run: bash supabase/tests/novidades_20261129_pg.sh "${{ job.services.postgres.id }}"
+      - name: Proposta de 30/11 (missões da semana, herbário e insígnias) no PostgreSQL
+        run: bash supabase/tests/semana_herbario_20261130_pg.sh "${{ job.services.postgres.id }}"
       - name: Verify admin Idol editor proposal against isolated PostgreSQL
         run: bash supabase/tests/admin_idol_pg_integration.sh "${{ job.services.postgres.id }}"
       - name: Verify Karaoke 'my position' proposal against isolated PostgreSQL

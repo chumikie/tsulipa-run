@@ -1429,3 +1429,10 @@ body.tw-cel .tw-audio-controles input[type="range"]{min-height:36px}
 .twc-cal-acoes .twc-btn{flex:1 1 100%;justify-content:center;text-align:center;border-radius:18px;padding:10px 16px;line-height:1.3}
 /* 30/11/2026: "Novembro de 2026" quebrava entre as setas a 320 px. */
 @media (max-width:360px){.twc-calcab h2{font-size:clamp(14px,4.6vw,18px);white-space:nowrap}}
+/* 30/11/2026: caça do bairro (figurinhas) no "Esta semana" */
+.twcaca-album{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.twcaca-fig{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#fff7d6;border:2px solid #ffd66b;font-style:normal;font-size:15px;line-height:1}
+.twcaca-fig.falta{background:#f3ecff;border:2px dashed #cdb8f5;color:#9b86c8;font:900 13px "M PLUS Rounded 1c",sans-serif}
+:root[data-theme="dark"] .twcaca-fig{background:#3a2b14;border-color:#8a6a1f}
+:root[data-theme="dark"] .twcaca-fig.falta{background:#2a1d4d;border-color:#5b47a0;color:#b9a7dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twcaca-fig{background:#3a2b14;border-color:#8a6a1f}:root:not([data-theme="light"]) .twcaca-fig.falta{background:#2a1d4d;border-color:#5b47a0;color:#b9a7dc}}

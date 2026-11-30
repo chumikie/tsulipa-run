@@ -627,6 +627,19 @@ html body .studiop .stfalta.ok{background:#eaffde;border-color:#5ccf3a;color:#2c
 html body .sttema{display:flex;flex-direction:column;gap:2px;background:#f0e9ff;border:2px dashed #c9b2ff;border-radius:14px;padding:7px 10px;margin:6px 0;color:#4c2a92;text-align:center;font-size:12.5px;font-weight:700}
 html body .sttema b{font-size:13px}
 html body .sttema.ok{background:#ecffe0;border-color:#9be27a;color:#2f6b1d}
+html body .stconcurso{margin:8px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(160deg,#fff7d6,#ffeef7);border:2px solid #ffd36b;color:#4c2a92;text-align:left}
+html body .stconcurso h3{margin:0 0 4px;font:400 15px 'Mochiy Pop One',sans-serif;color:#7b3ff0}
+html body .stconcurso .stc-regra{margin:0 0 6px;font-size:12.5px;line-height:1.4;font-weight:600;color:inherit}
+html body .stconcurso .stc-sub{margin:6px 0 3px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#b8650a}
+html body .stc-lista{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+html body .stc-lista li{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.75);font-size:13px}
+html body .stc-lista li.minha{outline:2px solid #ff6fb5}
+html body .stc-lista li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+html body .stc-lista .stc-cor{margin-left:auto;font-weight:800;color:#c2185b}
+html body .stc-passada li{opacity:.9;font-size:12.5px}
+html body .stc-vazio,html body .stc-pos{margin:4px 0 0;font-size:12.5px;font-weight:700;color:inherit}
+html body .stc-lista li b{color:inherit}
+#twMapa .tw-mapa-vitrine .stc-mapa{margin:0 0 8px;font-size:.95rem}
 html body .stselo{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#ffe14d;color:#5a3b00;font-style:normal;font-weight:800;font-size:11px}
 
 /* A8.3 — acabamento responsivo da janela Bloom, sem mudar o Canvas nem a lógica de cultivo. */
@@ -721,6 +734,12 @@ html[data-theme="dark"] #studioMural .stcoracao.on{background:#552d50;color:#ffe
    sem alterar os desenhos pastel nem a semântica dos estados. */
 html[data-theme="dark"] body .sttema{background:#382b50;border-color:#a18ac9;color:#eedfff}
 html[data-theme="dark"] body .sttema.ok{background:#233e32;border-color:#7eb99a;color:#c7f2d7}
+html[data-theme="dark"] body .stconcurso{background:linear-gradient(160deg,#3a2f1a,#3a2240);border-color:#a8873a;color:#f3e8ff}
+html[data-theme="dark"] body .stconcurso h3{color:#d9c2ff}
+html[data-theme="dark"] body .stconcurso .stc-sub{color:#ffcf7a}
+html[data-theme="dark"] body .stc-lista li{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] body .stc-lista .stc-cor{color:#ff9cc8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body .stconcurso{background:linear-gradient(160deg,#3a2f1a,#3a2240);border-color:#a8873a;color:#f3e8ff}:root:not([data-theme="light"]) body .stconcurso h3{color:#d9c2ff}:root:not([data-theme="light"]) body .stconcurso .stc-sub{color:#ffcf7a}:root:not([data-theme="light"]) body .stc-lista li{background:rgba(255,255,255,.08)}:root:not([data-theme="light"]) body .stc-lista .stc-cor{color:#ff9cc8}}
 html[data-theme="dark"] .bloomestado{background:#203b50;color:#d4edff}
 html[data-theme="dark"] .bloomestado[data-rega-estado="amanha"]{background:#3c2e52;color:#eadcff}
 html[data-theme="dark"] .bloomestado[data-rega-estado="colher"]{background:#254335;color:#cef5d7}

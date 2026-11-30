@@ -55,6 +55,8 @@
   function temaSemana(){ var sem = Math.floor((Date.now() - Date.UTC(2026, 10, 1, 3)) / 6048e5); return TEMAS[((sem % TEMAS.length) + TEMAS.length) % TEMAS.length]; }
   function tt(k){ var d = T_TEMA[L()] || T_TEMA.pt; return d[k] || T_TEMA.pt[k] || k; }
   function noTema(e){ try{ return !!(e && temaSemana()[1](e)); }catch(_){ return false; } }
+  // concurso semanal (tw-studio-concurso.js): a foto vale pelo tema do dia em que foi publicada
+  window.studioNoTemaDe = function(e, k){ for(var i = 0; i < TEMAS.length; i++) if(TEMAS[i][0] === k) return !!(e && TEMAS[i][1](e)); return false; };
   function temaHtml(atual){
     var tm = temaSemana(), ok = atual && noTema(atual);
     return '<div class="sttema' + (ok ? ' ok' : '') + '"><b>🗓️ ' + esc(tt('rot')) + ': ' + esc(tt(tm[0])) + '</b><span>' + esc(ok ? '✨ ' + tt('ok') : tt('dica')) + '</span></div>';
@@ -328,7 +330,9 @@
     if(atalho && atalho.temaCriativo==='luzes')Object.assign(esc_,{fundo:'cortina',luz:'por',pose:'normal',quadro:'inteiro',objeto:'nenhum'});
     var querReferencia=atalho && atalho.referencia && logado() && !pilotoStudio;
     referenciaCarregando=!!querReferencia;
+    if(atalho && atalho.aba === 'mural' && logado()) aba = 'mural';   // vitrine do concurso no Mapa
     ui(); laco();
+    if(aba === 'mural') carregarMural();
     if(querReferencia)aplicarReferencia(atalho,sess,dono);
     if(logado() && !pilotoStudio){
       contaRpc('studio_pauta').then(function(r){
@@ -589,7 +593,7 @@
   }
   function muralUI(){
     var box = ov && ov.querySelector('#studioMural'); if(!box || box.hidden) return;
-    var h = temaHtml(null) + '<p class="stdica">' + esc(t('dicaMural')) + '</p>';
+    var h = temaHtml(null) + (window.TW_CONCURSO && mural ? TW_CONCURSO.painelHtml(mural, muralUI) : '') + '<p class="stdica">' + esc(t('dicaMural')) + '</p>';
     if(muralErro){
       var rede = MURAL_REDE[L()];
       h += '<p class="stmsg" role="status">' + esc(rede[0]) + '</p>' +

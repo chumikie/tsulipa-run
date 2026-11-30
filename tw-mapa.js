@@ -315,7 +315,8 @@
   function atualizarVitrine(){
     var sec=document.getElementById('twMapa'), box=sec&&sec.querySelector('.tw-mapa-vitrine');
     if(!box)return;
-    var html=aberto&&cena==='fofo'&&window.TW_PILOTO_BAIRRO ? TW_PILOTO_BAIRRO.vitrineMapa() : '';
+    var html=aberto&&cena==='fofo'&&window.TW_PILOTO_BAIRRO ? TW_PILOTO_BAIRRO.vitrineMapa()
+      : aberto&&cena==='ceu'&&studioLigado()&&window.TW_CONCURSO ? TW_CONCURSO.vitrineMapa(atualizarVitrine) : '';   // rua do céu: concurso do Studio
     if(box._vitrine!==html){box._vitrine=html;box.innerHTML=html;}
     box.hidden=!html;
   }

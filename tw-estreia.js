@@ -235,7 +235,7 @@
 
   promoCarregar();
   window.TW_ESTREIA = {
-    t:t, trilhaAtiva:function(){ return !!(trilha && trilha.ativa); },
+    t:t, kit:function(){ kitVisto[conta()] = false; kitConferir(true); }, trilhaAtiva:function(){ return !!(trilha && trilha.ativa); },
     rival:function(){ return rivalD; }, sequencia:function(){ return seqD; }, lojaNovo:lojaNovo,
     contaMudou:function(){
       if(!logado()){ trilha = null; hojeCarregar(); return; }

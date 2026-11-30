@@ -9,6 +9,9 @@ const root = path.resolve(__dirname,'..'), origin = 'https://evolucao.test';
 const tipos = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
 async function preparar(browser){
   const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  // A série avança o relógio de propósito (dias e semanas). A "Volta com presente" (tw-volta.js) abriria por cima
+  // a cada salto de 7+ dias; aqui a última visita acompanha o relógio simulado, como quem abre o site todo dia.
+  await context.addInitScript(() => { try{ localStorage.setItem('tw_volta_v1', JSON.stringify({ultima:new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10)})); }catch(e){} });
   await context.route('**/*', async r => {
     const url = new URL(r.request().url());
     if(url.origin !== origin) return r.abort();

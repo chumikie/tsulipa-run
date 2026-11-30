@@ -8,42 +8,42 @@
   'use strict';
   var CHAVE = 'brs48cr_celular';
   var T = {
-    pt:{idols:'Idols do TsuLiPa⭐World', tut1:'Este é o seu celular de Idol!', tut1b:'Em cima ficam você e as suas estrelas. Embaixo: Voltar, Menu e Início, em todas as telas.', tut2:'Cada app é um jogo', tut2b:'A bolinha vermelha avisa que tem novidade. O cadeado pede para entrar com o Google.', tut3:'O Menu guarda o resto', tut3b:'Pra hoje, ranking, pet, álbum, Idol News e ajustes. Quer o visual antigo? Está em Ajustes.', tutOk:'Próximo', tutFim:'Vamos lá!', tutPular:'Pular',
+    pt:{idols:'Idols do TsuLiPa⭐World', tut1:'Este é o seu celular de Idol!', tut1b:'Em cima ficam você e as suas estrelas. Embaixo: Voltar, Menu e Início, em todas as telas.', tut2b:'A bolinha vermelha avisa que tem novidade. O cadeado pede para entrar com o Google.', tutOk:'Próximo', tutFim:'Vamos lá!', tutPular:'Pular',
         rankVazio:'Jogue o Center Run para entrar no ranking', todosAlbum:'Todos', outros:'Outros', albumSub:'Seus cards do Star⭐Gacha!', albumVazio:'Nenhum card aqui ainda. Gire o Star⭐Gacha!', albumCompleto:'Ver metas e trocar cards', filtro:'Filtrar por Oshi',
         vis:'Visitante', ini:'Início', menu:'Menu', voltar:'Voltar', jogos:'Jogos', todos:'Todos os jogos', hoje:'Pra hoje', emdia:'Tudo em dia por hoje!',
         mis:'Missões do dia', rank:'Ranking da semana', tv:'Ver na TV', mapa:'Mapa', mapaAgora:'Agora no mapa: {quem} · {rua}', mapaVazio:'Passeie pelo mapa da cidade',
         menuSub:'Tudo do TsuLiPa⭐World', temaSem:'Tema da semana: {n}. Vale no Happy⭐Cafe! e no Handshake⭐Event!', temaSelo:'da semana', jogosSub:'{n} jogos · escolha um', ajustes:'Ajustes', ajustesSub:'Idioma, tema e conta', classico:'Voltar ao visual clássico',
         loginT:'Entre para jogar', loginTxt:'Este jogo salva o seu progresso na sua conta. Entre com o Google para jogar.', agoraNao:'Agora não', entrar:'Entrar', sair:'Sair', sairOk:'Toque de novo para sair',
         album:'Álbum', busca:'Procurar Idol', nov:'Novidades', estrelas:'Ganhar estrelas', perfil:'Seu perfil'},
-    en:{idols:'TsuLiPa⭐World Idols', tut1:'This is your Idol phone!', tut1b:'You and your stars are at the top. At the bottom: Back, Menu and Home, on every screen.', tut2:'Each app is a game', tut2b:'A red dot means something new. A lock means sign in with Google.', tut3:'The Menu holds the rest', tut3b:'For today, ranking, pet, album, Idol News and settings. Want the old look? It is in Settings.', tutOk:'Next', tutFim:"Let's go!", tutPular:'Skip',
+    en:{idols:'TsuLiPa⭐World Idols', tut1:'This is your Idol phone!', tut1b:'You and your stars are at the top. At the bottom: Back, Menu and Home, on every screen.', tut2b:'A red dot means something new. A lock means sign in with Google.', tutOk:'Next', tutFim:"Let's go!", tutPular:'Skip',
         rankVazio:'Play Center Run to join the ranking', todosAlbum:'All', outros:'Others', albumSub:'Your Star⭐Gacha! cards', albumVazio:'No cards here yet. Spin the Star⭐Gacha!', albumCompleto:'See goals and trade cards', filtro:'Filter by Oshi',
         vis:'Visitor', ini:'Home', menu:'Menu', voltar:'Back', jogos:'Games', todos:'All games', hoje:'For today', emdia:"You're all set for today!",
         mis:'Daily missions', rank:'Weekly ranking', tv:'Watch on TV', mapa:'Map', mapaAgora:'On the map now: {quem} · {rua}', mapaVazio:'Stroll around the city map',
         menuSub:'Everything in TsuLiPa⭐World', temaSem:'Theme of the week: {n}. It counts in Happy⭐Cafe! and Handshake⭐Event!', temaSelo:'this week', jogosSub:'{n} games · pick one', ajustes:'Settings', ajustesSub:'Language, theme and account', classico:'Back to the classic look',
         loginT:'Sign in to play', loginTxt:'This game saves your progress to your account. Sign in with Google to play.', agoraNao:'Not now', entrar:'Sign in', sair:'Sign out', sairOk:'Tap again to sign out',
         album:'Album', busca:'Find an Idol', nov:"What's new", estrelas:'Get stars', perfil:'Your profile'},
-    es:{idols:'Idols de TsuLiPa⭐World', tut1:'¡Este es tu celular de Idol!', tut1b:'Arriba estás tú con tus estrellas. Abajo: Volver, Menú e Inicio, en todas las pantallas.', tut2:'Cada app es un juego', tut2b:'El punto rojo avisa que hay novedad. El candado pide entrar con Google.', tut3:'El Menú guarda el resto', tut3b:'Para hoy, ranking, mascota, álbum, Idol News y ajustes. ¿Quieres el estilo anterior? Está en Ajustes.', tutOk:'Siguiente', tutFim:'¡Vamos!', tutPular:'Saltar',
+    es:{idols:'Idols de TsuLiPa⭐World', tut1:'¡Este es tu celular de Idol!', tut1b:'Arriba estás tú con tus estrellas. Abajo: Volver, Menú e Inicio, en todas las pantallas.', tut2b:'El punto rojo avisa que hay novedad. El candado pide entrar con Google.', tutOk:'Siguiente', tutFim:'¡Vamos!', tutPular:'Saltar',
         rankVazio:'Juega Center Run para entrar al ranking', todosAlbum:'Todos', outros:'Otros', albumSub:'Tus cards de Star⭐Gacha!', albumVazio:'Aún no hay cards aquí. ¡Gira el Star⭐Gacha!', albumCompleto:'Ver metas e intercambiar cards', filtro:'Filtrar por Oshi',
         vis:'Visitante', ini:'Inicio', menu:'Menú', voltar:'Volver', jogos:'Juegos', todos:'Todos los juegos', hoje:'Para hoy', emdia:'¡Todo listo por hoy!',
         mis:'Misiones del día', rank:'Ranking de la semana', tv:'Ver en la TV', mapa:'Mapa', mapaAgora:'Ahora en el mapa: {quem} · {rua}', mapaVazio:'Pasea por el mapa de la ciudad',
         menuSub:'Todo de TsuLiPa⭐World', temaSem:'Tema de la semana: {n}. Vale en Happy⭐Cafe! y en Handshake⭐Event!', temaSelo:'de la semana', jogosSub:'{n} juegos · elige uno', ajustes:'Ajustes', ajustesSub:'Idioma, tema y cuenta', classico:'Volver al estilo clásico',
         loginT:'Entra para jugar', loginTxt:'Este juego guarda tu progreso en tu cuenta. Entra con Google para jugar.', agoraNao:'Ahora no', entrar:'Entrar', sair:'Salir', sairOk:'Toca otra vez para salir',
         album:'Álbum', busca:'Buscar Idol', nov:'Novedades', estrelas:'Ganar estrellas', perfil:'Tu perfil'},
-    id:{idols:'Idol TsuLiPa⭐World', tut1:'Ini ponsel Idol-mu!', tut1b:'Di atas ada kamu dan bintangmu. Di bawah: Kembali, Menu, dan Beranda, di setiap layar.', tut2:'Setiap aplikasi adalah game', tut2b:'Titik merah berarti ada yang baru. Gembok berarti masuk dengan Google.', tut3:'Menu menyimpan sisanya', tut3b:'Untuk hari ini, peringkat, hewan, album, Idol News, dan pengaturan. Mau tampilan lama? Ada di Pengaturan.', tutOk:'Lanjut', tutFim:'Ayo!', tutPular:'Lewati',
+    id:{idols:'Idol TsuLiPa⭐World', tut1:'Ini ponsel Idol-mu!', tut1b:'Di atas ada kamu dan bintangmu. Di bawah: Kembali, Menu, dan Beranda, di setiap layar.', tut2b:'Titik merah berarti ada yang baru. Gembok berarti masuk dengan Google.', tutOk:'Lanjut', tutFim:'Ayo!', tutPular:'Lewati',
         rankVazio:'Main Center Run untuk masuk peringkat', todosAlbum:'Semua', outros:'Lainnya', albumSub:'Kartu Star⭐Gacha! milikmu', albumVazio:'Belum ada kartu di sini. Putar Star⭐Gacha!', albumCompleto:'Lihat target dan tukar kartu', filtro:'Saring menurut Oshi',
         vis:'Pengunjung', ini:'Beranda', menu:'Menu', voltar:'Kembali', jogos:'Game', todos:'Semua game', hoje:'Untuk hari ini', emdia:'Semua beres untuk hari ini!',
         mis:'Misi harian', rank:'Peringkat minggu ini', tv:'Tonton di TV', mapa:'Peta', mapaAgora:'Di peta sekarang: {quem} · {rua}', mapaVazio:'Jalan-jalan di peta kota',
         menuSub:'Semua isi TsuLiPa⭐World', temaSem:'Tema minggu ini: {n}. Berlaku di Happy⭐Cafe! dan Handshake⭐Event!', temaSelo:'minggu ini', jogosSub:'{n} game · pilih satu', ajustes:'Pengaturan', ajustesSub:'Bahasa, tema, dan akun', classico:'Kembali ke tampilan klasik',
         loginT:'Masuk untuk bermain', loginTxt:'Game ini menyimpan progresmu di akunmu. Masuk dengan Google untuk bermain.', agoraNao:'Nanti saja', entrar:'Masuk', sair:'Keluar', sairOk:'Ketuk lagi untuk keluar',
         album:'Album', busca:'Cari Idol', nov:'Yang baru', estrelas:'Dapatkan bintang', perfil:'Profilmu'},
-    th:{idols:'ไอดอลของ TsuLiPa⭐World', tut1:'นี่คือมือถือไอดอลของคุณ!', tut1b:'ด้านบนคือคุณและดาวของคุณ ด้านล่าง: กลับ เมนู และหน้าแรก ในทุกหน้าจอ', tut2:'แต่ละแอปคือเกมหนึ่งเกม', tut2b:'จุดแดงแปลว่ามีของใหม่ แม่กุญแจแปลว่าต้องเข้าสู่ระบบด้วย Google', tut3:'เมนูเก็บทุกอย่างที่เหลือ', tut3b:'สำหรับวันนี้ อันดับ สัตว์เลี้ยง อัลบั้ม Idol News และการตั้งค่า อยากได้หน้าตาแบบเดิม? อยู่ในการตั้งค่า', tutOk:'ถัดไป', tutFim:'ไปกันเลย!', tutPular:'ข้าม',
+    th:{idols:'ไอดอลของ TsuLiPa⭐World', tut1:'นี่คือมือถือไอดอลของคุณ!', tut1b:'ด้านบนคือคุณและดาวของคุณ ด้านล่าง: กลับ เมนู และหน้าแรก ในทุกหน้าจอ', tut2b:'จุดแดงแปลว่ามีของใหม่ แม่กุญแจแปลว่าต้องเข้าสู่ระบบด้วย Google', tutOk:'ถัดไป', tutFim:'ไปกันเลย!', tutPular:'ข้าม',
         rankVazio:'เล่น Center Run เพื่อติดอันดับ', todosAlbum:'ทั้งหมด', outros:'อื่น ๆ', albumSub:'การ์ด Star⭐Gacha! ของคุณ', albumVazio:'ยังไม่มีการ์ดที่นี่ ลองหมุน Star⭐Gacha!', albumCompleto:'ดูเป้าหมายและแลกการ์ด', filtro:'กรองตามโอชิ',
         vis:'ผู้เยี่ยมชม', ini:'หน้าแรก', menu:'เมนู', voltar:'กลับ', jogos:'เกม', todos:'เกมทั้งหมด', hoje:'สำหรับวันนี้', emdia:'วันนี้ครบหมดแล้ว!',
         mis:'ภารกิจประจำวัน', rank:'อันดับประจำสัปดาห์', tv:'ดูทางทีวี', mapa:'แผนที่', mapaAgora:'ตอนนี้บนแผนที่: {quem} · {rua}', mapaVazio:'เดินเล่นในแผนที่เมือง',
         menuSub:'ทุกอย่างใน TsuLiPa⭐World', temaSem:'ธีมประจำสัปดาห์: {n} ใช้ใน Happy⭐Cafe! และ Handshake⭐Event!', temaSelo:'ประจำสัปดาห์', jogosSub:'{n} เกม · เลือกหนึ่งเกม', ajustes:'ตั้งค่า', ajustesSub:'ภาษา ธีม และบัญชี', classico:'กลับไปหน้าตาแบบเดิม',
         loginT:'เข้าสู่ระบบเพื่อเล่น', loginTxt:'เกมนี้บันทึกความคืบหน้าไว้ในบัญชีของคุณ เข้าสู่ระบบด้วย Google เพื่อเล่น', agoraNao:'ไว้ก่อน', entrar:'เข้าสู่ระบบ', sair:'ออกจากระบบ', sairOk:'แตะอีกครั้งเพื่อออก',
         album:'อัลบั้ม', busca:'ค้นหาไอดอล', nov:'มีอะไรใหม่', estrelas:'รับดาว', perfil:'โปรไฟล์ของคุณ'},
-    ja:{idols:'TsuLiPa⭐Worldのアイドル', tut1:'これがあなたのアイドルケータイ！', tut1b:'上にはあなたとスター。下には「もどる・メニュー・ホーム」がどの画面にもあります。', tut2:'アプリひとつがゲームひとつ', tut2b:'赤い点はお知らせ。カギはGoogleでログインが必要です。', tut3:'のこりはメニューに', tut3b:'きょうのおすすめ、ランキング、ペット、アルバム、Idol News、設定。前の表示がいい？設定にあります。', tutOk:'つぎへ', tutFim:'はじめよう！', tutPular:'スキップ',
+    ja:{idols:'TsuLiPa⭐Worldのアイドル', tut1:'これがあなたのアイドルケータイ！', tut1b:'上にはあなたとスター。下には「もどる・メニュー・ホーム」がどの画面にもあります。', tut2b:'赤い点はお知らせ。カギはGoogleでログインが必要です。', tutOk:'つぎへ', tutFim:'はじめよう！', tutPular:'スキップ',
         rankVazio:'Center Runを遊んでランキングに参加しよう', todosAlbum:'全員', outros:'その他', albumSub:'あなたのStar⭐Gacha!カード', albumVazio:'まだカードがありません。Star⭐Gacha!を回そう！', albumCompleto:'目標とカード交換を見る', filtro:'推しで絞り込む',
         vis:'ゲスト', ini:'ホーム', menu:'メニュー', voltar:'もどる', jogos:'ゲーム', todos:'すべてのゲーム', hoje:'きょうのおすすめ', emdia:'きょうはぜんぶ完了！',
         mis:'デイリーミッション', rank:'今週のランキング', tv:'テレビで見る', mapa:'マップ', mapaAgora:'いまマップに：{quem}・{rua}', mapaVazio:'街のマップをおさんぽしよう',
@@ -2047,8 +2047,12 @@
       return;
     }
     if(b.dataset.f){ var f = b.dataset.f;
-      if(f === 'tutOk'){ tutI++; som(); if(tutI > 2) tutFim(); else tutMostrar(); return; }
-      if(f === 'tutPular'){ tutFim(); return; }
+      if(f === 'tutOk' || f === 'tutPular'){ tutFim(); return; }
+      if(f === 'tutOshi'){ if(b.dataset.o && typeof applyOshi === 'function') try{ applyOshi(b.dataset.o); }catch(e){} pmIr(1); return; }
+      if(f === 'tutCorrer'){ tutI = 2; pmGuardar(2); pmEspera = true; fecharFolha(); abrirCard('run'); return; }
+      if(f === 'tutDepois'){ pmIr(tutI === 1 ? 2 : 3); return; }
+      if(f === 'tutPresente'){ pmIr(3); if(window.TW_ESTREIA && typeof TW_ESTREIA.kit === 'function') setTimeout(TW_ESTREIA.kit, 250); return; }
+      if(f === 'tutConta'){ tutFim(); if(typeof contaEntrar === 'function') contaEntrar(); return; }
       if(f === 'manutTentar'){ fecharFolha(); falhas = 0; manutVista = false; if(typeof hubIdolsCarregar === 'function') try{ hubIdolsEm = 0; hubIdolsCarregar(); }catch(e){} if(window.TW_PRESENCA) window.TW_PRESENCA.atualizar(); return; }
       if(f === 'manutRun'){ fecharFolha(); abrirCard('run'); return; }
       if(f === 'misDia'){ fecharFolha(); acao('missoes'); return; }
@@ -2206,18 +2210,88 @@
   /* ---------- boas-vindas do celular (3 telas, uma vez por aparelho; o tutorial clássico fica para o visual antigo) ---------- */
   var TUT_CHAVE = 'tw_cel_tut_v1', tutI = -1;
   function tutVisto(){ try{ return localStorage.getItem(TUT_CHAVE) === '1'; }catch(e){ return true; } }
-  function tutFim(){ tutI = -1; try{ localStorage.setItem(TUT_CHAVE, '1'); }catch(e){} fecharFolha(); if(twLinkRota(location.hash.slice(1))||twLinkRetomar())twAbrirPeloEndereco(); }
+  function tutFim(){ tutI = -1; pmEspera = false; try{ localStorage.setItem(TUT_CHAVE, '1'); }catch(e){} fecharFolha(); if(twLinkRota(location.hash.slice(1))||twLinkRetomar())twAbrirPeloEndereco(); }
+  /* 30/11/2026: os primeiros 60 segundos deixaram de ser 3 telas de explicação e viraram um caminho guiado:
+     1) escolher a oshi (applyOshi, o mesmo botão do menu clássico; "Ainda não sei" pula);
+     2) fazer a primeira corrida (abre o Center⭐Run! de verdade; o passo seguinte espera a corrida acabar e a
+        pessoa voltar ao Início);
+     3) presente de estreia: com conta, abre o kit que já existe (★100 + uma peça, conferido no servidor);
+        sem conta, convida a criar uma (o kit aparece sozinho depois do login);
+     4) onde fica o resto (Voltar/Menu/Início e a bolinha de novidade).
+     Não dá prêmio novo nem mexe em economia. O progresso fica em tw_primeiro_minuto_v1 (só o passo atual). */
+  var PM_CHAVE = 'tw_primeiro_minuto_v1', pmEspera = false;
+  var PM = {
+    pt:{oT:'Quem é a sua oshi?', oB:'O site ganha as cores dela. Dá para trocar quando quiser.', naoSei:'Ainda não sei',
+      cT:'Sua primeira corrida', cB:'Toque na tela para pular. Uma corrida curta já vale.', correr:'Correr agora', depois:'Depois',
+      pT:'Presente de estreia', pL:'Seu presente está esperando: ★100 e uma peça à sua escolha para o seu Idol.', pC:'Crie sua conta (é grátis) e ganhe ★100 e uma peça à sua escolha para o seu Idol.',
+      abrir:'Abrir presente', criar:'Criar conta', agoraNao:'Agora não', bem:'Boa corrida! {p} pontos.'},
+    en:{oT:'Who is your oshi?', oB:'The site takes on her colors. You can change it anytime.', naoSei:'Not sure yet',
+      cT:'Your first run', cB:'Tap the screen to jump. A short run is enough.', correr:'Run now', depois:'Later',
+      pT:'Debut gift', pL:'Your gift is waiting: ★100 and an item of your choice for your Idol.', pC:'Create your account (it\'s free) and get ★100 and an item of your choice for your Idol.',
+      abrir:'Open gift', criar:'Create account', agoraNao:'Not now', bem:'Nice run! {p} points.'},
+    es:{oT:'¿Quién es tu oshi?', oB:'El sitio toma sus colores. Puedes cambiarla cuando quieras.', naoSei:'Todavía no sé',
+      cT:'Tu primera carrera', cB:'Toca la pantalla para saltar. Una carrera corta ya cuenta.', correr:'Correr ahora', depois:'Después',
+      pT:'Regalo de estreno', pL:'Tu regalo te espera: ★100 y una prenda a tu elección para tu Idol.', pC:'Crea tu cuenta (es gratis) y gana ★100 y una prenda a tu elección para tu Idol.',
+      abrir:'Abrir regalo', criar:'Crear cuenta', agoraNao:'Ahora no', bem:'¡Buena carrera! {p} puntos.'},
+    id:{oT:'Siapa oshi-mu?', oB:'Situs ini memakai warnanya. Bisa diganti kapan saja.', naoSei:'Belum tahu',
+      cT:'Lari pertamamu', cB:'Ketuk layar untuk melompat. Lari singkat sudah cukup.', correr:'Lari sekarang', depois:'Nanti',
+      pT:'Hadiah debut', pL:'Hadiahmu menunggu: ★100 dan satu item pilihanmu untuk Idol-mu.', pC:'Buat akun (gratis) dan dapatkan ★100 serta satu item pilihanmu untuk Idol-mu.',
+      abrir:'Buka hadiah', criar:'Buat akun', agoraNao:'Nanti saja', bem:'Lari yang bagus! {p} poin.'},
+    th:{oT:'โอชิของคุณคือใคร?', oB:'เว็บจะเปลี่ยนเป็นสีของเธอ เปลี่ยนได้ทุกเมื่อ', naoSei:'ยังไม่แน่ใจ',
+      cT:'วิ่งครั้งแรกของคุณ', cB:'แตะหน้าจอเพื่อกระโดด วิ่งสั้น ๆ ก็พอแล้ว', correr:'วิ่งเลย', depois:'ทีหลัง',
+      pT:'ของขวัญเดบิวต์', pL:'ของขวัญรอคุณอยู่: ★100 และไอเทมที่คุณเลือกให้ไอดอลของคุณ', pC:'สร้างบัญชี (ฟรี) แล้วรับ ★100 และไอเทมที่คุณเลือกให้ไอดอลของคุณ',
+      abrir:'เปิดของขวัญ', criar:'สร้างบัญชี', agoraNao:'ไว้ก่อน', bem:'วิ่งได้ดีมาก! {p} คะแนน'},
+    ja:{oT:'あなたの推しは？', oB:'サイトが推しの色になります。いつでも変えられます。', naoSei:'まだ決めてない',
+      cT:'はじめてのラン', cB:'画面をタップしてジャンプ。短いランでもOK。', correr:'今すぐ走る', depois:'あとで',
+      pT:'デビューのプレゼント', pL:'プレゼントが待っています：★100とアイドルに好きなアイテムをひとつ。', pC:'アカウントを作ると（無料）★100とアイドルに好きなアイテムをひとつもらえます。',
+      abrir:'プレゼントを開ける', criar:'アカウントを作る', agoraNao:'今はしない', bem:'ナイスラン！{p}ポイント'}
+  };
+  function pmT(k, v){ var L = (typeof LANG === 'string' && PM[LANG]) ? LANG : 'pt', s = (PM[L][k] || PM.pt[k] || ''); return v ? s.replace('{p}', v) : s; }
+  function pmGuardar(i){ try{ localStorage.setItem(PM_CHAVE, String(i)); }catch(e){} }
+  function pmLer(){ try{ var n = parseInt(localStorage.getItem(PM_CHAVE), 10); return n >= 0 && n <= 3 ? n : 0; }catch(e){ return 0; } }
+  var pmPontos = 0;
   function tutMostrar(){
-    var P2 = [['tut1', 'tut1b', 'casa'], ['tut2', 'tut2b', 'todos'], ['tut3', 'tut3b', 'menu']], p = P2[tutI]; if(!p){ tutFim(); return; }
-    folha.innerHTML = '<div class="twc-folha-caixa twc-tut" role="dialog" aria-modal="true" aria-labelledby="twcTutT"><span class="twc-folha-ico twc-g-roxo">' + ico(p[2], 28) + '</span>' +
-      '<h2 id="twcTutT">' + esc(t(p[0])) + '</h2><p>' + esc(t(p[1])) + '</p>' +
-      '<span class="twc-tut-pontos" aria-hidden="true">' + P2.map(function(_, i){ return '<i' + (i === tutI ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' +
-      '<button type="button" class="twc-btn" data-f="tutOk">' + esc(tutI < P2.length - 1 ? t('tutOk') : t('tutFim')) + '</button>' +
-      (tutI < P2.length - 1 ? '<button type="button" class="twc-btn twc-btn-claro" data-f="tutPular">' + esc(t('tutPular')) + '</button>' : '') +
-      brilhos([[12, 8, 12], [86, 14, 10, 'l']]) + '</div>';
-    folha.hidden = false;
-    var b = folha.querySelector('[data-f="tutOk"]'); if(b) try{ b.focus(); }catch(e){}
+    var pontos = '<span class="twc-tut-pontos" aria-hidden="true">' + [0, 1, 2, 3].map(function(i){ return '<i' + (i === tutI ? ' class="on"' : '') + '></i>'; }).join('') + '</span>';
+    var caixa = function(icone, tit, txt, botoes){
+      return '<div class="twc-folha-caixa twc-tut" role="dialog" aria-modal="true" aria-labelledby="twcTutT"><span class="twc-folha-ico twc-g-roxo">' + icone + '</span>' +
+        '<h2 id="twcTutT">' + esc(tit) + '</h2><p>' + esc(txt) + '</p>' + pontos + botoes +
+        (tutI < 3 ? '<button type="button" class="twc-tut-pular" data-f="tutPular">' + esc(t('tutPular')) + '</button>' : '') +   // sai do caminho inteiro
+        brilhos([[12, 8, 12], [86, 14, 10, 'l']]) + '</div>';
+    };
+    var bt = function(f, txt, claro, extra){ return '<button type="button" class="twc-btn' + (claro ? ' twc-btn-claro' : '') + '" data-f="' + f + '"' + (extra || '') + '>' + esc(txt) + '</button>'; };
+    var html = '';
+    if(tutI === 0){
+      var atual = (typeof OSHI === 'string') ? OSHI : '';
+      html = caixa('<span aria-hidden="true" style="font-size:26px">💖</span>', pmT('oT'), pmT('oB'),
+        '<span class="twc-tut-oshis">' + [['tsu', '🎤 Tsu'], ['lirika', '🐨 Lirika'], ['pati', '👑 Pati']].map(function(o){
+          return '<button type="button" class="twc-btn twc-tut-oshi" data-f="tutOshi" data-o="' + o[0] + '" data-oshi-cor="' + o[0] + '" aria-pressed="' + (atual === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</span>' +
+        bt('tutOshi', pmT('naoSei'), true, ' data-o=""'));
+    } else if(tutI === 1){
+      html = caixa(ico('todos', 28), pmT('cT'), pmT('cB'), bt('tutCorrer', pmT('correr')) + bt('tutDepois', pmT('depois'), true));
+    } else if(tutI === 2){
+      var txt = (pmPontos > 0 ? pmT('bem', pmPontos) + ' ' : '') + (logado() ? pmT('pL') : pmT('pC'));
+      html = caixa('<span aria-hidden="true" style="font-size:26px">🎁</span>', pmT('pT'), txt,
+        logado() ? bt('tutPresente', pmT('abrir')) + bt('tutDepois', pmT('depois'), true)
+                 : bt('tutConta', pmT('criar')) + bt('tutDepois', pmT('agoraNao'), true));
+    } else if(tutI === 3){
+      html = caixa(ico('menu', 28), t('tut1'), t('tut1b') + ' ' + t('tut2b'), bt('tutOk', t('tutFim')));
+    } else { tutFim(); return; }
+    folha.innerHTML = html; folha.hidden = false;
+    var b = folha.querySelector('[data-f]'); if(b) try{ b.focus(); }catch(e){}
   }
+  function pmIr(i){ tutI = i; pmGuardar(i); som(); tutMostrar(); }
+  // depois da 1ª corrida: espera a pessoa voltar ao Início (o resultado da corrida tem os próprios botões)
+  document.addEventListener('tw-corrida-fim', function(e){
+    if(!pmEspera) return;
+    pmPontos = e && e.detail && +e.detail.pontos || 0;
+    var tenta = function(){
+      if(!pmEspera) return;
+      var inicio = typeof hubOv !== 'undefined' && hubOv && !hubOv.hidden && !document.querySelector('.ov:not([hidden]) [aria-modal="true"]');
+      if(!inicio || !cel){ setTimeout(tenta, 700); return; }
+      pmEspera = false; pmIr(2);
+    };
+    setTimeout(tenta, 900);
+  });
   // 20/11/2026: o "já vi" acompanha a conta. Quem entra com uma conta que já jogou (estrelas ou recorde no servidor)
   // não vê o tutorial de novo em outro aparelho; com sessão salva, espera a conta chegar (até 4 s) antes de decidir.
   function tutContaVeterana(j){ return !!j && ((+j.best || 0) > 0 || (+j.stars || 0) > 0); }
@@ -2232,9 +2306,9 @@
       if(!tutEsperaAte) tutEsperaAte = Date.now() + 4000;
       if(Date.now() < tutEsperaAte){ setTimeout(tutTalvez, 300); return; }
     }
-    tutI = 0; tutMostrar();
+    tutI = pmLer(); tutMostrar();
   }
-  function tutContaChegou(j){ if(!tutContaVeterana(j)) return; tutMarcarVisto(); if(tutI >= 0){ tutI = -1; fecharFolha(); } }
+  function tutContaChegou(j){ if(!tutContaVeterana(j)) return; tutMarcarVisto(); pmEspera = false; if(tutI >= 0){ tutI = -1; fecharFolha(); } }
 
   /* ---------- montar ---------- */
   // Ligar e desligar na hora, sem recarregar a página (o hub clássico nunca deixou de estar montado por baixo).

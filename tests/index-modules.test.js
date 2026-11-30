@@ -47,7 +47,7 @@ for (const m of MODULOS) {
   const i = html.indexOf('<script src="./' + m.js + '?v=');
   assert(i > anterior && iMain > i, m.js + " carrega na ordem certa, antes do script principal");
   anterior = i;
-  if (m.css) assert(new RegExp('<link rel="stylesheet" href="\\./' + m.css.replace(".", "\\.") + '\\?v=\\d+">').test(html), "index.html liga o " + m.css);
+  if (m.css) assert(new RegExp('<link rel="stylesheet" href="\\./' + m.css.replace(".", "\\.") + '\\?v=\\d+"( media="print" data-tarde)?>').test(html), "index.html liga o " + m.css);
   m.cssTem.forEach((re) => { assert(re.test(css), m.css + " tem " + re); assert(!re.test(html), "estilo " + re + " duplicado no index.html"); });
   // 3. Nenhuma função declarada em dois lugares.
   const dup = declarados.filter((n) => noIndex.has(n) || vistos.has(n));

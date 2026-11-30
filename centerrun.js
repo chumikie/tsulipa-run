@@ -966,11 +966,12 @@ function prevLoop(t) {
     g.fillStyle = rg;
     g.fillRect(0, 0, 140, 120);
 
-    // Chãozinho iluminado
-    g.fillStyle = 'rgba(255,255,255,0.15)'; 
-    g.fillRect(0, 95, 140, 25);
-    g.fillStyle = 'rgba(255,255,255,0.4)'; 
-    g.fillRect(0, 95, 140, 2);
+    // Chãozinho iluminado (30/11/2026): um círculo de luz sob os pés, no lugar da faixa retangular que no tema
+    // escuro aparecia como uma caixa cinza cortada nas bordas da prévia.
+    var chao = g.createRadialGradient(70, 111, 2, 70, 111, 50);
+    chao.addColorStop(0, 'rgba(255,255,255,.55)'); chao.addColorStop(.6, 'rgba(255,214,240,.22)'); chao.addColorStop(1, 'rgba(255,214,240,0)');
+    g.save(); g.translate(70, 111); g.scale(1, .2); g.translate(-70, -111);
+    g.fillStyle = chao; g.beginPath(); g.arc(70, 111, 50, 0, Math.PI * 2); g.fill(); g.restore();
 
     // Estrelas piscando
     g.fillStyle = '#ffe14d';

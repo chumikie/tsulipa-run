@@ -1421,3 +1421,11 @@ body.tw-cel .tw-audio-controles input[type="range"]{min-height:36px}
 :root[data-theme="dark"] .twd-barra{background:#3a2b63}
 :root[data-theme="dark"] .twd-coracao{background:#2a1d4d;border-color:#5b47a0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twd-barra{background:#3a2b63}:root:not([data-theme="light"]) .twd-coracao{background:#2a1d4d;border-color:#5b47a0}}
+/* 30/11/2026: no computador o calendário esticava cada dia num quadrado de ~127 px e a página ficava enorme.
+   A partir de 700 px o dia vira um retângulo de altura fixa; no celular continua quadrado. */
+@media (min-width:700px){.twc .twc-cald{aspect-ratio:auto;height:64px}}
+/* 30/11/2026: botão de ação do dia no Calendário com texto longo quebrava em 2 linhas dentro de uma pílula
+   (cantos de 999 px deixavam o texto colado na curva). Ocupa a largura toda, centralizado, com cantos de cartão. */
+.twc-cal-acoes .twc-btn{flex:1 1 100%;justify-content:center;text-align:center;border-radius:18px;padding:10px 16px;line-height:1.3}
+/* 30/11/2026: "Novembro de 2026" quebrava entre as setas a 320 px. */
+@media (max-width:360px){.twc-calcab h2{font-size:clamp(14px,4.6vw,18px);white-space:nowrap}}

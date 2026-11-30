@@ -91,3 +91,6 @@
  .tw-window .tw-window-sound{left:9px}
 }
 @media(prefers-reduced-motion:reduce){.tw-window :is(button,a){transition:none}}
+/* 30/11/2026: o subtítulo em japonês (rosa #ff6fb5 sobre branco, contraste 2,6) fica um tom mais fundo no tema claro. */
+:root:not([data-theme="dark"]) .tw-window .tw-modal-jp,:root:not([data-theme="dark"]) :is(#petov,#soraOv,#ktPopup) .tw-window-jp{color:#d6458f;-webkit-text-fill-color:#d6458f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tw-window .tw-modal-jp,:root:not([data-theme="light"]) :is(#petov,#soraOv,#ktPopup) .tw-window-jp{color:var(--pink,#ff6fb5);-webkit-text-fill-color:var(--pink,#ff6fb5)}}

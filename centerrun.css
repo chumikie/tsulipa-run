@@ -329,6 +329,9 @@ body:has(#over:not([hidden])) #mute{opacity:0;pointer-events:none}
 
 /* Clean UI 28/11/2026: o link de privacidade tinha 16 px de altura. */
 .conta-dica a{display:inline-block;padding:10px 6px;margin:-6px 0}
+.conta-dica a{color:#7b3ff0;font-weight:800;text-underline-offset:2px}
+:root[data-theme="dark"] .conta-dica a{color:#d6c2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .conta-dica a{color:#d6c2ff}}
 
 /* 29/11/2026: o "apertar" dos botões redondos do menu clássico saiu do onmousedown/onmouseup do HTML (bloqueado pela política de scripts) para cá. */
 #dlAvatar:active,#petBtn:active{transform:scale(.9)}

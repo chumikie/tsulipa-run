@@ -575,7 +575,6 @@ html body .trform .btn{align-self:center;min-height:48px}
 #twMapa,#hubCards,#hubMenu>section{scroll-margin-top:84px}
 /* Tema escuro: botões secundários dentro de cartões claros (Jardim, Troca) continuam claros e legíveis */
 @media (prefers-color-scheme:dark){
-  html:not([data-theme="light"]) .bloomcard .btn.alt,html:not([data-theme="light"]) .bloomlote .btn.alt,
   html:not([data-theme="light"]) .tritem .btn.alt{background:#eef3ff;color:#3c2a8f;border-color:#fff;box-shadow:0 5px 0 #c3b3ef,0 8px 15px rgba(0,0,0,.18)}
 }
 /* Títulos das janelas e logo da abertura cabem a 320 px (antes "Handshake⭐Event!" cortava e "World" quebrava o "d") */
@@ -856,6 +855,10 @@ html body .studiop .stgrupo>b{text-align:start;font-size:12px;font-weight:800;ma
    Colunas um pouco mais largas (3 por linha a 390 px, 2 a 320 px; 7,3em = 117 px) e quebra só entre palavras. */
 .studiop .stcategorias{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.3em),1fr))}
 .studiop .stcategorias .stabab{font-size:13px;padding-inline:4px;overflow-wrap:normal;word-break:normal;hyphens:auto}
+/* 30/11/2026: com 5 abas a grade deixava um buraco na 2ª linha ("Objeto" sozinho ao lado de uma célula vazia).
+   Em linha flexível cada linha se estica até a borda: 3 + 2 a 390 px, 5 numa linha só no computador. */
+.studiop .stcategorias{display:flex;flex-wrap:wrap}
+.studiop .stcategorias .stabab{flex:1 1 7.3em;min-width:0}
 /* 30/11/2026: cruzar flores, herbário e enfeite do Café (Bloom⭐Garden!) */
 .bloomcruza,.bloomenfeite{margin-top:12px}
 .bloomherb .bloomherb-falta{border-style:dashed;opacity:.75}
@@ -865,3 +868,23 @@ html body .studiop .stgrupo>b{text-align:start;font-size:12px;font-weight:800;ma
 .bloomenfeite .btn .bloomic,.bloomcruza .btn .bloomic{width:28px;height:28px;vertical-align:middle}
 :root[data-theme="dark"] .bloomcruzamsg{color:#d6c2ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bloomcruzamsg{color:#d6c2ff}}
+
+/* 30/11/2026 · acabamento do tema escuro
+   - Jardim: os canteiros já são escuros; o botão "Plantar/Regar" claro virava uma pílula branca solta. Agora segue o cartão.
+   - Texto de apoio do Jardim (#6f5aa8) e a busca do Moon⭐Duo! (campo branco) ganham as cores do tema escuro. */
+:root[data-theme="dark"] .bloomcard .btn.alt,:root[data-theme="dark"] .bloomlote .btn.alt{background:#3a2b63;color:#f1e9ff;border-color:#5b47a0;box-shadow:0 4px 0 #1b1236}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bloomcard .btn.alt,:root:not([data-theme="light"]) .bloomlote .btn.alt{background:#3a2b63;color:#f1e9ff;border-color:#5b47a0;box-shadow:0 4px 0 #1b1236}}
+:root[data-theme="dark"] .bloomp .bloomsub,:root[data-theme="dark"] .bloomp .bloomdica{color:#c9b8f5}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .bloomp .bloomsub,html:not([data-theme="light"]) body .bloomp .bloomdica{color:#c9b8f5}}
+:root[data-theme="dark"] body #duoBusca.duobusca{background:#2a1d4d;color:#f1e9ff;border-color:#5b47a0}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body #duoBusca.duobusca{background:#2a1d4d;color:#f1e9ff;border-color:#5b47a0}}
+html:not([data-theme="light"]) body #duoBusca.duobusca::placeholder{color:#b9a7dc}
+/* 30/11/2026: nenhum link fica no azul padrão do navegador (ex.: "Privacidade e segurança" no Perfil e na corrida,
+   a 🌷 do título). :where() deixa a regra com peso zero: qualquer estilo próprio do link continua valendo. */
+:where(a:not([class])){color:#7b3ff0;text-underline-offset:2px}
+:root[data-theme="dark"] :where(a:not([class])){color:#d6c2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :where(a:not([class])){color:#d6c2ff}}
+#tulipa-link{color:inherit}
+/* 30/11/2026: abas da Zipper⭐Shop! (17 px) quebravam "Minhas peças" em 2 linhas no celular; fonte do resto das abas. */
+#shopAbas [data-shop-aba]{font-size:14.5px;padding:6px 14px;white-space:nowrap;overflow-wrap:normal}
+@media(max-width:359px){#shopAbas [data-shop-aba]{font-size:13px;padding-inline:8px;white-space:normal}}

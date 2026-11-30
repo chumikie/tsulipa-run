@@ -46,3 +46,14 @@ body.tw-cel .shopp .shopprov{top:calc(76px + env(safe-area-inset-top))}
 .shop-saudacao summary{min-height:36px;line-height:1.35;overflow-wrap:anywhere;display:list-item;padding:7px 6px;box-sizing:border-box}
 .shop-saudacao summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:10px}
 #shopCv{box-sizing:border-box;border:1px solid var(--tw-modal-edge,#d9c7f1)}
+/* 30/11/2026: "Ver a loja" e o saldo pareciam texto solto entre o título e as abas.
+   O resumo vira um chip com a seta própria e o saldo uma pílula dourada, como no topo do site. */
+.shop-saudacao summary{display:inline-flex;align-items:center;gap:6px;list-style:none;padding:7px 16px;border-radius:999px;background:var(--chip);color:var(--b1);font-weight:800;min-height:40px}
+.shop-saudacao summary::-webkit-details-marker{display:none}
+.shop-saudacao summary::before{content:"";width:0;height:0;border-left:6px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;transition:transform .15s}
+.shop-saudacao[open] summary::before{transform:rotate(90deg)}
+.shop-saudacao[open] summary{margin-bottom:8px}
+.shopp p.shopsaldo,p.shopsaldo{display:block;width:max-content;margin:2px auto 10px;padding:4px 14px;border-radius:999px;background:linear-gradient(180deg,#fff7d6,#ffe9a3);border:2px solid #ffd66b;color:#7a5200}
+:root[data-theme="dark"] .shopsaldo{background:#3a2b14;border-color:#8a6a1f;color:#ffe08a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shopsaldo{background:#3a2b14;border-color:#8a6a1f;color:#ffe08a}}
+@media (prefers-reduced-motion:reduce){.shop-saudacao summary::before{transition:none}}

@@ -44,7 +44,9 @@ html[data-theme="dark"] .gpochip,html[data-theme="dark"] .gpoconf,html[data-them
 .gpochip{min-height:44px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:420px){.gpochip i{display:none}.gpochip{overflow:visible;text-overflow:clip}}
 
-.album-fotos{border:1px solid currentColor;border-radius:14px;padding:.8rem 1rem;margin:.7rem 0}
+.album-fotos{border:2px solid var(--twc-borda,#eadcff);border-radius:18px;padding:.8rem 1rem;margin:.7rem 0;background:var(--card,#fff)}
+:root[data-theme="dark"] .album-fotos{border-color:#3d2a6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .album-fotos{border-color:#3d2a6b}}
 .album-fotos summary{cursor:pointer;font-weight:800;min-height:2rem}
 .album-fotos p{margin:.35em 0 .75em}
 .album-fotos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:.9rem}
@@ -54,7 +56,7 @@ html[data-theme="dark"] .gpochip,html[data-theme="dark"] .gpoconf,html[data-them
 .album-fotos-grade figcaption{font-size:.85rem;font-weight:750}
 .album-fotos-grade a,.album-fotos-grade button{color:inherit;justify-self:start}
 
-.album-fotos-pagina fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:0 0 12px;padding:10px;border:1px solid currentColor;border-radius:12px}
+.album-fotos-pagina fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:0 0 12px;padding:10px;border:2px solid var(--twc-borda,#eadcff);border-radius:14px}
 .album-fotos-pagina label{display:grid;gap:3px;font-size:.85rem}
 .album-fotos-pagina input{font:inherit;min-width:0;width:100%;box-sizing:border-box}
 .album-fotos-pagina p{grid-column:1 / -1;margin:0}

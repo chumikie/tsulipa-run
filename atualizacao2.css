@@ -13,6 +13,9 @@
 
 /* títulos de seção com degradê do TsuLiPa e um coraçãozinho */
 #shopCorpo h3,#trocaCorpo h3,.jornalp .jnbloco h4,.jornalp .jnpodio h4,.jornalp .jntopt{color:#7b3ff0!important;text-shadow:0 1px 0 #fff,0 0 10px rgba(255,156,205,.35)}
+/* 30/11/2026: no tema escuro o roxo #7b3ff0 com contorno branco virava borrão; lilás claro e brilho suave. */
+:root[data-theme="dark"] #shopCorpo h3,:root[data-theme="dark"] #trocaCorpo h3,:root[data-theme="dark"] .jornalp .jnbloco h4,:root[data-theme="dark"] .jornalp .jnpodio h4,:root[data-theme="dark"] .jornalp .jntopt{color:#d6c2ff!important;text-shadow:0 0 10px rgba(155,48,217,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #shopCorpo h3,:root:not([data-theme="light"]) #trocaCorpo h3,:root:not([data-theme="light"]) .jornalp .jnbloco h4,:root:not([data-theme="light"]) .jornalp .jnpodio h4,:root:not([data-theme="light"]) .jornalp .jntopt{color:#d6c2ff!important;text-shadow:0 0 10px rgba(155,48,217,.45)}}
 #shopCorpo h3::after,#trocaCorpo h3::after,.jornalp .jnbloco h4::after{content:" ♡";color:#ff9ccd;font-size:.8em}
 
 /* blocos com borda pastel em degradê e sombra fofa */

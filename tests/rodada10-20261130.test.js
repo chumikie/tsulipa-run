@@ -50,7 +50,7 @@ console.log('concurso ok');
 // propostas: tudo que está na pasta aparece no LEIA-ME; as novas dizem que não foram aplicadas
 const leia=ler('supabase/sql/proposta/LEIA-ME.md');
 fs.readdirSync(path.join(raiz,'supabase/sql/proposta')).filter(f=>f.endsWith('.sql')).forEach(f=>assert.ok(leia.includes(f.replace(/\.sql$/,'')),'LEIA-ME não cita '+f));
-['20261130_insignias_somar.sql','20261130_studio_concurso.sql'].forEach(f=>{const s=ler('supabase/sql/proposta/'+f);assert.match(s.split('\n')[0],/PROPOSTA, não aplicada/);});
+['20261130_insignias_somar.sql','20261130_studio_concurso.sql'].forEach(f=>{const s=ler('supabase/sql/proposta/'+f);assert.match(s.split('\n')[0],/APLICADA em produção em 30\/11\/2026/);});
 const soma=ler('supabase/sql/proposta/20261130_insignias_somar.sql');
 assert.match(soma,/pg_get_functiondef\('public\.insignias\(uuid\)'::regprocedure\)/,'soma lê a função que está no banco');
 assert.match(soma,/raise exception 'insignias\(\): âncora encontrada % vezes/,'para se não reconhecer a função');

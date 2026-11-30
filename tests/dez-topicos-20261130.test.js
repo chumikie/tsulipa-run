@@ -32,7 +32,7 @@ L6.forEach(l=>assert.ok(looks.includes(l+':'),'looks sem '+l));
 console.log('looks ok');
 
 const sql=ler('supabase/sql/proposta/20261130_semana_herbario_insignias.sql');
-assert.ok(/n[ãa]o aplicada/i.test(sql),'proposta marcada como não aplicada');
+assert.ok(/APLICADA em produção em 30\/11\/2026/.test(sql.split('\n')[0]),'proposta marcada como aplicada (30/11)');
 assert.ok(/revoke[\s\S]*from\s+(public|anon)/i.test(sql)&&/grant execute[\s\S]*to authenticated/i.test(sql),'grants');
 console.log('proposta SQL ok');
 

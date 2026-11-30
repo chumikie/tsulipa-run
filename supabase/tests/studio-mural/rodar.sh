@@ -65,7 +65,10 @@ SQL
   ok "$($P -c "select count(*) from private.studio_mural where retrato is not null")" 0 "sem backfill nos posts antigos"
   ok "$(r $B "select public.studio_capa()->>'nick'")" Ana "capa antiga preservada"
   FOTO='{"fundo":"rosa","pose":"v","luz":"suave","quadro":"meio","objeto":"nenhum","retrato":{"v":1,"tempo":123.45,"avatar":{"c":{"hair":"#ff7eb6","skin":"#f1c9a5","out":"rock","email":"nao-gravar"},"a":"","expr":4,"token":"nao-gravar"}}}'
-  ok "$(r $B "select public.studio_publicar('$FOTO')->>'erro'")" visual_nao_comprado "figurino pago sem posse rejeitado"
+  # figurino pago sem posse: a foto entra, o retrato fica de fora (30/11/2026)
+  IDC=$(r $C "select public.studio_publicar('$FOTO')->>'id'"); [ -n "$IDC" ] && echo "  ok: foto publicada mesmo com peça sem posse" || exit 1
+  ok "$($P -c "select retrato is null from private.studio_mural where id=$IDC")" t "retrato com peça sem posse não é guardado"
+  $P -c "delete from private.studio_mural where id=$IDC" >/dev/null
   $P -c "update public.players set visuais=array['roupa_rock','expr_4'] where id='$B'" >/dev/null
   IDF=$(r $B "select public.studio_publicar('$FOTO')->>'id'")
   [ -n "$IDF" ] || exit 1

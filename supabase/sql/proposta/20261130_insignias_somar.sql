@@ -1,4 +1,4 @@
--- TsuLiPa⭐World · Liga as insígnias novas da PR #135 em public.insignias(uuid). PROPOSTA, não aplicada.
+-- TsuLiPa⭐World · Liga as insígnias novas da PR #135 em public.insignias(uuid). APLICADA em produção em 30/11/2026 (migração insignias_somar_20261130).
 --
 -- Por quê: 20261129_insignias_jogos.sql e 20261130_semana_herbario_insignias.sql criam funções que calculam insígnias
 -- novas, mas nenhuma delas aparece no perfil enquanto public.insignias(uuid) não somar o resultado. Editar essa função

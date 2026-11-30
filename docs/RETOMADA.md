@@ -110,8 +110,9 @@ A revisão de jogabilidade traz treino de cabo e caixa de som no Center⭐Run!, 
 - Prêmio dos lightsticks do Battle (`supabase/sql/proposta/20261115_battle_lightsticks_premio.sql`).
 - Roupa como prêmio do nível 3 do bairro.
 
-**Banco: o que aplicar quando a dona pedir**
-- Tudo em `supabase/sql/proposta/LEIA-ME.md`: fila recomendada (medição da abertura → passatempos → Plano B → insígnias dos jogos → semana/herbário → soma em `insignias()` → concurso do Studio), dependências, antigas que ainda valem e o que não aplicar. Cada item tem teste no Postgres do CI. Ler a função atual com `pg_get_functiondef` antes de aplicar.
+**Banco**
+- 30/11/2026: a fila da PR #135 foi aplicada em produção a pedido da dona (medição da abertura, passatempos com 5 tipos, Plano B, insígnias dos jogos, missões da semana e herbário, soma em `insignias()`, concurso do Studio e Memórias Eternas). Situação de cada arquivo em `supabase/sql/proposta/LEIA-ME.md`. Ficaram de fora, de propósito: prêmio dos lightsticks e ficha do jogador no admin (nenhuma tela chama).
+- Medição: os números aparecem em `admin_medicoes_abertura()` depois de alguns dias de visitas.
 
 **Código**
 - PR #135, rodadas 6 a 10 (29–30/11), relato no diário: Center⭐Run! (metas, ondas, cartas de poder), Battle (prévia, Plano B, rival no palco), pet (vida, truques), Karaoke (dueto, humor do pet), Bloom (cruzar flores, herbário), loja (desejos, looks completos, recomendação), missões da semana, Caça do bairro, Sintonia do Duo, moldura do tema, abertura mais leve (estilos tardios), primeiro minuto guiado, volta com presente (`tw-volta.js`), concurso do Studio (`tw-studio-concurso.js`).

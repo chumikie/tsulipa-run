@@ -1,4 +1,4 @@
--- TsuLiPa⭐World · Missões da semana e herbário no servidor + 3 insígnias (30/11/2026, PR #135). PROPOSTA, não aplicada.
+-- TsuLiPa⭐World · Missões da semana e herbário no servidor + 3 insígnias (30/11/2026, PR #135). APLICADA em produção em 30/11/2026 (migração semana_herbario_insignias_20261130).
 --
 -- 1) Missões da semana (public.missoes_semana / public.missoes_semana_pegar)
 --    O progresso sai do que cada jogo JÁ grava no banco (corridas, músicas, partidas, dias de Café/Handshake, fotos do
@@ -35,7 +35,7 @@ as $f$ select (public.hoje_br() - ((extract(isodow from public.hoje_br())::int) 
 -- Catálogo: chave, grupo, meta, comida, quantidade
 create or replace function private.missoes_semana_catalogo()
 returns table (chave text, grupo text, meta int, comida text, qtd int)
-language sql immutable
+language sql immutable set search_path to ''
 as $f$ values
   ('corra10','A',10,'dango',2), ('cante4','A',4,'dango',2), ('jogos5','A',5,'dango',2),
   ('battle4','B',4,'redvelvet',1), ('cafe3','B',3,'redvelvet',1), ('hand3','B',3,'redvelvet',1),
@@ -44,7 +44,7 @@ $f$;
 
 -- As 3 da semana para uma conta: uma por grupo, pelo md5 de (semana, conta, grupo)
 create or replace function private.missoes_semana_lista(p_id uuid, p_semana date)
-returns text[] language sql stable
+returns text[] language sql stable set search_path to ''
 as $f$
   select array_agg(escolha order by grupo) from (
     select grupo, (array_agg(chave order by chave))[1 + (('x' || substr(md5(p_semana::text || '|' || p_id::text || '|' || grupo), 1, 7))::bit(28)::int % count(*)::int)] escolha

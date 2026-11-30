@@ -38,7 +38,7 @@ for(const k of ['karaoke_voz','jardim_flores','battle_arena','studio_clique','hs
   assert(perf.includes("['"+k+"',"),'PERF_INS: '+k);assert(new RegExp(k+':\\[\\d+, \\d+, \\d+, ').test(perf),'PERF_TIERS: '+k);
   assert(prop.includes("'"+k+":3'"),'servidor calcula o nível 3 de '+k);
 }
-assert(/PROPOSTA, não aplicada/.test(prop)&&/PROPOSTA, não aplicada/.test(ler('supabase/sql/proposta/20261129_passatempos_cinco.sql')),'propostas marcadas como não aplicadas');
+assert(/APLICADA em produção em 30\/11\/2026/.test(prop.split('\n')[0])&&/APLICADA em produção em 30\/11\/2026/.test(ler('supabase/sql/proposta/20261129_passatempos_cinco.sql').split('\n')[0]),'propostas marcadas como aplicadas (30/11)');
 assert(/if found and v_hoje < 3 then/.test(ler('supabase/sql/proposta/20261129_passatempos_cinco.sql')),'servidor paga só os 3 primeiros do dia');
 
 // Tema da semana na lista de jogos, com selo onde ele vale

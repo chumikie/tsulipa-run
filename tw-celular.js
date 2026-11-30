@@ -2263,7 +2263,7 @@
     if(tutI === 0){
       var atual = (typeof OSHI === 'string') ? OSHI : '';
       html = caixa('<span aria-hidden="true" style="font-size:26px">💖</span>', pmT('oT'), pmT('oB'),
-        '<span class="twc-tut-oshis">' + [['tsu', '🎤 Tsu'], ['lirika', '🐨 Lirika'], ['pati', '👑 Pati']].map(function(o){
+        '<span class="twc-tut-oshis">' + [['tsu', '🎤 Tsu', '🎤 ツー'], ['lirika', '🐨 Lirika', '🐨 リリカ'], ['pati', '👑 Pati', '👑 パティ']].map(function(o){ o = [o[0], L() === 'ja' ? o[2] : o[1]];   // japonês: o nome como o resto do site escreve
           return '<button type="button" class="twc-btn twc-tut-oshi" data-f="tutOshi" data-o="' + o[0] + '" data-oshi-cor="' + o[0] + '" aria-pressed="' + (atual === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</span>' +
         bt('tutOshi', pmT('naoSei'), true, ' data-o=""'));
     } else if(tutI === 1){

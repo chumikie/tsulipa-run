@@ -28,7 +28,9 @@ const FALSO=`window.__instalarFalso=function(){
   };
   window.contaRpc=function(n){return Promise.resolve(Object.prototype.hasOwnProperty.call(R,n)?JSON.parse(JSON.stringify(R[n])):[]);};
 };`;
-let CSP='';try{CSP=require('../tools/csp.cjs').politica();}catch(e){}   // versões antigas (comparação visual com a main) não têm a ferramenta
+// A política de scripts vem da versão que está sendo servida (TW_VISUAL_ROOT). Com a da PR, a main tinha os scripts
+// da própria página bloqueados e nunca abria o celular (30/11/2026). Versões antigas sem a ferramenta rodam sem CSP.
+let CSP='';try{const csp=path.join(root,'tools','csp.cjs');if(fs.existsSync(csp))CSP=require(csp).politica();}catch(e){}
 const fotoFixa=process.env.QA_VISUAL==='1';   // tools/comparar-visual.cjs: fotos sem animação, sem canvas e com sorteio fixo
 const server=http.createServer((req,res)=>{
   const name=decodeURIComponent(new URL(req.url,'http://local').pathname.slice(1))||'index.html';

@@ -34,7 +34,9 @@
       rosa:'ピンク背景',cortina:'窓',nuvens:'くも',neon:'ネオン',normal:'ふつう',v:'Vサイン ✌',coracao:'ハート',tchau:'バイバイ',suave:'やわらか',neon_l:'ネオン',por:'夕焼け',rosto:'顔',meio:'上半身',inteiro:'全身',nenhum:'なし',balao:'風船',microfone:'マイク',lightstick:'ペンライト',flor:'花',
       t_luz:'ライト撮影',t_quadro:'雑誌のポートレート',t_objeto:'小物の表紙'}
   };
-  // Tema da semana: muda todo domingo 0h de Brasília (mesma régua da música da semana). Só um selo local no mural.
+  // Desafio de foto (no banco: "tema da semana" do Studio, 20261115_studio_tema_semana): muda todo domingo 0h de Brasília.
+  // 30/11/2026: deixou de se chamar "Tema da semana" na tela para não brigar com o evento da semana (evento.js: Semana do
+  // Morango…, que troca na segunda e enfeita a moldura das fotos). O evento aparece junto, como contexto.
   var TEMAS = [
     ['neon', function(e){ return e.fundo === 'neon' || e.luz === 'neon'; }],
     ['ceu', function(e){ return e.fundo === 'nuvens'; }],
@@ -45,12 +47,12 @@
     ['fofura', function(e){ return e.pose === 'coracao'; }]
   ];
   var T_TEMA = {
-    pt:{rot:'Tema da semana',dica:'Publique no mural uma foto no tema: ★3 uma vez por semana.',premio:'+★{n} pelo tema da semana!',ok:'Sua cena está no tema!',selo:'No tema',neon:'Noite neon',ceu:'Dia de céu azul',sol:'Pôr do sol',flores:'Semana das flores',palco:'Clima de palco',close:'Close de revista',fofura:'Fofura máxima'},
-    en:{rot:'Theme of the week',dica:'Post an on-theme photo to the board: ★3 once a week.',premio:'+★{n} for the theme of the week!',ok:'Your scene matches the theme!',selo:'On theme',neon:'Neon night',ceu:'Blue sky day',sol:'Sunset',flores:'Flower week',palco:'Stage vibes',close:'Magazine close-up',fofura:'Max cuteness'},
-    es:{rot:'Tema de la semana',dica:'Publica en el mural una foto en el tema: ★3 una vez por semana.',premio:'¡+★{n} por el tema de la semana!',ok:'¡Tu escena está en el tema!',selo:'En el tema',neon:'Noche neón',ceu:'Día de cielo azul',sol:'Atardecer',flores:'Semana de las flores',palco:'Ambiente de escenario',close:'Primer plano de revista',fofura:'Ternura máxima'},
-    id:{rot:'Tema minggu ini',dica:'Unggah foto sesuai tema ke papan: ★3 seminggu sekali.',premio:'+★{n} untuk tema minggu ini!',ok:'Adeganmu sesuai tema!',selo:'Sesuai tema',neon:'Malam neon',ceu:'Hari langit biru',sol:'Senja',flores:'Minggu bunga',palco:'Suasana panggung',close:'Close-up majalah',fofura:'Super imut'},
-    th:{rot:'ธีมประจำสัปดาห์',dica:'โพสต์รูปที่ตรงธีมบนบอร์ด: รับ ★3 สัปดาห์ละครั้ง',premio:'+★{n} จากธีมประจำสัปดาห์!',ok:'ฉากของคุณตรงธีมแล้ว!',selo:'ตรงธีม',neon:'คืนนีออน',ceu:'วันฟ้าใส',sol:'พระอาทิตย์ตก',flores:'สัปดาห์ดอกไม้',palco:'บรรยากาศเวที',close:'โคลสอัปนิตยสาร',fofura:'น่ารักสุดๆ'},
-    ja:{rot:'今週のテーマ',dica:'テーマに合った写真を掲示板に投稿すると、週に1回★3！',premio:'今週のテーマで★{n}！',ok:'シーンがテーマにぴったり！',selo:'テーマ',neon:'ネオンナイト',ceu:'青空の日',sol:'夕やけ',flores:'お花ウィーク',palco:'ステージ気分',close:'雑誌風アップ',fofura:'かわいさMAX'}
+    pt:{rot:'Desafio de foto',dica:'Publique no mural uma foto que cumpra o desafio: ★3 uma vez por semana. Troca no domingo.',premio:'+★{n} pelo desafio de foto!',ok:'Sua cena cumpre o desafio!',selo:'Desafio',neon:'Noite neon',ceu:'Dia de céu azul',sol:'Pôr do sol',flores:'Com flores',palco:'Clima de palco',close:'Close de revista',fofura:'Fofura máxima'},
+    en:{rot:'Photo challenge',dica:'Post a photo that meets the challenge: ★3 once a week. Changes on Sunday.',premio:'+★{n} for the photo challenge!',ok:'Your scene meets the challenge!',selo:'Challenge',neon:'Neon night',ceu:'Blue sky day',sol:'Sunset',flores:'With flowers',palco:'Stage vibes',close:'Magazine close-up',fofura:'Max cuteness'},
+    es:{rot:'Reto de foto',dica:'Publica en el mural una foto que cumpla el reto: ★3 una vez por semana. Cambia el domingo.',premio:'¡+★{n} por el reto de foto!',ok:'¡Tu escena cumple el reto!',selo:'Reto',neon:'Noche neón',ceu:'Día de cielo azul',sol:'Atardecer',flores:'Con flores',palco:'Ambiente de escenario',close:'Primer plano de revista',fofura:'Ternura máxima'},
+    id:{rot:'Tantangan foto',dica:'Unggah foto yang memenuhi tantangan: ★3 seminggu sekali. Berganti hari Minggu.',premio:'+★{n} dari tantangan foto!',ok:'Adeganmu memenuhi tantangan!',selo:'Tantangan',neon:'Malam neon',ceu:'Hari langit biru',sol:'Senja',flores:'Dengan bunga',palco:'Suasana panggung',close:'Close-up majalah',fofura:'Super imut'},
+    th:{rot:'ภารกิจถ่ายรูป',dica:'โพสต์รูปที่ผ่านภารกิจบนบอร์ด: รับ ★3 สัปดาห์ละครั้ง เปลี่ยนทุกวันอาทิตย์',premio:'+★{n} จากภารกิจถ่ายรูป!',ok:'ฉากของคุณผ่านภารกิจแล้ว!',selo:'ภารกิจ',neon:'คืนนีออน',ceu:'วันฟ้าใส',sol:'พระอาทิตย์ตก',flores:'มีดอกไม้',palco:'บรรยากาศเวที',close:'โคลสอัปนิตยสาร',fofura:'น่ารักสุดๆ'},
+    ja:{rot:'フォトチャレンジ',dica:'チャレンジに合った写真を掲示板に投稿すると、週に1回★3！日曜日に変わります。',premio:'フォトチャレンジで★{n}！',ok:'シーンがチャレンジにぴったり！',selo:'チャレンジ',neon:'ネオンナイト',ceu:'青空の日',sol:'夕やけ',flores:'お花といっしょ',palco:'ステージ気分',close:'雑誌風アップ',fofura:'かわいさMAX'}
   };
   function temaSemana(){ var sem = Math.floor((Date.now() - Date.UTC(2026, 10, 1, 3)) / 6048e5); return TEMAS[((sem % TEMAS.length) + TEMAS.length) % TEMAS.length]; }
   function tt(k){ var d = T_TEMA[L()] || T_TEMA.pt; return d[k] || T_TEMA.pt[k] || k; }
@@ -59,7 +61,8 @@
   window.studioNoTemaDe = function(e, k){ for(var i = 0; i < TEMAS.length; i++) if(TEMAS[i][0] === k) return !!(e && TEMAS[i][1](e)); return false; };
   function temaHtml(atual){
     var tm = temaSemana(), ok = atual && noTema(atual);
-    return '<div class="sttema' + (ok ? ' ok' : '') + '"><b>🗓️ ' + esc(tt('rot')) + ': ' + esc(tt(tm[0])) + '</b><span>' + esc(ok ? '✨ ' + tt('ok') : tt('dica')) + '</span></div>';
+    var ev = typeof eventoAtual === 'function' ? eventoAtual() : null, evTxt = ev ? ev.emo + ' ' + (typeof tr === 'function' ? tr(ev.nome) : ev.nome) : '';
+    return '<div class="sttema' + (ok ? ' ok' : '') + '">' + (evTxt ? '<small class="stevento">' + esc(evTxt) + '</small>' : '') + '<b>📸 ' + esc(tt('rot')) + ': ' + esc(tt(tm[0])) + '</b><span>' + esc(ok ? '✨ ' + tt('ok') : tt('dica')) + '</span></div>';
   }
   function L(){ return typeof LANG === 'string' && T[LANG] ? LANG : 'pt'; }
   function t(k){ return T[L()][k] || T.pt[k] || k; }

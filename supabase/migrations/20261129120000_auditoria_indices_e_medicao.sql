@@ -1,4 +1,4 @@
--- TsuLiPa⭐World · Auditoria de 29/11/2026 (PR #135). Ainda não aplicada.
+-- TsuLiPa⭐World · Auditoria de 29/11/2026 (PR #135). APLICADA em produção em 30/11/2026 (migração auditoria_indices_e_medicao_20261129).
 -- 1) Índices nas 4 ligações entre tabelas que o próprio Supabase aponta sem índice (concurso de visual).
 --    Só acelera as buscas e o "apagar conta" (on delete cascade). Não muda nenhum dado nem regra.
 --    Os 11 índices marcados como "nunca usados" ficam: a contagem zera a cada reinício e as tabelas são pequenas.

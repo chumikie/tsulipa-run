@@ -1,4 +1,4 @@
--- PROPOSTA NÃO APLICADA — Memórias⭐Eternas / PR #113.
+-- APLICADA em produção em 30/11/2026 (migração studio_memorias_eternas_20261130, com retrato inválido deixando a foto passar) — Memórias⭐Eternas / PR #113.
 -- Executar somente após aprovação do dono e testes em PostgreSQL isolado.
 -- Não faz backfill: os registros anteriores permanecem NULL, sem inventar visuais.
 -- Mantém assinaturas RPC, RLS, limites, corações, tema e prêmios originais.
@@ -82,37 +82,42 @@ begin
     return pg_catalog.json_build_object('ok',false,'erro','flor'); end if;
   v_e := pg_catalog.jsonb_build_object('fundo',p->>'fundo','pose',p->>'pose','luz',p->>'luz','quadro',p->>'quadro','objeto',p->>'objeto');
   -- Clientes antigos não enviam retrato: a publicação continua compatível.
+  -- 30/11/2026 (aplicação): retrato que não passa na conferência NÃO barra a foto. A foto entra no mural como sempre
+  -- e só o retrato fica de fora (retrato_guardado=false; o studio.js já avisa). Antes, peças ganhas por outros meios
+  -- (presente, rank, admin) podiam impedir a publicação.
   if p ? 'retrato' then
     v_retrato := private.studio_retrato_limpo(p->'retrato');
-    if v_retrato is null then return pg_catalog.json_build_object('ok',false,'erro','retrato'); end if;
-    -- Dados de desenho do cliente não são prova de posse. Consultar a conta autenticada,
-    -- sem alterar seu avatar ou sincronizar inventário; mesma exceção admin de salvar_avatar.
-    select * into v_dono from public.players where id=v_uid;
-    if not coalesce(public.eh_admin(),false) then
-      v_sku := coalesce(v_retrato#>>'{avatar,visual}','');
-      if v_sku <> '' and not (v_sku = any(coalesce(v_dono.visuais,array[]::text[]))) then
-        return pg_catalog.json_build_object('ok',false,'erro','visual_nao_comprado'); end if;
-      foreach v_sku in array array[
-        'roupa_' || coalesce(v_retrato#>>'{avatar,c,out}',''),
-        'det_' || coalesce(v_retrato#>>'{avatar,c,det}',''),
-        'hat_' || coalesce(v_retrato#>>'{avatar,c,hat}',''),
-        'expr_' || coalesce(v_retrato#>>'{avatar,expr}','')
-      ] loop
-        if (select preco from public.visual_preco(v_sku)) is not null
-          and not (v_sku = any(coalesce(v_dono.visuais,array[]::text[]))) then
-          return pg_catalog.json_build_object('ok',false,'erro','visual_nao_comprado'); end if;
-      end loop;
-      -- Acessórios de rank ACC (centerrun.js); não comprovar rank por dados do navegador.
-      v_acc := coalesce(v_retrato#>>'{avatar,a}','');
-      v_req := case v_acc when '' then 0 when 'laco' then 450 when 'mic' then 1000
-        when 'hibisco' then 1800 when 'sakura' then 2800 when 'tiaraS' then 3900
-        when 'tiaraO' then 5000 when 'estrela' then 10000 else null end;
-      if v_req is null or coalesce(v_dono.best,0) < v_req then
-        return pg_catalog.json_build_object('ok',false,'erro','visual_nao_comprado'); end if;
+    if v_retrato is not null then
+      -- Dados de desenho do cliente não são prova de posse. Consultar a conta autenticada,
+      -- sem alterar seu avatar ou sincronizar inventário; mesma exceção admin de salvar_avatar.
+      select * into v_dono from public.players where id=v_uid;
+      if not coalesce(public.eh_admin(),false) then
+        v_sku := coalesce(v_retrato#>>'{avatar,visual}','');
+        if v_sku <> '' and not (v_sku = any(coalesce(v_dono.visuais,array[]::text[]))) then v_retrato := null; end if;
+        if v_retrato is not null then
+          foreach v_sku in array array[
+            'roupa_' || coalesce(v_retrato#>>'{avatar,c,out}',''),
+            'det_' || coalesce(v_retrato#>>'{avatar,c,det}',''),
+            'hat_' || coalesce(v_retrato#>>'{avatar,c,hat}',''),
+            'expr_' || coalesce(v_retrato#>>'{avatar,expr}','')
+          ] loop
+            if (select preco from public.visual_preco(v_sku)) is not null
+              and not (v_sku = any(coalesce(v_dono.visuais,array[]::text[]))) then v_retrato := null; exit; end if;
+          end loop;
+        end if;
+        -- Acessórios de rank ACC (centerrun.js); não comprovar rank por dados do navegador.
+        if v_retrato is not null then
+          v_acc := coalesce(v_retrato#>>'{avatar,a}','');
+          v_req := case v_acc when '' then 0 when 'laco' then 450 when 'mic' then 1000
+            when 'hibisco' then 1800 when 'sakura' then 2800 when 'tiaraS' then 3900
+            when 'tiaraO' then 5000 when 'estrela' then 10000 else null end;
+          if v_req is null or coalesce(v_dono.best,0) < v_req then v_retrato := null; end if;
+        end if;
+      end if;
+      if v_retrato is not null and coalesce(v_retrato#>>'{avatar,pet,k}','') <> '' and
+        not coalesce((v_dono.nuvem_pet->'pets') ? (v_retrato#>>'{avatar,pet,k}'),false) then
+        v_retrato := null; end if;
     end if;
-    if coalesce(v_retrato#>>'{avatar,pet,k}','') <> '' and
-      not coalesce((v_dono.nuvem_pet->'pets') ? (v_retrato#>>'{avatar,pet,k}'),false) then
-      return pg_catalog.json_build_object('ok',false,'erro','pet'); end if;
   end if;
   pa := private.studio_pauta_de(v_dia);
   if v_e->>'fundo' = pa->>'fundo' then v_ac := v_ac + 1; end if;

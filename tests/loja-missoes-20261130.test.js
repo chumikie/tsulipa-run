@@ -91,7 +91,7 @@ assert(shop.includes("if(typeof lojaTem === 'function' && !lojaTem(shopProvaExtr
 
 // ── Idol⭐Battle!: Plano B ──
 const battle=ler('battle.js'),sql=ler('supabase/sql/proposta/20261130_battle_plano_b.sql');
-assert(/Ainda não aplicada/.test(sql)&&/pg_get_functiondef/.test(sql),'proposta com aviso de conferência');
+assert(/APLICADA em produção em 30\/11\/2026/.test(sql.split('\n')[0])&&/pg_get_functiondef/.test(sql),'aplicada em 30/11, com o aviso de conferência registrado');
 assert(sql.includes("if v_i=1 and coalesce(p_plano_b,false) and v_vitorias=0 then"),'troca só se perdeu a 1ª');
 assert(sql.includes("as $fn$ select public.battle_jogar(p_unit, p_requisicao, false) $fn$"),'assinatura antiga = sem Plano B');
 assert(/revoke all on function public\.battle_jogar\(jsonb,uuid,boolean\) from public,anon;/.test(sql)&&/grant execute on function public\.battle_jogar\(jsonb,uuid,boolean\) to authenticated;/.test(sql));

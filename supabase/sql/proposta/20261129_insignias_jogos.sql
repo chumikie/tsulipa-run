@@ -1,4 +1,4 @@
--- TsuLiPa⭐World · Insígnias para os jogos que ainda não davam nenhuma (29/11/2026, PR #135). PROPOSTA, não aplicada.
+-- TsuLiPa⭐World · Insígnias para os jogos que ainda não davam nenhuma (29/11/2026, PR #135). APLICADA em produção em 30/11/2026 (migração insignias_jogos_20261129).
 -- Voz de Ouro (Karaoke⭐Time!), Mão Verde (Bloom⭐Garden!), Arena Invicta (Idol⭐Battle!), Clique Perfeito
 -- (Photo⭐Studio!) e Aperto de Mão (Handshake⭐Event!), com níveis 1–3 como as demais. Só contam o que cada jogo já
 -- grava; não dão estrela nem mexem em saldo (valem só os pontos de conquista, como toda insígnia).

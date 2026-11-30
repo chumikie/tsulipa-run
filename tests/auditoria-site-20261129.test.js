@@ -97,7 +97,7 @@ console.log('auditoria 29/11: SRI e fotografia das funções de admin ok');
   assert.equal(JSON.stringify(r.enviados),JSON.stringify([['medir_abertura',{p:{primeira_tela:1840,pronto:2302,celular:true,idioma:'ja',versao:'7',erros:0}}]]));
   assert.deepEqual([...Object.keys(r.enviados[0][1].p)].sort(),['celular','erros','idioma','primeira_tela','pronto','versao'],'só estes campos');
   const mig=ler('supabase/migrations/20261129120000_auditoria_indices_e_medicao.sql');
-  assert(/Ainda não aplicada/.test(mig),'migração marcada como não aplicada');
+  assert(/APLICADA em produção em 30\/11\/2026/.test(mig.split('\n')[0]),'migração marcada como aplicada (30/11)');
   assert(/grant execute on function public\.medir_abertura\(jsonb\) to anon, authenticated/.test(mig)&&/revoke all on function public\.admin_medicoes_abertura\(integer\) from public, anon/.test(mig),'visitante manda, só admin lê');
   const priv=ler('privacidade.html');
   for(const t of ['Velocidade do site','Kecepatan situs','Site speed','Velocidad del sitio','ความเร็วของเว็บ','サイトの速さ'])assert(priv.includes(t),'privacidade explica a medição: '+t);

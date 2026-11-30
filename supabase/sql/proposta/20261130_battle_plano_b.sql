@@ -1,4 +1,4 @@
--- Idol⭐Battle!: Plano B (proposta de 30/11/2026). Ainda não aplicada.
+-- Idol⭐Battle!: Plano B (proposta de 30/11/2026). APLICADA em produção em 30/11/2026 (migração battle_plano_b_20261130).
 -- O que muda: nova assinatura battle_jogar(p_unit, p_requisicao, p_plano_b). Com p_plano_b = true, se a
 -- 1ª rodada for perdida, o 2º e o 3º card trocam de lugar antes de as rodadas 2 e 3 serem calculadas.
 -- A versão de 2 argumentos passa a chamar a nova com p_plano_b = false: o resultado dela é idêntico ao de hoje.

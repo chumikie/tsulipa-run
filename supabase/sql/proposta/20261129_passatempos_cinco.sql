@@ -1,4 +1,4 @@
--- TsuLiPa⭐World · Passatempos: 5 tipos, os 3 primeiros do dia pagam (29/11/2026, PR #135). PROPOSTA, não aplicada.
+-- TsuLiPa⭐World · Passatempos: 5 tipos, os 3 primeiros do dia pagam (29/11/2026, PR #135). APLICADA em produção em 30/11/2026 (migração passatempos_cinco_20261129).
 -- Entram 'plateia' (Chamada da plateia) e 'quiz' (Quiz da semana). A economia não muda: continua ★5 por passatempo e
 -- no máximo 3 pagos por dia (★15), como hoje; o 4º e o 5º ficam registrados, sem estrela.
 -- Base: supabase/migrations/20261121220000_conquistas_perfil.sql. A leitura do banco foi negada nesta sessão, então

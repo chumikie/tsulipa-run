@@ -1,4 +1,4 @@
--- TsuLiPa⭐World · Concurso semanal do Photo⭐Studio! (30/11/2026, PR #135). PROPOSTA, não aplicada.
+-- TsuLiPa⭐World · Concurso semanal do Photo⭐Studio! (30/11/2026, PR #135). APLICADA em produção em 30/11/2026 (migração studio_concurso_20261130).
 --
 -- O mural, os corações (1 por pessoa por foto, até 60 por dia, nunca na própria) e o tema da semana já existem
 -- (20261114_studio_mural, 20261115_studio_tema_semana). Esta proposta só LÊ o que já é gravado e monta o placar:

@@ -18,6 +18,21 @@
     ja:{jogar:'あそぶ', quem:'BRS48のTsu・Lirika・Pati「TsuLiPa」のファンゲームです。', giro:'今日のガチャ', mais:'ほかのゲーム（{n}）', menos:'とじる'}
   };
   function vt(k){ return (VT[L()] || VT.pt)[k]; }
+  // 21/12/2026: as 4 músicas mais recentes da TsuLiPa no canal do BRS48 (conferidas no canal em 21/12) e o convite
+  var MUSICAS = [['Pittari Shitai X\'mas!', 'dqfN_uMmIsA'], ['Yoyaku Shita Christmas (Lirika)', 'uwqod6uGXaU'], ['Vil Frio Amor', 'zNj1yYTMDLE'], ['Let it snow!', 'g8DbYsLMUPU']];
+  var MT = {pt:['Músicas novas','Chamar um amigo','Link copiado!'], en:['New songs','Invite a friend','Link copied!'], es:['Canciones nuevas','Invitar a un amigo','¡Enlace copiado!'], id:['Lagu baru','Ajak teman','Tautan disalin!'], th:['เพลงใหม่','ชวนเพื่อน','คัดลอกลิงก์แล้ว!'], ja:['新しい曲','友だちをさそう','リンクをコピーしました！']};
+  function mt(i){ return (MT[L()] || MT.pt)[i]; }
+  function musicasHtml(){
+    return '<section class="twc-musicas" aria-labelledby="twcMusT"><h2 id="twcMusT"><span aria-hidden="true">♪</span> ' + esc(mt(0)) + ' · TsuLiPa</h2><ul>' + MUSICAS.map(function(m){
+      return '<li><a href="https://www.youtube.com/watch?v=' + m[1] + '" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span translate="no">' + esc(m[0]) + '</span></a></li>';
+    }).join('') + '</ul><button type="button" class="twc-btn twc-btn-claro" data-a="convidarAmigo">' + esc(mt(1)) + '</button></section>';
+  }
+  var estrelasAntes = null;
+  function festejarEstrelas(){   // o contador dá um pulinho quando o saldo sobe
+    var el = $id('twcEstrelas'), n = +(typeof starT !== 'undefined' ? starT : 0) || 0;
+    if(el && estrelasAntes !== null && n > estrelasAntes && el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.parentNode.animate([{scale:1},{scale:1.25},{scale:1}], {duration:420, easing:'cubic-bezier(.2,1.6,.4,1)'});
+    estrelasAntes = n;
+  }
   function jogarHtml(){
     var c = card('run'); if(!c) return '';
     return '<button type="button" class="twc-jogar" data-ir="run">' + ico('run', 24) + '<span>' + esc(vt('jogar')) + ' <span translate="no">' + esc(titulo(c)) + '</span></span></button>' +
@@ -684,7 +699,7 @@
     var hjHtml = hojeHtml();   // a lista do dia; sem nada para mostrar, fica o destaque de antes
     if(!hjHtml && d)destaque += passeioHoje(d);
     // celular: palco, Hoje e portas um embaixo do outro; computador: palco e portas à esquerda, o Hoje inteiro à direita
-    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + jogarHtml() + estreiaHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
+    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + jogarHtml() + musicasHtml() + estreiaHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
       '<div class="twc-lado twc-ini-hoje">' + (hjHtml || destaque) + '</div><div class="twc-lado twc-ini-portas">' + pinHtml() + portas() + '</div></div>';
   }
 
@@ -1889,6 +1904,7 @@
     var rolagem=chave===ultimaTela?tela.scrollTop:0;
     var passeioAnterior=chave===ultimaTela && tela.querySelector('.tw-ritmo-hoje[open] [data-passeio]');
     var focoAnterior=chave===ultimaTela&&tela.contains(document.activeElement)?pontoAtual():null;
+    tela.classList.toggle('twc-entra', chave !== ultimaTela);
     ultimaTela = chave;
     tela.setAttribute('data-tela', v);
     if(embAtual && embAtual.el.parentNode && tela.contains(embAtual.el)) embAtual.pai.insertBefore(embAtual.el, embAtual.prox && embAtual.prox.parentNode === embAtual.pai ? embAtual.prox : null);
@@ -1909,6 +1925,7 @@
     document.body.classList.toggle('tw-cel-classico', classico);
     avatares(); bolinhas(); idolsDesenhar(); if(v === 'album') cartasDesenhar(); if(v.indexOf('emb:') === 0) embutir(v.slice(4)); else devolver();
     if(v === 'abre'){ flutuantes(); requestAnimationFrame(function(){ if(cel && tela && tela.getAttribute('data-tela') === 'abre') vitrineTrazer(); }); }
+    festejarEstrelas();
     tela.scrollTop = rolagem;   // depois de trazer o mapa/painel de volta (antes, a tela encolhia e voltava ao topo)
     var pc = $id('twcPalcoCv'); if(pc){ pc.addEventListener('click', palcoToque); palcoLigar(); }
     if(v.indexOf('dentro:') === 0){ dentroLigar(); var dcv = $id('twcDentroCv'); if(dcv && !dcv.twc){ dcv.twc = true; dcv.addEventListener('click', dentroClique); } }
@@ -2053,6 +2070,12 @@
       sairPend = 1; el.textContent = t('sairOk'); setTimeout(function(){ if(sairPend){ sairPend = 0; if(topo() === 'ajustes') desenhar(); } }, 4000); return;
     }
     if(a === 'maisJogos'){ maisJogos = !maisJogos; desenhar(); return; }
+    if(a === 'convidarAmigo'){
+      var url = 'https://tsulipa-world.vercel.app/';
+      if(navigator.share){ navigator.share({title:'TsuLiPa⭐World', url:url}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ el.textContent = mt(2); }).catch(function(){}); }
+      return;
+    }
     if(a === 'classico') desligar();
   }
   function limparEndereco(){ try{ var u = new URL(location.href); if(u.searchParams.has('celular')){ u.searchParams.delete('celular'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } }catch(e){} }
@@ -2404,7 +2427,7 @@
   // Estrelas e visita do mapa mudam sozinhas: atualiza só esses textos (sem refazer a tela e perder o foco).
   setInterval(function(){
     var h = $id('hub'); if(!cel || !h || h.hidden) return;
-    var s = $id('twcEstrelas'); if(s && s.textContent !== estrelas()) s.textContent = estrelas();
+    var s = $id('twcEstrelas'); if(s && s.textContent !== estrelas()) s.textContent = estrelas(); festejarEstrelas();
     var v = $id('twcVisita'); if(v){ var tx = visita(); if(v.textContent !== tx){ v.textContent = tx; if(tela && tela.getAttribute('data-tela') !== 'abre') agendarRedesenho(); } }   // trocou quem passeia: refaz o selinho com a bolinha certa
   }, 5000);
   if(document.readyState !== 'loading') montar(); else document.addEventListener('DOMContentLoaded', montar);

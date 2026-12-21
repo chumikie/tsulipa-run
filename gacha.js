@@ -65,6 +65,40 @@ function gachaCardUI(){   // o card do Idol que saiu (estilo dos cards do BRS48 
   dl.textContent = '⬇️ ' + tr('Baixar card');
   dl.onclick = function(){ this.href = (window.twMarcaPng?window.twMarcaPng(cv):cv.toDataURL('image/png')); this.download = 'star-gacha-' + String(d.nick).replace(/[^\w-]+/g, '') + '.png'; };
 }
+// Revelação: o verso gira, o card aparece com um pulinho e solta brilhos. Só no giro novo; respeita "reduzir movimento".
+function gachaRevelar(){
+  var cv = $('gachaCardCv'), dl = $('gachaCardDl'), d = gachaRes && gachaRes.card;
+  if(!d || cv.hidden || !cv.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var x = cv.getContext('2d'), w = cv.width, h = cv.height, i;
+  x.save(); x.fillStyle = '#7b3ff0'; x.fillRect(0, 0, w, h);
+  x.strokeStyle = '#8f56f7'; x.lineWidth = w / 14;
+  for(i = -h; i < w; i += w / 7){ x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h, h); x.stroke(); }
+  x.strokeStyle = '#fff'; x.lineWidth = w / 30; x.strokeRect(w * .06, w * .06, w * .88, h - w * .12);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = w * .34 + 'px sans-serif'; x.fillText('★', w / 2, h / 2);
+  x.restore();
+  // o verso não pode ser baixado, e o nome só aparece depois da virada
+  var t = $('gachaTxt'); dl.hidden = true; t.style.visibility = 'hidden';
+  var mostrar = function(){ dl.hidden = cv.hidden; t.style.visibility = ''; };
+  setTimeout(mostrar, 2500);   // garantia se a animação for interrompida
+  cv.scrollIntoView({block:'center', behavior:'smooth'});
+  var P = 'perspective(900px) ';
+  cv.animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}], {duration:700, delay:350}).onfinish = function(){
+    cv.animate([{transform:P + 'rotateY(0)'},{transform:P + 'rotateY(90deg)'}], {duration:220, easing:'ease-in', fill:'forwards'}).onfinish = function(){
+      this.cancel(); x.clearRect(0, 0, w, h); gachaCardDesenhar(cv, d); mostrar(); gachaBrilhos(cv);
+      cv.animate([{transform:P + 'rotateY(-90deg) scale(1)'},{transform:P + 'rotateY(0) scale(1.06)', offset:.7},{transform:P + 'rotateY(0) scale(1)'}], {duration:420, easing:'cubic-bezier(.2,.8,.3,1)'});
+    };
+  };
+}
+function gachaBrilhos(cv){
+  var r = cv.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, i;
+  for(i = 0; i < 22; i++){
+    var e = document.createElement('span'), a = i / 22 * 6.283, far = r.width * (.55 + Math.random() * .35);
+    e.textContent = i % 2 ? '★' : '✦'; e.setAttribute('aria-hidden', 'true');
+    e.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;font-size:' + (14 + Math.random() * 16) + 'px;color:' + ['#ff6fb5','#ffc21a','#7b3ff0','#63c91f'][i % 4];
+    document.body.appendChild(e);
+    e.animate([{transform:'translate(' + cx + 'px,' + cy + 'px) scale(.2)', opacity:1},{transform:'translate(' + (cx + Math.cos(a) * far) + 'px,' + (cy + Math.sin(a) * far * 1.2) + 'px) scale(1.2)', opacity:0}], {duration:800 + Math.random() * 300, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'}).onfinish = (function(n){ return function(){ n.remove(); }; })(e);
+  }
+}
 function gachaCardDesenhar(cv, d){
   var x = cv.getContext('2d'), W2 = cv.width, H2 = cv.height, i, h = 0;
   for(i = 0; i < d.nick.length; i++) h = (h * 31 + d.nick.charCodeAt(i)) % 997;

@@ -7,6 +7,22 @@
 (function(){
   'use strict';
   var CHAVE = 'brs48cr_celular';
+  // 21/12/2026: vitrine para quem chega de fora (3 jogos em destaque, giro do dia e "Mais jogos")
+  var VITRINE = ['run', 'cafe', 'handshake'], maisJogos = false;
+  var VT = {
+    pt:{jogar:'Jogar', quem:'Jogo de fã do TsuLiPa: Tsu, Lirika e Pati, do BRS48.', giro:'Giro do dia', mais:'Mais jogos ({n})', menos:'Mostrar menos'},
+    en:{jogar:'Play', quem:'A TsuLiPa fan game: Tsu, Lirika and Pati, from BRS48.', giro:'Daily spin', mais:'More games ({n})', menos:'Show less'},
+    es:{jogar:'Jugar', quem:'Juego de fans de TsuLiPa: Tsu, Lirika y Pati, de BRS48.', giro:'Giro del día', mais:'Más juegos ({n})', menos:'Ver menos'},
+    id:{jogar:'Main', quem:'Game penggemar TsuLiPa: Tsu, Lirika, dan Pati dari BRS48.', giro:'Putaran harian', mais:'Game lainnya ({n})', menos:'Tampilkan lebih sedikit'},
+    th:{jogar:'เล่น', quem:'เกมแฟนเมดของ TsuLiPa: Tsu, Lirika และ Pati จาก BRS48', giro:'หมุนประจำวัน', mais:'เกมอื่น ๆ ({n})', menos:'แสดงน้อยลง'},
+    ja:{jogar:'あそぶ', quem:'BRS48のTsu・Lirika・Pati「TsuLiPa」のファンゲームです。', giro:'今日のガチャ', mais:'ほかのゲーム（{n}）', menos:'とじる'}
+  };
+  function vt(k){ return (VT[L()] || VT.pt)[k]; }
+  function jogarHtml(){
+    var c = card('run'); if(!c) return '';
+    return '<button type="button" class="twc-jogar" data-ir="run">' + ico('run', 24) + '<span>' + esc(vt('jogar')) + ' <span translate="no">' + esc(titulo(c)) + '</span></span></button>' +
+      (logado() ? '' : '<p class="twc-quem">' + esc(vt('quem')) + '</p>');
+  }
   var T = {
     pt:{idols:'Idols do TsuLiPa⭐World', tut1:'Este é o seu celular de Idol!', tut1b:'Em cima ficam você e as suas estrelas. Embaixo: Voltar, Menu e Início, em todas as telas.', tut2b:'A bolinha vermelha avisa que tem novidade. O cadeado pede para entrar com o Google.', tutOk:'Próximo', tutFim:'Vamos lá!', tutPular:'Pular',
         rankVazio:'Jogue o Center Run para entrar no ranking', todosAlbum:'Todos', outros:'Outros', albumSub:'Seus cards do Star⭐Gacha!', albumVazio:'Nenhum card aqui ainda. Gire o Star⭐Gacha!', albumCompleto:'Ver metas e trocar cards', filtro:'Filtrar por Oshi',
@@ -668,7 +684,7 @@
     var hjHtml = hojeHtml();   // a lista do dia; sem nada para mostrar, fica o destaque de antes
     if(!hjHtml && d)destaque += passeioHoje(d);
     // celular: palco, Hoje e portas um embaixo do outro; computador: palco e portas à esquerda, o Hoje inteiro à direita
-    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + estreiaHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
+    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + jogarHtml() + estreiaHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
       '<div class="twc-lado twc-ini-hoje">' + (hjHtml || destaque) + '</div><div class="twc-lado twc-ini-portas">' + pinHtml() + portas() + '</div></div>';
   }
 
@@ -815,12 +831,21 @@
     // 29/11/2026: o tema da semana (evento.js) aparece na lista de jogos, com selo nos jogos onde ele vale
     var ev = typeof eventoAtual === 'function' ? eventoAtual() : null, comTema = {cafe:1, handshake:1};
     var temaHtml = ev ? '<p class="twc-tema-semana" style="--tema:' + esc(ev.cor) + '"><span aria-hidden="true">' + esc(ev.emo) + '</span> ' + esc(t('temaSem').replace('{n}', typeof tr === 'function' ? tr(ev.nome) : ev.nome)) + '</p>' : '';
-    return faixa(esc(t('jogos')), t('jogosSub').replace('{n}', ks.length)) + '<div class="twc-pag twc-jogos">' + temaHtml + '<div class="twc-lista">' + ks.map(function(k){
+    return faixa(esc(t('jogos')), t('jogosSub').replace('{n}', ks.length)) + '<div class="twc-pag twc-jogos">' + temaHtml + listaJogos(ks) + (logado() ? '' : '<p class="twc-legenda"><span aria-hidden="true">' + ico('cadeado', 13) + '</span> ' + esc(t2('legCad')) + ' · <b>' + esc(t2('treino')) + '</b>: ' + esc(t2('legTreino')) + '</p>') + '</div>';
+    function item(k){
       var c = card(k);
       return '<button type="button" class="twc-jogo twc-g-' + (COR[k] || 'roxo') + '" data-ir="' + k + '"><span class="twc-jogo-ico">' + ico(k, 24) + '</span>' +
         '<span class="twc-jogo-txt"><b translate="no">' + esc(titulo(c)) + '</b>' + (k === sem ? '<span class="twc-semana-selo">🌟 ' + esc(window.TW_SEMANA.t('jogo')) + '</span>' : '') + (ev && comTema[k] ? '<span class="twc-semana-selo twc-tema-selo">' + esc(ev.emo) + ' ' + esc(t('temaSelo')) + '</span>' : '') + '<small>' + esc(descricao(c)) + '</small></span>' +
         (alerta(c) ? '<em class="twc-novo" aria-hidden="true">!</em>' : '') + seloTreino(k) + (precisaEntrar(k) ? '<em class="twc-novo twc-novo-cad" aria-hidden="true">' + ico('cadeado', 14) + '</em><span class="twc-sr"> (' + esc(t2('legCad')) + ')</span>' : '') + ico('seta', 20) + '</button>';
-    }).join('') + '</div>' + (logado() ? '' : '<p class="twc-legenda"><span aria-hidden="true">' + ico('cadeado', 13) + '</span> ' + esc(t2('legCad')) + ' · <b>' + esc(t2('treino')) + '</b>: ' + esc(t2('legTreino')) + '</p>') + '</div>';
+    }
+    function lista(l){ return '<div class="twc-lista">' + l.map(item).join('') + '</div>'; }
+    function listaJogos(todos){
+      var frente = VITRINE.filter(function(k){ return todos.indexOf(k) >= 0; });
+      var resto = todos.filter(function(k){ return k !== 'gacha' && frente.indexOf(k) < 0; });
+      resto.sort(function(a, b){ return (b === 'duo') - (a === 'duo'); });
+      var giro = todos.indexOf('gacha') >= 0 ? '<h2 class="twc-giro-tit">' + esc(vt('giro')) + '</h2>' + lista(['gacha']) : '';
+      return lista(frente) + giro + (resto.length ? '<button type="button" class="twc-btn twc-btn-claro twc-mais-jogos" data-a="maisJogos" aria-expanded="' + maisJogos + '">' + esc(maisJogos ? vt('menos') : vt('mais').replace('{n}', resto.length)) + '</button>' + (maisJogos ? lista(resto) : '') : '');
+    }
   }
   function telaAjustes(){
     var LG = [['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ja', '日本語']];
@@ -2027,6 +2052,7 @@
       if(sairPend){ sairPend = 0; if(typeof contaSair === 'function') contaSair(); return; }
       sairPend = 1; el.textContent = t('sairOk'); setTimeout(function(){ if(sairPend){ sairPend = 0; if(topo() === 'ajustes') desenhar(); } }, 4000); return;
     }
+    if(a === 'maisJogos'){ maisJogos = !maisJogos; desenhar(); return; }
     if(a === 'classico') desligar();
   }
   function limparEndereco(){ try{ var u = new URL(location.href); if(u.searchParams.has('celular')){ u.searchParams.delete('celular'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } }catch(e){} }

@@ -1462,3 +1462,11 @@ body.tw-cel .tw-audio-controles input[type="range"]{min-height:36px}
 :root[data-theme="dark"] .twv-mudou li{background:#2a2148;color:#efe8ff}
 :root[data-theme="dark"] .twv-sub{color:#cdb4ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .twv-dias li{background:#2a2148;border-color:#5b4a96}:root:not([data-theme="light"]) .twv-dias li.on{background:#3a2d66;border-color:#b48cff;box-shadow:0 4px 0 #1c1533}:root:not([data-theme="light"]) .twv-dias li.ok{background:#2c3a1c;border-color:#b6ff3b}:root:not([data-theme="light"]) .twv-mudou li{background:#2a2148;color:#efe8ff}:root:not([data-theme="light"]) .twv-sub{color:#cdb4ff}}
+
+/* 21/12/2026: vitrine (botão de jogar no Início e "Mais jogos") */
+body.tw-cel .twc .twc-jogar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin:10px 0 0;border:2.5px solid #fff;border-radius:999px;background:#7b3ff0;color:#fff;font:inherit;font-size:18px;font-weight:900;box-shadow:0 5px 0 #4f22ad;cursor:pointer;transition:transform .12s,box-shadow .12s}
+body.tw-cel .twc .twc-jogar:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 #4f22ad}
+body.tw-cel .twc .twc-jogar:focus-visible{outline:3px solid #ff6fb5;outline-offset:3px}
+body.tw-cel .twc .twc-quem{margin:10px 4px 0;text-align:center;font-size:13px;font-weight:700}
+body.tw-cel .twc .twc-giro-tit{margin:14px 4px 8px;font-size:14px}
+body.tw-cel .twc .twc-mais-jogos{width:100%;margin:14px 0 10px}

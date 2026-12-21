@@ -177,6 +177,8 @@ async function rodar(browser,base,nome,opcoes){
         await jogos.click({timeout:8000});
         await p.locator('#twcTela .twc-jogos').waitFor({state:'visible'});
         e=p.locator('#twcTela .twc-jogos '+sel).first();
+        // 21/12/2026: os outros jogos ficam atrás de "Mais jogos" (a main antiga não tem o botão)
+        if(!await e.isVisible()){const mais=p.locator('#twcTela .twc-mais-jogos').first();if(await mais.isVisible())await mais.click();}
       }
       if(!await e.isVisible()&&!['perfil','loja'].includes(v)){await p.locator('#twcNav [data-n="menu"]:visible').click();e=achar();}
       if(!await e.isVisible()){const m=p.locator('[data-a="menuMais"]:visible').first();if(await m.isVisible())await m.click();e=achar();}

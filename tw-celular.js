@@ -44,6 +44,11 @@
         {duration:700, delay:i * 60, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'}).onfinish = s.remove.bind(s);
     }
   }
+  // visitante novo: os botões de primeiro dia continuam logo no alto (e já têm o "jogar"); músicas ficam depois do "Hoje"
+  function inicioTopoHtml(){
+    var primeiro = estreiaHtml();
+    return primeiro || jogarHtml();
+  }
   function jogarHtml(){
     var c = card('run'); if(!c) return '';
     return '<button type="button" class="twc-jogar" data-ir="run">' + ico('run', 24) + '<span>' + esc(vt('jogar')) + ' <span translate="no">' + esc(titulo(c)) + '</span></span></button>' +
@@ -710,8 +715,8 @@
     var hjHtml = hojeHtml();   // a lista do dia; sem nada para mostrar, fica o destaque de antes
     if(!hjHtml && d)destaque += passeioHoje(d);
     // celular: palco, Hoje e portas um embaixo do outro; computador: palco e portas à esquerda, o Hoje inteiro à direita
-    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + jogarHtml() + musicasHtml() + estreiaHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
-      '<div class="twc-lado twc-ini-hoje">' + (hjHtml || destaque) + '</div><div class="twc-lado twc-ini-portas">' + pinHtml() + portas() + '</div></div>';
+    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + inicioTopoHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
+      '<div class="twc-lado twc-ini-hoje">' + (hjHtml || destaque) + musicasHtml() + '</div><div class="twc-lado twc-ini-portas">' + pinHtml() + portas() + '</div></div>';
   }
 
   /* ---------- Menu: você, o dia, os destaques e os atalhos ---------- */

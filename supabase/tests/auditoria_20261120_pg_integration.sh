@@ -201,8 +201,8 @@ db -c "insert into public.t_album values ('$a', 16)"
 [[ "$(como "$a" "select public.album_meta_resgatar(15)->>'premio'")" == 25 ]] || falha 'prêmio da meta de 15'
 [[ "$(como "$a" "select public.album_meta_resgatar(30)->>'erro'")" == falta ]] || falha 'meta de 30 sem os Idols'
 [[ "$(como "$b" "select public.album_meta_resgatar(5)->>'erro'")" == falta ]] || falha 'álbum de outra conta'
-db -c "insert into public.leaderboard(user_id, score, created_at) values ('$a', 900, now()), ('$a', 5000, now() - interval '30 days')" 2>/dev/null || db -c "insert into public.leaderboard(user_id, score, created_at, char) values ('$a', 900, now(), 0), ('$a', 5000, now() - interval '30 days', 0)"
-db -c "insert into private.sora_history(player_id, score, finished_at) values ('$a', 321, now())"
+db -c "insert into public.leaderboard(user_id, score, created_at) values ('$a', 900, ((public.hoje_br()::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo')), ('$a', 5000, ((public.hoje_br()::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo') - interval '30 days')" 2>/dev/null || db -c "insert into public.leaderboard(user_id, score, created_at, char) values ('$a', 900, ((public.hoje_br()::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo'), 0), ('$a', 5000, ((public.hoje_br()::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo') - interval '30 days', 0)"
+db -c "insert into private.sora_history(player_id, score, finished_at) values ('$a', 321, ((public.hoje_br()::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo'))"
 [[ "$(como "$a" "select (public.meu_recorde_semana()->>'run') || '/' || (public.meu_recorde_semana()->>'sora')")" == 900/321 ]] || falha 'recorde da semana'
 [[ "$(db -c "set role anon; select has_function_privilege('anon','public.meu_recorde_semana()','execute')")" == f ]] || falha 'visitante lê recorde'
 echo 'melhorias 21/11/2026 (parte 2): duetos, metas e recorde da semana verificados'

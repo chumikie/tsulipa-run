@@ -30,8 +30,19 @@
   var estrelasAntes = null;
   function festejarEstrelas(){   // o contador dá um pulinho quando o saldo sobe
     var el = $id('twcEstrelas'), n = +(typeof starT !== 'undefined' ? starT : 0) || 0;
-    if(el && estrelasAntes !== null && n > estrelasAntes && el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.parentNode.animate([{scale:1},{scale:1.25},{scale:1}], {duration:420, easing:'cubic-bezier(.2,1.6,.4,1)'});
+    if(el && el.offsetParent && estrelasAntes !== null && n > estrelasAntes && el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.parentNode.animate([{scale:1},{scale:1.25},{scale:1}], {duration:420, easing:'cubic-bezier(.2,1.6,.4,1)'}), voarEstrelas(el);
     estrelasAntes = n;
+  }
+  function voarEstrelas(alvo){
+    var r = alvo.getBoundingClientRect(); if(!r.width) return;
+    for(var i = 0; i < 7; i++){
+      var s = document.createElement('i'), x0 = innerWidth / 2 + (i - 3) * 16, y0 = innerHeight * .55 + (i % 2) * 24;
+      s.setAttribute('aria-hidden', 'true'); s.textContent = '★';
+      s.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:22px/1 sans-serif;font-style:normal;color:#ffc93c;text-shadow:0 0 6px #ff6fb5';
+      document.body.appendChild(s);
+      s.animate([{translate:x0 + 'px ' + y0 + 'px', scale:.4, opacity:0}, {translate:x0 + 'px ' + (y0 - 30) + 'px', scale:1.3, opacity:1, offset:.2}, {translate:r.left + 'px ' + r.top + 'px', scale:.6, opacity:1}],
+        {duration:700, delay:i * 60, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'}).onfinish = s.remove.bind(s);
+    }
   }
   function jogarHtml(){
     var c = card('run'); if(!c) return '';

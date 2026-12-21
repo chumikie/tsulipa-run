@@ -491,7 +491,19 @@ clearTimeout(overTimer);
     else tentar.removeAttribute('aria-describedby');
     tentar.focus({preventScroll:true});
     celeb();
+    crFestaRecorde(nb);
   }, 300); // 300ms para abrir rápido e responsivo
+}
+// 21/12/2026: recorde novo ganha confete nas cores do trio e o botão de imagem em destaque
+function crFestaRecorde(nb){
+  var bt=$('shbtn'); if(bt) bt.classList.toggle('alt',!nb);
+  if(!nb||!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(var i=0;i<36;i++){
+    var p=document.createElement('i'); p.setAttribute('aria-hidden','true');
+    p.style.cssText='position:fixed;z-index:30;pointer-events:none;width:8px;height:12px;border-radius:2px;top:-14px;left:'+Math.random()*100+'vw;background:'+['#9b30d9','#b6ff3b','#4169e1','#ff6fb5'][i%4];
+    document.body.appendChild(p);
+    p.animate([{translate:'0 0',rotate:'0deg'},{translate:(Math.random()*60-30)+'px 105vh',rotate:(360+Math.random()*540)+'deg'}],{duration:1400+Math.random()*900,delay:Math.random()*400,easing:'cubic-bezier(.3,.3,.6,1)',fill:'backwards'}).onfinish=p.remove.bind(p);
+  }
 }
 function hit(a,b){
   if(b.k==='cable'){

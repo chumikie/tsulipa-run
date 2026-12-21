@@ -2072,7 +2072,7 @@ $('gachaGirar').onclick = function(){
         if(r.tipo === 'nada'){ beep(392, .2, 'triangle', .04); beep(330, .3, 'triangle', .04, .18); }
         else { [1047, 1319, 1568, 2093].forEach(function(f, i){ beep(f, .16, 'triangle', .04, i * .09); }); }
       } else if(r && r.erro === 'hoje'){ gachaFeito = true; gachaConferir(); }
-      if(!gachaOv.hidden){gachaUI();gachaCardUI();if(!r||(!r.ok&&r.erro!=='hoje'))$('gachaTxt').textContent=tr('Não deu para falar com o servidor. Tente de novo.');}
+      if(!gachaOv.hidden){gachaUI();gachaCardUI();if(r&&r.ok&&r.tipo==='card')gachaRevelar();if(!r||(!r.ok&&r.erro!=='hoje'))$('gachaTxt').textContent=tr('Não deu para falar com o servidor. Tente de novo.');}
       if(!hubOv.hidden)hubCardsUI();
       if(typeof gachaCardsCarregar==='function')setTimeout(function(){if(!gachaOv.hidden)gachaCardsCarregar();},600);
     }, 1600);

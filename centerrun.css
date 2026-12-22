@@ -335,3 +335,6 @@ body:has(#over:not([hidden])) #mute{opacity:0;pointer-events:none}
 
 /* 29/11/2026: o "apertar" dos botões redondos do menu clássico saiu do onmousedown/onmouseup do HTML (bloqueado pela política de scripts) para cá. */
 #dlAvatar:active,#petBtn:active{transform:scale(.9)}
+
+/* 22/12/2026: "DE NOVO" fica preso ao pé do resultado, sem precisar rolar até ele (visitante vê o convite do Google antes) */
+#over #again{position:sticky;bottom:8px;z-index:3;width:100%;flex:none;min-height:54px;font-size:18px;letter-spacing:.04em;box-shadow:0 0 0 6px var(--card,#fff)}

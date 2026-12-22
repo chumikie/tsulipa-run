@@ -495,6 +495,17 @@ clearTimeout(overTimer);
   }, 300); // 300ms para abrir rápido e responsivo
 }
 // 21/12/2026: recorde novo ganha confete nas cores do trio e o botão de imagem em destaque
+// 22/12/2026: nas duas primeiras corridas do aparelho, uma dica curta de como jogar (some sozinha; respeita idioma)
+var CR_DICA={pt:'▲ pula · ▼ desliza',en:'▲ jump · ▼ slide',es:'▲ salta · ▼ desliza',id:'▲ lompat · ▼ geser',th:'▲ กระโดด · ▼ สไลด์',ja:'▲ ジャンプ · ▼ スライド'};
+function crDicaControles(){
+  var n=0; try{ n=+localStorage.getItem('tw_cr_dica_v1')||0; if(n>=2) return; localStorage.setItem('tw_cr_dica_v1',String(n+1)); }catch(e){}
+  var d=document.createElement('div'); d.setAttribute('role','status');
+  d.style.cssText='position:fixed;left:50%;bottom:calc(var(--twc-nav-h,72px) + 120px);translate:-50% 0;z-index:25;pointer-events:none;padding:10px 18px;border-radius:999px;background:#2d1959;color:#fff;font:800 17px/1.2 inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap';
+  d.textContent=CR_DICA[(typeof L==='string'&&CR_DICA[L])?L:(typeof LANG==='string'&&CR_DICA[LANG])?LANG:'pt'];
+  document.body.appendChild(d);
+  if(d.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches) d.animate([{opacity:0,translate:'-50% 10px'},{opacity:1,translate:'-50% 0',offset:.12},{opacity:1,offset:.8},{opacity:0}],{duration:3600,easing:'ease-out'}).onfinish=d.remove.bind(d);
+  else setTimeout(function(){d.remove();},3600);
+}
 function crFestaRecorde(nb){
   var bt=$('shbtn'); if(bt) bt.classList.toggle('alt',!nb);
   if(!nb||!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches) return;

@@ -444,7 +444,7 @@ function end(impacto){
     +'<div><small>'+tr('Posição')+'</small><b>'+tr(RANKS[rId][1])+'</b></div>'
     +(crMetaTxt?'<div class="crfim-meta'+(cm.feita?' ok':'')+'"><small>🎯 '+crT('Meta')+'</small><b>'+crMetaTxt+'</b></div>':'')+'</div>'
     +(crProx?'<p class="crfim-prox">'+crT('Faltam {n} pontos para {r}').replace('{n}',crFalta).replace('{r}',tr(crProx[1]))+'</p>':'')+'</div>'+novosItens
-    +((contaJ||isTestGame)?'':'<br><small style="color:var(--b1);font-weight:800">🔐 '+tr('Entre com Google para aparecer no ranking online')+'</small>');   // V2.1.2
+    +((contaJ||isTestGame)?'':'<br><small class="crfim-login" style="color:var(--b1);font-weight:800">🔐 '+tr('Entre com Google para aparecer no ranking online')+'</small>');   // V2.1.2
 
   var colisao = !isTestGame ? crColisaoTexto(impacto) : '';
   if(colisao) $('res').innerHTML += '<p class="crfim-colisao" id="crFimColisao">' + colisao + '</p><p class="crfim-colisao" id="crFimAjuste">' + crAjusteColisao(impacto) + '</p>';

@@ -1,5 +1,6 @@
 # Retomada — TsuLiPa⭐World (estado de hoje)
 
+**Atualizado em 01/01/2027.** Este é o único documento de estado. Ele diz como o projeto está **agora**; o relato de cada rodada fica no diário ([`historico/diario/2026-11.md`](historico/diario/2026-11.md)).
 ## Login Google no projeto novo (01/01/2027) — NÃO FAZER MERGE AINDA
 
 - Branch `fix/login-google-projeto-novo-20270101`: Client ID do projeto `tsulipa-world-login` e `conta.js?v=16`.
@@ -26,6 +27,7 @@
 - Testes rápidos aqui (`node tests/run-all.js`); os de navegador ficam para o CI, salvo o que a mudança tocou.
 
 ## Onde está
+- **01/01/2027:** a PR #141 (visual, vitrine, revelação do Gacha, Novidades, textos do outdoor e privacidade) entra na `main` nesta rodada e substitui #137, #138 e #139. A #140 (login Google novo) continua aberta e **não** deve ser mesclada antes da troca do Secret. Decisão do dono: **outdoors e Encontro do dia valem para toda conta com Idol**; a caixa do perfil vale para Moon⭐Duo! e Visita⭐Surpresa!. A medição da abertura já está aplicada no banco (a lista de `supabase/sql/proposta/` precisa ser conferida).
 - **`main`:** `789a8a1` (23/11, merge da #133). Antes: #132 (retomada, prévia de link, Humor compacto), #131 (Idol de lado e looks do Center⭐Run!), #130 (conferência visual, poda do Menu, 22/11), #129 (melhorias, 21/11), #127–#128, #126, #124 e #123 (20/11). As #118–#123 entraram pela #124.
 - **#132 (merge 23/11):** prévia de link nova (`og.jpg?v=16`), Humor compacto no Menu, cartão "Seu perfil" do Início sem repetir o avatar e esta RETOMADA em dia. [Conferência](qa/menu-og-20261123/)
 - **Câmeras (23/11, tarde):** Camarim VIP, Moon⭐Duo! e Photo⭐Studio! abrem a câmera no jeito do Center⭐Run! (`tw-camera.js`): nítida, com moldura, enquadramento e, no VIP, pose e expressão. [Capturas](qa/cameras-20261123/)

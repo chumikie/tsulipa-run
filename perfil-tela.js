@@ -220,7 +220,7 @@ function perfRecadosHtml(d, meu){
            (r.pode_apagar || d.admin_ver ? '<button type="button" class="perfrecx" data-id="' + (+r.id) + '"' + (!r.pode_apagar ? ' data-adm="1"' : '') + ' aria-label="✕">✕</button>' : '') + '</li>';
   }).join('') + '</ul>' : '<p class="perfcarr">' + escHtml(tr('Nenhum recado ainda.')) + '</p>';
   if(meu) h += '<label class="perfrecon"><input type="checkbox" id="perfRecOn"' + (d.recados_on !== false ? ' checked' : '') + '> ' + escHtml(tr('Aceitar recados')) + '</label>' +
-    '<label class="perfrecon"><input type="checkbox" id="perfDuoOn"' + (d.duo_on !== false ? ' checked' : '') + '> 🌙 ' + escHtml(tr('Aparecer no Moon⭐Duo! e nos outdoors do Center Run')) + '</label>';
+    '<label class="perfrecon"><input type="checkbox" id="perfDuoOn"' + (d.duo_on !== false ? ' checked' : '') + '> 🌙 ' + escHtml(tr('Aparecer no Moon⭐Duo!')) + '</label>';
   return h;
 }
 //←perfBioHtml

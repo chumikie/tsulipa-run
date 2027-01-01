@@ -482,8 +482,8 @@
     var txt='✨ '+(B.t?B.t('emBreve'):'em breve');
     Object.keys(BAIRROS).forEach(function(id){if(g.abertas.indexOf(id)>=0)return;var b=BAIRROS[id].box,w=b[2]-b[0],h=b[3]-b[1];
       ctx.save();ctx.fillStyle='rgba(255,255,255,.55)';rr(b[0]+4,b[1]+4,w-8,h-8,26);ctx.fill();
-      ctx.font='26px "Mochiy Pop One",sans-serif';var tw=ctx.measureText?ctx.measureText(txt).width:120,cx=b[0]+w/2,cy=b[1]+h/2;
-      ctx.fillStyle='#fff';ctx.strokeStyle='#b98bff';ctx.lineWidth=3;rr(cx-tw/2-16,cy-24,tw+32,48,24);ctx.fill();ctx.stroke();
+      ctx.font='30px "Mochiy Pop One",sans-serif';var tw=ctx.measureText?ctx.measureText(txt).width:120,cx=b[0]+w/2,cy=b[1]+h/2;
+      ctx.fillStyle='#fff';ctx.strokeStyle='#b98bff';ctx.lineWidth=3;rr(cx-tw/2-16,cy-29,tw+32,58,29);ctx.fill();ctx.stroke();
       ctx.fillStyle='#6e44c9';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,cx,cy+1);ctx.restore();});
   }
   // Indicadores consultam o DOM; abrir o jogo continua sendo click() no card original.

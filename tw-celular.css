@@ -1501,3 +1501,34 @@ body.tw-cel [data-tw-bairro] .twb-breve{font-size:11px;white-space:nowrap}
 @media (max-width:359px){body.tw-cel [data-tw-bairro].twb-guia-off{flex-wrap:wrap;row-gap:2px;align-content:center}}
 /* Abas do Perfil com toque confortável. */
 body.tw-cel #perfCorpo .perftabs button{min-height:44px}
+
+/* Lote 2: hierarquia. */
+/* Jogos: a corrida é o destaque; o tema da semana vira faixa festiva, sem cara de aviso de erro. */
+body.tw-cel .twc .twc-jogos .twc-jogo[data-ir="run"]{min-height:104px;padding-block:14px}
+body.tw-cel .twc .twc-jogos .twc-jogo[data-ir="run"] .twc-jogo-txt b{font-size:21px}
+body.tw-cel .twc .twc-jogos .twc-tema-semana{border:0;border-radius:999px;text-align:center;padding:8px 16px;background:linear-gradient(90deg,rgba(123,63,240,.12),rgba(255,111,181,.16))}
+@media (max-width:359px){body.tw-cel .twc .twc-jogos .twc-jogo[data-ir="run"] .twc-jogo-txt b{font-size:17px}body.tw-cel .twc .twc-jogos .twc-tema-semana{border-radius:16px}}
+/* Mapa: lugares abertos primeiro; os "em breve" ficam menores e depois. */
+body.tw-cel #hub .tw-mapa-bairros button.twb-guia-off{order:2;min-height:44px;padding-block:4px;font-size:12px}
+
+/* Lote 3: um cabeçalho só para páginas e janelas. */
+body.tw-cel .tw-window-overlay .tw-modal-title{font-size:24px!important;line-height:1.25}
+@media (max-width:359px){body.tw-cel .tw-window-overlay .tw-modal-title{font-size:22px!important}}
+/* Computador: menu de baixo compacto, e o conteúdo termina acima dele em vez de passar por baixo. */
+@media (min-width:900px) and (min-height:600px){
+  body.tw-cel .twc .twc-nav{max-width:420px;height:64px}
+  body.tw-cel .twc .twc-nav .twc-nav-b{min-height:48px}
+  body.tw-cel .twc .twc-nav .twc-nav-menu{width:56px;height:56px;margin-top:0}
+  body.tw-cel .twc .twc-tela{bottom:88px;padding-bottom:16px}
+  body.tw-cel .tw-window-overlay:not([hidden]){bottom:88px!important;padding-bottom:16px!important}
+  body.tw-cel .twc .twc-jogos .twc-jogo[data-ir="run"]{grid-column:1/-1}
+}
+
+/* Acabamento: a faixa atrás do menu do computador continua na cor da página. */
+@media (min-width:900px) and (min-height:600px){
+  body.tw-cel .twc .twc-tela,body.tw-cel .tw-window-overlay:not([hidden]){box-shadow:0 88px 0 0 var(--osh-bg,#f3f0fd)!important}
+  :root[data-theme="dark"] body.tw-cel .twc .twc-tela,:root[data-theme="dark"] body.tw-cel .tw-window-overlay:not([hidden]){box-shadow:0 88px 0 0 var(--osh-night-paper,#241845)!important}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.tw-cel .twc .twc-tela,:root:not([data-theme="light"]) body.tw-cel .tw-window-overlay:not([hidden]){box-shadow:0 88px 0 0 var(--osh-night-paper,#241845)!important}}
+}
+/* "em breve" da lista do Mapa desce para a linha de baixo em vez de espremer o nome. */
+@media (max-width:480px){body.tw-cel [data-tw-bairro].twb-guia-off{flex-wrap:wrap;row-gap:2px;align-content:center}}

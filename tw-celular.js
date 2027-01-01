@@ -1812,8 +1812,21 @@
   /* ---------- Novidades (17/11): os posts do Idol⭐News! com data e selo "novo", e embaixo a lista fixa do que tem no site ---------- */
   var NOV_VISTO = 'tw_nov_visto', novPosts = null, novFalhou = false;
   function novVisto(){ try{ return +localStorage.getItem(NOV_VISTO) || 0; }catch(e){ return 0; } }
+  // Novidades de janeiro/2027: o texto fica no próprio módulo (os catálogos do tw-i18n.js têm contagem fixa).
+  var NOV_2027 = {
+    pt:['Ano novo, World de cara nova! 🌟','🎮 Botão de jogar logo no Início, com Center⭐Run!, Happy⭐Cafe! e Handshake⭐Event! em destaque','⭐ No Center⭐Run!, as estrelas voam até o contador e o recorde ganha comemoração','🔁 "De novo" sempre à vista e dica de controles para quem está começando','🎁 Revelação animada quando sai card novo no Star⭐Gacha!','💻 Gacha e menu mais ajustados no computador','👀 Textos e botões mais fáceis de ler e tocar no celular','🎵 Músicas novas no Início: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor e Let it snow!','💌 Botão "Chamar um amigo"'],
+    en:['New year, new look for the World! 🌟','🎮 A play button right on Home, with Center⭐Run!, Happy⭐Cafe! and Handshake⭐Event! featured','⭐ In Center⭐Run!, stars fly to the counter and new records get a celebration','🔁 "Play again" always in view, plus a controls tip for newcomers','🎁 Animated reveal when you get a new card in Star⭐Gacha!','💻 Gacha and menu fit better on computers','👀 Text and buttons are easier to read and tap on phones','🎵 New songs on Home: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor and Let it snow!','💌 "Invite a friend" button'],
+    es:['¡Año nuevo, World renovado! 🌟','🎮 Botón para jugar en el Inicio, con Center⭐Run!, Happy⭐Cafe! y Handshake⭐Event! destacados','⭐ En Center⭐Run!, las estrellas vuelan al contador y el récord se celebra','🔁 "Jugar de nuevo" siempre a la vista y una guía de controles para quien empieza','🎁 Revelación animada cuando sale un card nuevo en Star⭐Gacha!','💻 Gacha y menú mejor ajustados en computadora','👀 Textos y botones más fáciles de leer y tocar en el celular','🎵 Canciones nuevas en el Inicio: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor y Let it snow!','💌 Botón "Invitar a un amigo"'],
+    id:['Tahun baru, tampilan World baru! 🌟','🎮 Tombol main di Beranda, dengan Center⭐Run!, Happy⭐Cafe!, dan Handshake⭐Event! di depan','⭐ Di Center⭐Run!, bintang terbang ke penghitung dan rekor baru dirayakan','🔁 "Main lagi" selalu terlihat, plus petunjuk kontrol untuk pemula','🎁 Animasi saat kamu mendapat kartu baru di Star⭐Gacha!','💻 Gacha dan menu lebih pas di komputer','👀 Teks dan tombol lebih mudah dibaca dan ditekan di ponsel','🎵 Lagu baru di Beranda: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor, dan Let it snow!','💌 Tombol "Ajak teman"'],
+    th:['ปีใหม่ World โฉมใหม่! 🌟','🎮 ปุ่มเล่นอยู่ที่หน้าแรก พร้อม Center⭐Run!, Happy⭐Cafe! และ Handshake⭐Event! เป็นเกมแนะนำ','⭐ ใน Center⭐Run! ดาวจะบินเข้าตัวนับ และมีการฉลองเมื่อทำสถิติใหม่','🔁 ปุ่ม "เล่นอีกครั้ง" มองเห็นเสมอ และมีคำแนะนำการควบคุมสำหรับผู้เล่นใหม่','🎁 แอนิเมชันเปิดการ์ดใหม่ใน Star⭐Gacha!','💻 กาชาและเมนูพอดีกับจอคอมพิวเตอร์มากขึ้น','👀 ข้อความและปุ่มบนมือถืออ่านและกดง่ายขึ้น','🎵 เพลงใหม่ที่หน้าแรก: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor และ Let it snow!','💌 ปุ่ม "ชวนเพื่อน"'],
+    ja:['新年、Worldが新しくなりました！🌟','🎮 ホームにすぐ遊べるボタン。Center⭐Run!、Happy⭐Cafe!、Handshake⭐Event!がおすすめ','⭐ Center⭐Run!で星がカウンターに飛び、新記録はお祝い','🔁「もう一回」がいつも見える位置に。初めての人には操作ヒント','🎁 Star⭐Gacha!で新しいカードが出ると演出つき','💻 パソコンでガチャとメニューが見やすく','👀 スマホで文字とボタンが読みやすく押しやすく','🎵 ホームに新曲: Pittari Shitai X\'mas!、Yoyaku Shita Christmas (Lirika)、Vil Frio Amor、Let it snow!','💌「友だちを呼ぶ」ボタン']
+  };
+  function novJaneiroHtml(){
+    var x = NOV_2027[L()] || NOV_2027.pt;
+    return '<details class="twc-nov-tem twc-nov-2027" open><summary>' + esc(x[0]) + '</summary><ul>' + x.slice(1).map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></details>';
+  }
   function novidadesHtml(){
-    var visto = novVisto(), h = '';
+    var visto = novVisto(), h = novJaneiroHtml();
     if(novPosts && novPosts.length){
       h += '<h3 class="twc-nov-tit">' + esc(t2('novPosts')) + '</h3><div class="twc-nov-posts">' + novPosts.map(function(p){
         var d = new Date(p.criado), ms = d.getTime(), dt = isNaN(ms) ? '' : ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);

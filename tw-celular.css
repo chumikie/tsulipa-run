@@ -1484,3 +1484,20 @@ body.tw-cel .twc button:active,body.tw-cel .twc .twc-musicas a:active{scale:.97}
   body.tw-cel .twc .twc-entra .twc-pag>*{animation:twc-entra .3s cubic-bezier(.2,.8,.3,1) backwards}
   @keyframes twc-entra{from{opacity:0;translate:0 10px}}
 }
+
+/* Lote 1 visual (01/01/2027): só leitura e toque, sem mudar regra nem comportamento. */
+/* Gacha no computador: o palco encolhe para o botão Girar! aparecer acima do menu de baixo. */
+@media (min-width:900px){body.tw-cel #gachaOv #gachaCv{width:min(100%,max(300px,calc((100vh - 460px) * 640 / 420)));display:block;margin-inline:auto}}
+/* Celular de 320 px: nomes de jogo e abas do Perfil sem partir no meio. */
+@media (max-width:359px){
+  body.tw-cel .twc .twc-jogos .twc-jogo{gap:6px;padding-inline:5px 7px}
+  body.tw-cel .twc .twc-jogos .twc-jogo-txt b{font-size:13px}
+  body.tw-cel #perfCorpo .perftabs button{font-size:11px;padding-inline:2px}
+}
+/* Textos pequenos demais. */
+body.tw-cel #ktTicketInventory .tw-ticket-inventory-title>small,
+body.tw-cel #ktTicketInventory .tw-ticket-inventory-title>span{font-size:11px;letter-spacing:.02em}
+body.tw-cel [data-tw-bairro] .twb-breve{font-size:11px;white-space:nowrap}
+@media (max-width:359px){body.tw-cel [data-tw-bairro].twb-guia-off{flex-wrap:wrap;row-gap:2px;align-content:center}}
+/* Abas do Perfil com toque confortável. */
+body.tw-cel #perfCorpo .perftabs button{min-height:44px}

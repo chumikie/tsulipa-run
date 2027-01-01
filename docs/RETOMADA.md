@@ -1,6 +1,14 @@
 # Retomada — TsuLiPa⭐World (estado de hoje)
 
 **Atualizado em 01/01/2027.** Este é o único documento de estado. Ele diz como o projeto está **agora**; o relato de cada rodada fica no diário ([`historico/diario/2026-11.md`](historico/diario/2026-11.md)).
+## Login Google no projeto novo (01/01/2027) — NÃO FAZER MERGE AINDA
+
+- Branch `fix/login-google-projeto-novo-20270101`: Client ID do projeto `tsulipa-world-login` e `conta.js?v=16`.
+- Antes de publicar ou testar: no Supabase (Providers, Google), Client IDs = ANTIGO,NOVO, sem trocar o Secret, com ok do dono.
+- Testar na conta antiga (nick, estrelas, tickets, ranking, missões). Só depois: NOVO,ANTIGO com o Secret novo.
+- Projeto antigo não é apagado.
+
+**Atualizado em 23/11/2026.** Este é o único documento de estado. Ele diz como o projeto está **agora**; o relato de cada rodada fica no diário ([`historico/diario/2026-11.md`](historico/diario/2026-11.md)).
 
 ## Como atualizar (no mesmo envio de cada PR)
 1. **Onde está:** `main`, PRs abertas e o que foi publicado.

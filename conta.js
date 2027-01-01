@@ -295,7 +295,7 @@ function perfApagarHtml(){
     '<p class="perfdica"><a href="privacidade.html" target="_blank" rel="noopener">🔐 ' + escHtml(tr('Privacidade e segurança')) + '</a></p></details>';
 }
 // Para ligar: coloque aqui o Client ID PÚBLICO do Google (termina em .apps.googleusercontent.com). Vazio = login antigo.
-var GOOGLE_CLIENT_ID = '781179638857-k6qcb45jh2q627gqr0qsqu57uaotmcp7.apps.googleusercontent.com';
+var GOOGLE_CLIENT_ID = '423068314484-3eibjrigmv7po9hq3pdmgjdd0eb44lgh.apps.googleusercontent.com';
 function gisHex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
 function gisEntrar(){
   var raw = gisHex(crypto.getRandomValues(new Uint8Array(16)).buffer);

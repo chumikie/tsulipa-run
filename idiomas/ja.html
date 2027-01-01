@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="./kt-fonts.css?v=2">
 <script>function twFontesJa(){if(document.getElementById('twFontesJa'))return;var k=document.createElement('link');k.id='twFontesJa';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap';document.head.appendChild(k);}
 (function(){var l='';try{l=document.documentElement.getAttribute('data-idioma-url')||new URLSearchParams(location.search).get('lang')||localStorage.getItem('brs48cr_lang')||'';}catch(e){}if(l==='ja')twFontesJa();})();</script>
-<link rel="stylesheet" href="./centerrun.css?v=26">
+<link rel="stylesheet" href="./centerrun.css?v=28">
 <link rel="stylesheet" href="./pet.css?v=21" media="print" data-tarde>
 <link rel="stylesheet" href="./perfil.css?v=8" media="print" data-tarde>
 <style>
@@ -74,7 +74,7 @@
 .perfdica{text-align:center;font-size:13px}
 </style>
 <link rel="stylesheet" href="./hub.css?v=16">
-<link rel="stylesheet" href="./shop.css?v=11" media="print" data-tarde>
+<link rel="stylesheet" href="./shop.css?v=12" media="print" data-tarde>
 <link rel="stylesheet" href="./jornal.css?v=16" media="print" data-tarde>
 <style>
 
@@ -339,7 +339,7 @@ body.modo-teste .stage{outline:3px dashed var(--pink);outline-offset:4px}
       <h1>Fim do show<small>おつかれさま</small></h1>
       <canvas id="cel" width="200" height="150" style="width:200px;height:150px;display:block;margin:0 auto 12px;border-radius:14px" aria-hidden="true"></canvas>
       <div class="res" id="res"></div>
-      <p id="crPraticaStatus" role="status"></p><div class="btns"><button class="btn alt" type="button" id="crPraticaBt" hidden></button><button class="btn alt" type="button" id="crPraticaPista" hidden></button><button class="btn alt" type="button" id="crDesafioFim"></button><button class="btn" id="again">DE NOVO</button><button class="btn alt" id="tomenu">MENU</button><button class="btn alt" id="shbtn">SALVAR IMAGEM</button></div>
+      <p id="crPraticaStatus" role="status"></p><button class="btn" id="again">DE NOVO</button><div class="btns"><button class="btn alt" type="button" id="crPraticaBt" hidden></button><button class="btn alt" type="button" id="crPraticaPista" hidden></button><button class="btn alt" type="button" id="crDesafioFim"></button><button class="btn alt" id="tomenu">MENU</button><button class="btn alt" id="shbtn">SALVAR IMAGEM</button></div>
       <div class="tabs"><button data-t="day">Hoje</button><button data-t="week">Semana</button><button data-t="all">Geral</button></div><ol class="lb" id="lbo"></ol>
     </div>
   </div>
@@ -419,17 +419,17 @@ body.modo-teste .stage{outline:3px dashed var(--pink);outline-offset:4px}
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.js" integrity="sha384-4gGeyPSquYHrZEJmJCQzoCNHpg6DDGf2QladEfZjglbzKQ9rnJtLT7kDFMJS3LIN" crossorigin="anonymous"></script>
 <script src="./pet-sync.js?v=1"></script>
-<script src="./tw-i18n-base.js?v=5"></script>
+<script src="./tw-i18n-base.js?v=6"></script>
 <script>/* Só o idioma escolhido é baixado (o português já vem no próprio site). Fonte: tw-i18n.js → tools/i18n/dividir.js */
 (function(){var l='';try{l=document.documentElement.getAttribute('data-idioma-url')||localStorage.getItem('brs48cr_lang')||'';}catch(e){}
 if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script src="./i18n/'+l+'.js?v=3"><'+'/script>');})();</script>
 <script>if(document.documentElement.getAttribute('data-idioma-url')==='id'||!document.documentElement.getAttribute('data-idioma-url')&&(new URLSearchParams(location.search).get('lang')==='id'||localStorage.getItem('brs48cr_lang')==='id'))document.write('<script src="./translations/id/preview-data.js?v=8"><'+'/script>');</script>
 <script defer src="./karaoke-room-views.js?v=1"></script>
-<script src="./centerrun.js?v=61"></script><script src="./tw-avatar-camadas.js?v=1"></script>
+<script src="./centerrun.js?v=64"></script><script src="./tw-avatar-camadas.js?v=1"></script>
 <script defer src="./center-recovery.js?v=1"></script>
 <script src="./pet.js?v=172"></script><script src="./tw-pet-vida.js?v=2"></script>
-<script src="./perfil.js?v=57"></script>
-<script src="./gacha.js?v=9"></script>
+<script src="./perfil.js?v=58"></script>
+<script src="./gacha.js?v=10"></script>
 <script src="./album-fotos.js?v=9"></script>
 <script src="./album.js?v=10"></script>
 <script defer src="./gacha-po.js?v=2"></script>
@@ -500,7 +500,7 @@ if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script s
   function carregar(){
     if(!pedido){
       var textos=window.TW_MAPA_TEXTOS?Promise.resolve():carregarArquivo('./mapa-textos.js?v=3');
-      pedido=textos.then(function(){return carregarArquivo('./tw-mapa.js?v=94');})
+      pedido=textos.then(function(){return carregarArquivo('./tw-mapa.js?v=95');})
         .catch(function(e){pedido=null;throw e;});
     }
     return pedido;
@@ -520,7 +520,7 @@ if((window.TW_I18N.idiomasSeparados||[]).indexOf(l)>=0)document.write('<script s
   });
 })();</script>
 <script src="./bloom.js?v=26"></script>
-<script src="./shop.js?v=20"></script>
+<script src="./shop.js?v=21"></script>
 <script src="./tw-piloto-bairro.js?v=9"></script>
 <script>
 /* O jornal completo e as cenas do telão carregam ao abrir o Jornal, Calendário ou galeria do Pet. */
@@ -584,7 +584,7 @@ var jornalCarregar=(function(){
 <script src="./charmaker.js?v=20"></script>
 <script src="./banner.js?v=8"></script>
 <script src="./conta.js?v=15"></script>
-<script src="./admin-base.js?v=7"></script>
+<script src="./admin-base.js?v=8"></script>
 <script defer src="./vida-cidade.js?v=7"></script>
 <script>/* Visual novo (padrão nos telefones desde 16/11/2026; em todos os aparelhos desde 17/11/2026, pedido do dono):
    ?celular=1 liga e ?celular=0 desliga; a escolha fica em brs48cr_celular ('1' ligado, '0' clássico).
@@ -594,14 +594,14 @@ var jornalCarregar=(function(){
 try{if(q==='1')localStorage.setItem(k,'1');else if(q==='0')localStorage.setItem(k,'0');pref=localStorage.getItem(k);}catch(e){pref=q;}
 on=pref!=='0';
 window.TW_CELULAR_LIGADO=on;
-if(on){document.write('<link rel="stylesheet" href="./tw-celular.css?v=79"><script src="./tw-humor.js?v=10"><'+'/script><script defer src="./tw-bichos.js?v=2"><'+'/script><script src="./tw-bairro.js?v=9"><'+'/script><script defer src="./tw-calendario.js?v=8"><'+'/script><script src="./tw-celular.js?v=86"><'+'/script><script defer src="./tw-presenca.js?v=3"><'+'/script>');}
+if(on){document.write('<link rel="stylesheet" href="./tw-celular.css?v=85"><script src="./tw-humor.js?v=10"><'+'/script><script defer src="./tw-bichos.js?v=2"><'+'/script><script src="./tw-bairro.js?v=9"><'+'/script><script defer src="./tw-calendario.js?v=8"><'+'/script><script src="./tw-celular.js?v=90"><'+'/script><script defer src="./tw-presenca.js?v=3"><'+'/script>');}
 function carregar(){if(window.TW_CELULAR&&window.TW_CELULAR.ligar){window.TW_CELULAR.ligar();return;}
-  var l=document.createElement('link');l.rel='stylesheet';l.href='./tw-celular.css?v=79';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='./tw-celular.css?v=85';document.head.appendChild(l);
   var hm=document.createElement('script');hm.src='./tw-humor.js?v=10';hm.async=false;document.body.appendChild(hm);
   var vbi=document.createElement('script');vbi.src='./tw-bichos.js?v=2';vbi.async=false;document.body.appendChild(vbi);
   var vb=document.createElement('script');vb.src='./tw-bairro.js?v=9';vb.async=false;document.body.appendChild(vb);
   var ca=document.createElement('script');ca.src='./tw-calendario.js?v=8';ca.async=false;document.body.appendChild(ca);
-  var s=document.createElement('script');s.src='./tw-celular.js?v=86';s.async=false;document.body.appendChild(s);
+  var s=document.createElement('script');s.src='./tw-celular.js?v=90';s.async=false;document.body.appendChild(s);
   var p=document.createElement('script');p.src='./tw-presenca.js?v=3';document.body.appendChild(p);}
 var TX={pt:'📱 Visual de celular',en:'📱 Phone look',es:'📱 Estilo de celular',id:'📱 Tampilan ponsel',th:'📱 หน้าตาแบบมือถือ',ja:'📱 スマホ表示'};
 var f=window.hubCfgUI;if(typeof f==='function')window.hubCfgUI=function(){var r=f.apply(this,arguments);try{var c=document.getElementById('hubCfg');if(!c)return r;
@@ -610,7 +610,7 @@ var f=window.hubCfgUI;if(typeof f==='function')window.hubCfgUI=function(){var r=
   b.textContent=TX[typeof LANG==='string'&&TX[LANG]?LANG:'pt'];}catch(e){}return r;};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-twcel]');if(!b)return;
   try{localStorage.setItem(k,'1');}catch(x){}window.TW_CELULAR_LIGADO=true;carregar();if(typeof hubCfgUI==='function')hubCfgUI();});})();</script>
-<script src="./index-principal.js?v=5"></script>
+<script src="./index-principal.js?v=6"></script>
 	<script id="tw-index2-ux-fixes">
 (function(){
   // 1. Remove qualquer cadeado acidental do Meu Perfil e do Center Run

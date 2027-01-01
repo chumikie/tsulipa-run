@@ -7,6 +7,53 @@
 (function(){
   'use strict';
   var CHAVE = 'brs48cr_celular';
+  // 21/12/2026: vitrine para quem chega de fora (3 jogos em destaque, giro do dia e "Mais jogos")
+  var VITRINE = ['run', 'cafe', 'handshake'], maisJogos = false;
+  var VT = {
+    pt:{jogar:'Jogar', quem:'Jogo de fã do TsuLiPa: Tsu, Lirika e Pati, do BRS48.', giro:'Giro do dia', mais:'Mais jogos ({n})', menos:'Mostrar menos'},
+    en:{jogar:'Play', quem:'A TsuLiPa fan game: Tsu, Lirika and Pati, from BRS48.', giro:'Daily spin', mais:'More games ({n})', menos:'Show less'},
+    es:{jogar:'Jugar', quem:'Juego de fans de TsuLiPa: Tsu, Lirika y Pati, de BRS48.', giro:'Giro del día', mais:'Más juegos ({n})', menos:'Ver menos'},
+    id:{jogar:'Main', quem:'Game penggemar TsuLiPa: Tsu, Lirika, dan Pati dari BRS48.', giro:'Putaran harian', mais:'Game lainnya ({n})', menos:'Tampilkan lebih sedikit'},
+    th:{jogar:'เล่น', quem:'เกมแฟนเมดของ TsuLiPa: Tsu, Lirika และ Pati จาก BRS48', giro:'หมุนประจำวัน', mais:'เกมอื่น ๆ ({n})', menos:'แสดงน้อยลง'},
+    ja:{jogar:'あそぶ', quem:'BRS48のTsu・Lirika・Pati「TsuLiPa」のファンゲームです。', giro:'今日のガチャ', mais:'ほかのゲーム（{n}）', menos:'とじる'}
+  };
+  function vt(k){ return (VT[L()] || VT.pt)[k]; }
+  // 21/12/2026: as 4 músicas mais recentes da TsuLiPa no canal do BRS48 (conferidas no canal em 21/12) e o convite
+  var MUSICAS = [['Pittari Shitai X\'mas!', 'dqfN_uMmIsA'], ['Yoyaku Shita Christmas (Lirika)', 'uwqod6uGXaU'], ['Vil Frio Amor', 'zNj1yYTMDLE'], ['Let it snow!', 'g8DbYsLMUPU']];
+  var MT = {pt:['Músicas novas','Chamar um amigo','Link copiado!'], en:['New songs','Invite a friend','Link copied!'], es:['Canciones nuevas','Invitar a un amigo','¡Enlace copiado!'], id:['Lagu baru','Ajak teman','Tautan disalin!'], th:['เพลงใหม่','ชวนเพื่อน','คัดลอกลิงก์แล้ว!'], ja:['新しい曲','友だちをさそう','リンクをコピーしました！']};
+  function mt(i){ return (MT[L()] || MT.pt)[i]; }
+  function musicasHtml(){
+    return '<section class="twc-musicas" aria-labelledby="twcMusT"><h2 id="twcMusT"><span aria-hidden="true">♪</span> ' + esc(mt(0)) + ' · TsuLiPa</h2><ul>' + MUSICAS.map(function(m){
+      return '<li><a href="https://www.youtube.com/watch?v=' + m[1] + '" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><span translate="no">' + esc(m[0]) + '</span></a></li>';
+    }).join('') + '</ul><button type="button" class="twc-btn twc-btn-claro" data-a="convidarAmigo">' + esc(mt(1)) + '</button></section>';
+  }
+  var estrelasAntes = null;
+  function festejarEstrelas(){   // o contador dá um pulinho quando o saldo sobe
+    var el = $id('twcEstrelas'), n = +(typeof starT !== 'undefined' ? starT : 0) || 0;
+    if(el && el.offsetParent && estrelasAntes !== null && n > estrelasAntes && el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.parentNode.animate([{scale:1},{scale:1.25},{scale:1}], {duration:420, easing:'cubic-bezier(.2,1.6,.4,1)'}), voarEstrelas(el);
+    estrelasAntes = n;
+  }
+  function voarEstrelas(alvo){
+    var r = alvo.getBoundingClientRect(); if(!r.width) return;
+    for(var i = 0; i < 7; i++){
+      var s = document.createElement('i'), x0 = innerWidth / 2 + (i - 3) * 16, y0 = innerHeight * .55 + (i % 2) * 24;
+      s.setAttribute('aria-hidden', 'true'); s.textContent = '★';
+      s.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none;font:22px/1 sans-serif;font-style:normal;color:#ffc93c;text-shadow:0 0 6px #ff6fb5';
+      document.body.appendChild(s);
+      s.animate([{translate:x0 + 'px ' + y0 + 'px', scale:.4, opacity:0}, {translate:x0 + 'px ' + (y0 - 30) + 'px', scale:1.3, opacity:1, offset:.2}, {translate:r.left + 'px ' + r.top + 'px', scale:.6, opacity:1}],
+        {duration:700, delay:i * 60, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'}).onfinish = s.remove.bind(s);
+    }
+  }
+  // visitante novo: os botões de primeiro dia continuam logo no alto (e já têm o "jogar"); músicas ficam depois do "Hoje"
+  function inicioTopoHtml(){
+    var primeiro = estreiaHtml();
+    return primeiro || jogarHtml();
+  }
+  function jogarHtml(){
+    var c = card('run'); if(!c) return '';
+    return '<button type="button" class="twc-jogar" data-ir="run">' + ico('run', 24) + '<span>' + esc(vt('jogar')) + ' <span translate="no">' + esc(titulo(c)) + '</span></span></button>' +
+      (logado() ? '' : '<p class="twc-quem">' + esc(vt('quem')) + '</p>');
+  }
   var T = {
     pt:{idols:'Idols do TsuLiPa⭐World', tut1:'Este é o seu celular de Idol!', tut1b:'Em cima ficam você e as suas estrelas. Embaixo: Voltar, Menu e Início, em todas as telas.', tut2b:'A bolinha vermelha avisa que tem novidade. O cadeado pede para entrar com o Google.', tutOk:'Próximo', tutFim:'Vamos lá!', tutPular:'Pular',
         rankVazio:'Jogue o Center Run para entrar no ranking', todosAlbum:'Todos', outros:'Outros', albumSub:'Seus cards do Star⭐Gacha!', albumVazio:'Nenhum card aqui ainda. Gire o Star⭐Gacha!', albumCompleto:'Ver metas e trocar cards', filtro:'Filtrar por Oshi',
@@ -668,8 +715,8 @@
     var hjHtml = hojeHtml();   // a lista do dia; sem nada para mostrar, fica o destaque de antes
     if(!hjHtml && d)destaque += passeioHoje(d);
     // celular: palco, Hoje e portas um embaixo do outro; computador: palco e portas à esquerda, o Hoje inteiro à direita
-    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + estreiaHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
-      '<div class="twc-lado twc-ini-hoje">' + (hjHtml || destaque) + '</div><div class="twc-lado twc-ini-portas">' + pinHtml() + portas() + '</div></div>';
+    return '<div class="twc-pag twc-inicio"><div class="twc-lado twc-ini-palco">' + palco() + inicioTopoHtml() + (window.TW_CONQ && logado() ? TW_CONQ.cartaoHtml() : '') + '</div>' +
+      '<div class="twc-lado twc-ini-hoje">' + (hjHtml || destaque) + musicasHtml() + '</div><div class="twc-lado twc-ini-portas">' + pinHtml() + portas() + '</div></div>';
   }
 
   /* ---------- Menu: você, o dia, os destaques e os atalhos ---------- */
@@ -815,12 +862,21 @@
     // 29/11/2026: o tema da semana (evento.js) aparece na lista de jogos, com selo nos jogos onde ele vale
     var ev = typeof eventoAtual === 'function' ? eventoAtual() : null, comTema = {cafe:1, handshake:1};
     var temaHtml = ev ? '<p class="twc-tema-semana" style="--tema:' + esc(ev.cor) + '"><span aria-hidden="true">' + esc(ev.emo) + '</span> ' + esc(t('temaSem').replace('{n}', typeof tr === 'function' ? tr(ev.nome) : ev.nome)) + '</p>' : '';
-    return faixa(esc(t('jogos')), t('jogosSub').replace('{n}', ks.length)) + '<div class="twc-pag twc-jogos">' + temaHtml + '<div class="twc-lista">' + ks.map(function(k){
+    return faixa(esc(t('jogos')), t('jogosSub').replace('{n}', ks.length)) + '<div class="twc-pag twc-jogos">' + temaHtml + listaJogos(ks) + (logado() ? '' : '<p class="twc-legenda"><span aria-hidden="true">' + ico('cadeado', 13) + '</span> ' + esc(t2('legCad')) + ' · <b>' + esc(t2('treino')) + '</b>: ' + esc(t2('legTreino')) + '</p>') + '</div>';
+    function item(k){
       var c = card(k);
       return '<button type="button" class="twc-jogo twc-g-' + (COR[k] || 'roxo') + '" data-ir="' + k + '"><span class="twc-jogo-ico">' + ico(k, 24) + '</span>' +
         '<span class="twc-jogo-txt"><b translate="no">' + esc(titulo(c)) + '</b>' + (k === sem ? '<span class="twc-semana-selo">🌟 ' + esc(window.TW_SEMANA.t('jogo')) + '</span>' : '') + (ev && comTema[k] ? '<span class="twc-semana-selo twc-tema-selo">' + esc(ev.emo) + ' ' + esc(t('temaSelo')) + '</span>' : '') + '<small>' + esc(descricao(c)) + '</small></span>' +
         (alerta(c) ? '<em class="twc-novo" aria-hidden="true">!</em>' : '') + seloTreino(k) + (precisaEntrar(k) ? '<em class="twc-novo twc-novo-cad" aria-hidden="true">' + ico('cadeado', 14) + '</em><span class="twc-sr"> (' + esc(t2('legCad')) + ')</span>' : '') + ico('seta', 20) + '</button>';
-    }).join('') + '</div>' + (logado() ? '' : '<p class="twc-legenda"><span aria-hidden="true">' + ico('cadeado', 13) + '</span> ' + esc(t2('legCad')) + ' · <b>' + esc(t2('treino')) + '</b>: ' + esc(t2('legTreino')) + '</p>') + '</div>';
+    }
+    function lista(l){ return '<div class="twc-lista">' + l.map(item).join('') + '</div>'; }
+    function listaJogos(todos){
+      var frente = VITRINE.filter(function(k){ return todos.indexOf(k) >= 0; });
+      var resto = todos.filter(function(k){ return k !== 'gacha' && frente.indexOf(k) < 0; });
+      resto.sort(function(a, b){ return (b === 'duo') - (a === 'duo'); });
+      var giro = todos.indexOf('gacha') >= 0 ? '<h2 class="twc-giro-tit">' + esc(vt('giro')) + '</h2>' + lista(['gacha']) : '';
+      return lista(frente) + giro + (resto.length ? '<button type="button" class="twc-btn twc-btn-claro twc-mais-jogos" data-a="maisJogos" aria-expanded="' + maisJogos + '">' + esc(maisJogos ? vt('menos') : vt('mais').replace('{n}', resto.length)) + '</button>' + (maisJogos ? lista(resto) : '') : '');
+    }
   }
   function telaAjustes(){
     var LG = [['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ja', '日本語']];
@@ -1756,8 +1812,21 @@
   /* ---------- Novidades (17/11): os posts do Idol⭐News! com data e selo "novo", e embaixo a lista fixa do que tem no site ---------- */
   var NOV_VISTO = 'tw_nov_visto', novPosts = null, novFalhou = false;
   function novVisto(){ try{ return +localStorage.getItem(NOV_VISTO) || 0; }catch(e){ return 0; } }
+  // Novidades de janeiro/2027: o texto fica no próprio módulo (os catálogos do tw-i18n.js têm contagem fixa).
+  var NOV_2027 = {
+    pt:['Ano novo, World de cara nova! 🌟','🎮 Botão de jogar logo no Início, com Center⭐Run!, Happy⭐Cafe! e Handshake⭐Event! em destaque','⭐ No Center⭐Run!, as estrelas voam até o contador e o recorde ganha comemoração','🔁 "De novo" sempre à vista e dica de controles para quem está começando','🎁 Revelação animada quando sai card novo no Star⭐Gacha!','💻 Gacha e menu mais ajustados no computador','👀 Textos e botões mais fáceis de ler e tocar no celular','🎵 Músicas novas no Início: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor e Let it snow!','💌 Botão "Chamar um amigo"'],
+    en:['New year, new look for the World! 🌟','🎮 A play button right on Home, with Center⭐Run!, Happy⭐Cafe! and Handshake⭐Event! featured','⭐ In Center⭐Run!, stars fly to the counter and new records get a celebration','🔁 "Play again" always in view, plus a controls tip for newcomers','🎁 Animated reveal when you get a new card in Star⭐Gacha!','💻 Gacha and menu fit better on computers','👀 Text and buttons are easier to read and tap on phones','🎵 New songs on Home: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor and Let it snow!','💌 "Invite a friend" button'],
+    es:['¡Año nuevo, World renovado! 🌟','🎮 Botón para jugar en el Inicio, con Center⭐Run!, Happy⭐Cafe! y Handshake⭐Event! destacados','⭐ En Center⭐Run!, las estrellas vuelan al contador y el récord se celebra','🔁 "Jugar de nuevo" siempre a la vista y una guía de controles para quien empieza','🎁 Revelación animada cuando sale un card nuevo en Star⭐Gacha!','💻 Gacha y menú mejor ajustados en computadora','👀 Textos y botones más fáciles de leer y tocar en el celular','🎵 Canciones nuevas en el Inicio: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor y Let it snow!','💌 Botón "Invitar a un amigo"'],
+    id:['Tahun baru, tampilan World baru! 🌟','🎮 Tombol main di Beranda, dengan Center⭐Run!, Happy⭐Cafe!, dan Handshake⭐Event! di depan','⭐ Di Center⭐Run!, bintang terbang ke penghitung dan rekor baru dirayakan','🔁 "Main lagi" selalu terlihat, plus petunjuk kontrol untuk pemula','🎁 Animasi saat kamu mendapat kartu baru di Star⭐Gacha!','💻 Gacha dan menu lebih pas di komputer','👀 Teks dan tombol lebih mudah dibaca dan ditekan di ponsel','🎵 Lagu baru di Beranda: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor, dan Let it snow!','💌 Tombol "Ajak teman"'],
+    th:['ปีใหม่ World โฉมใหม่! 🌟','🎮 ปุ่มเล่นอยู่ที่หน้าแรก พร้อม Center⭐Run!, Happy⭐Cafe! และ Handshake⭐Event! เป็นเกมแนะนำ','⭐ ใน Center⭐Run! ดาวจะบินเข้าตัวนับ และมีการฉลองเมื่อทำสถิติใหม่','🔁 ปุ่ม "เล่นอีกครั้ง" มองเห็นเสมอ และมีคำแนะนำการควบคุมสำหรับผู้เล่นใหม่','🎁 แอนิเมชันเปิดการ์ดใหม่ใน Star⭐Gacha!','💻 กาชาและเมนูพอดีกับจอคอมพิวเตอร์มากขึ้น','👀 ข้อความและปุ่มบนมือถืออ่านและกดง่ายขึ้น','🎵 เพลงใหม่ที่หน้าแรก: Pittari Shitai X\'mas!, Yoyaku Shita Christmas (Lirika), Vil Frio Amor และ Let it snow!','💌 ปุ่ม "ชวนเพื่อน"'],
+    ja:['新年、Worldが新しくなりました！🌟','🎮 ホームにすぐ遊べるボタン。Center⭐Run!、Happy⭐Cafe!、Handshake⭐Event!がおすすめ','⭐ Center⭐Run!で星がカウンターに飛び、新記録はお祝い','🔁「もう一回」がいつも見える位置に。初めての人には操作ヒント','🎁 Star⭐Gacha!で新しいカードが出ると演出つき','💻 パソコンでガチャとメニューが見やすく','👀 スマホで文字とボタンが読みやすく押しやすく','🎵 ホームに新曲: Pittari Shitai X\'mas!、Yoyaku Shita Christmas (Lirika)、Vil Frio Amor、Let it snow!','💌「友だちを呼ぶ」ボタン']
+  };
+  function novJaneiroHtml(){
+    var x = NOV_2027[L()] || NOV_2027.pt;
+    return '<details class="twc-nov-tem twc-nov-2027" open><summary>' + esc(x[0]) + '</summary><ul>' + x.slice(1).map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></details>';
+  }
   function novidadesHtml(){
-    var visto = novVisto(), h = '';
+    var visto = novVisto(), h = novJaneiroHtml();
     if(novPosts && novPosts.length){
       h += '<h3 class="twc-nov-tit">' + esc(t2('novPosts')) + '</h3><div class="twc-nov-posts">' + novPosts.map(function(p){
         var d = new Date(p.criado), ms = d.getTime(), dt = isNaN(ms) ? '' : ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
@@ -1864,6 +1933,7 @@
     var rolagem=chave===ultimaTela?tela.scrollTop:0;
     var passeioAnterior=chave===ultimaTela && tela.querySelector('.tw-ritmo-hoje[open] [data-passeio]');
     var focoAnterior=chave===ultimaTela&&tela.contains(document.activeElement)?pontoAtual():null;
+    tela.classList.toggle('twc-entra', chave !== ultimaTela);
     ultimaTela = chave;
     tela.setAttribute('data-tela', v);
     if(embAtual && embAtual.el.parentNode && tela.contains(embAtual.el)) embAtual.pai.insertBefore(embAtual.el, embAtual.prox && embAtual.prox.parentNode === embAtual.pai ? embAtual.prox : null);
@@ -1884,6 +1954,7 @@
     document.body.classList.toggle('tw-cel-classico', classico);
     avatares(); bolinhas(); idolsDesenhar(); if(v === 'album') cartasDesenhar(); if(v.indexOf('emb:') === 0) embutir(v.slice(4)); else devolver();
     if(v === 'abre'){ flutuantes(); requestAnimationFrame(function(){ if(cel && tela && tela.getAttribute('data-tela') === 'abre') vitrineTrazer(); }); }
+    festejarEstrelas();
     tela.scrollTop = rolagem;   // depois de trazer o mapa/painel de volta (antes, a tela encolhia e voltava ao topo)
     var pc = $id('twcPalcoCv'); if(pc){ pc.addEventListener('click', palcoToque); palcoLigar(); }
     if(v.indexOf('dentro:') === 0){ dentroLigar(); var dcv = $id('twcDentroCv'); if(dcv && !dcv.twc){ dcv.twc = true; dcv.addEventListener('click', dentroClique); } }
@@ -2026,6 +2097,13 @@
     if(a === 'sair'){
       if(sairPend){ sairPend = 0; if(typeof contaSair === 'function') contaSair(); return; }
       sairPend = 1; el.textContent = t('sairOk'); setTimeout(function(){ if(sairPend){ sairPend = 0; if(topo() === 'ajustes') desenhar(); } }, 4000); return;
+    }
+    if(a === 'maisJogos'){ maisJogos = !maisJogos; desenhar(); return; }
+    if(a === 'convidarAmigo'){
+      var url = 'https://tsulipa-world.vercel.app/';
+      if(navigator.share){ navigator.share({title:'TsuLiPa⭐World', url:url}).catch(function(){}); }
+      else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ el.textContent = mt(2); }).catch(function(){}); }
+      return;
     }
     if(a === 'classico') desligar();
   }
@@ -2378,7 +2456,7 @@
   // Estrelas e visita do mapa mudam sozinhas: atualiza só esses textos (sem refazer a tela e perder o foco).
   setInterval(function(){
     var h = $id('hub'); if(!cel || !h || h.hidden) return;
-    var s = $id('twcEstrelas'); if(s && s.textContent !== estrelas()) s.textContent = estrelas();
+    var s = $id('twcEstrelas'); if(s && s.textContent !== estrelas()) s.textContent = estrelas(); festejarEstrelas();
     var v = $id('twcVisita'); if(v){ var tx = visita(); if(v.textContent !== tx){ v.textContent = tx; if(tela && tela.getAttribute('data-tela') !== 'abre') agendarRedesenho(); } }   // trocou quem passeia: refaz o selinho com a bolinha certa
   }, 5000);
   if(document.readyState !== 'loading') montar(); else document.addEventListener('DOMContentLoaded', montar);
